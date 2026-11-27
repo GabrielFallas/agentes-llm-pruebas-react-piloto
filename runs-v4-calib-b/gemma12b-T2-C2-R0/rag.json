@@ -1,0 +1,65 @@
+{
+  "consulta": "[omitida: es el texto de tareas/Tn.md]",
+  "fragmentos": [
+    {
+      "rango": 1,
+      "idFragmento": "F613",
+      "tipo": "docs",
+      "puntaje": 0.02459,
+      "semantico": 0.7737,
+      "bm25": 67.285,
+      "fuente": "docs/docs/qa/modulos.md",
+      "lineas": "151-173",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1296
+    },
+    {
+      "rango": 2,
+      "idFragmento": "F1223",
+      "tipo": "pruebas",
+      "puntaje": 0.01358,
+      "semantico": 0.4768,
+      "bm25": 61.377,
+      "fuente": "pruebas/frontend/src/utils/timeRange.test.ts",
+      "lineas": "1-39",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1232
+    },
+    {
+      "rango": 3,
+      "idFragmento": "F843",
+      "tipo": "pruebas",
+      "puntaje": 0.00968,
+      "semantico": 0.4601,
+      "bm25": 48.812,
+      "fuente": "pruebas/backend/src/services/reservationService.businessRules.test.ts",
+      "lineas": "1-37",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1205
+    },
+    {
+      "rango": 4,
+      "idFragmento": "F294",
+      "tipo": "codigo",
+      "puntaje": 0.00941,
+      "semantico": 0.4262,
+      "bm25": 48.486,
+      "fuente": "codigo/frontend/src/pages/ClientDashboardPage.tsx",
+      "lineas": "513-548",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1243
+    },
+    {
+      "rango": 5,
+      "idFragmento": "F247",
+      "tipo": "codigo",
+      "puntaje": 0.00673,
+      "semantico": 0.4637,
+      "bm25": 40.139,
+      "fuente": "codigo/frontend/src/lib/adminForms.ts",
+      "lineas": "57-92",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 989
+    }
+  ]
+}

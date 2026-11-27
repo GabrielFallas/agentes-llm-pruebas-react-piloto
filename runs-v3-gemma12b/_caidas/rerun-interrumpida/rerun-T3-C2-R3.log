@@ -1,0 +1,2 @@
+dtype not specified for "model". Using the default dtype (fp32) for this device (cpu).
+[gemma12b-T3-C2-R3] agente (gemma4:12b, C2, réplica 3)

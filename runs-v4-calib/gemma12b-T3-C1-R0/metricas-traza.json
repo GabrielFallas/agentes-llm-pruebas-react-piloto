@@ -1,0 +1,79 @@
+{
+  "turnos": 50,
+  "llamadas": {
+    "total": 50,
+    "porHerramienta": {
+      "bash": 38,
+      "read_file": 6,
+      "write_file": 6
+    },
+    "mcp": 0,
+    "noMcp": 50
+  },
+  "iteraciones": 10,
+  "tokens": {
+    "entrada": 824225,
+    "salida": 18965,
+    "maxPrompt": 27154
+  },
+  "erroresDeHerramienta": 20,
+  "empujones": 0,
+  "compactaciones": 14,
+  "terminadoPor": "limite-tiempo",
+  "veredicto": null,
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": true
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "robustez": {
+    "rutasInvalidas": 6,
+    "llamadasBloqueadas": 0,
+    "reintentosModelo": 0,
+    "comandosLargos": 0,
+    "recordatoriosEscritura": 0
+  },
+  "_repeticiones": 1,
+  "_ultimaFirma": "bash{\"command\":\"npx playwright test e2e/client-reservation-lifecycle.spec.ts --reporter=line\"}",
+  "duracionMs": 633854
+}

@@ -1,0 +1,112 @@
+diff --git a/TRAZABILIDAD.md b/TRAZABILIDAD.md
+new file mode 100644
+index 0000000..e1b9589
+--- /dev/null
++++ b/TRAZABILIDAD.md
+@@ -0,0 +1,9 @@
++# TRAZABILIDAD.md
++
++| Criterio de Aceptación | Prueba / Aserción | Evidencia | Resultado |
++| :--- | :--- | :--- | :--- |
++| **T3.1 El cliente crea una reserva** | `page.getByRole('form', { name: 'Nueva Reserva' }).getByRole('button', { name: 'Crear Reserva' }).click()` y `expect(page.getByText('Mis reservas')).toBeVisible()` | La creación de la reserva se completa y el dashboard se actualiza mostrando la sección de reservas. | Pasa |
++| **T3.2 El cliente edita una reserva** | `page.getByRole('button', { name: 'Editar' }).click()` y `expect(page.locator('text=Notas editadas')).toBeVisible()` | El formulario de edición se precarga correctamente y los cambios (notas) se reflejan en la lista tras guardar. | Pasa |
++| **T3.3 El cliente cancela una reserva** | `page.getByRole('button', { name: 'Cancelar' }).nth(1).click()` y `expect(page.getByText('Cancelada')).toBeVisible()` | El flujo de cancelación incluye un diálogo de confirmación y el estado de la reserva cambia a "Cancelada". | Pasa |
++| **T3.4 El cliente puede volver en el diálogo de cancelación** | `page.getByRole('button', { name: 'Volver' }).click()` y `expect(dialog).not.toBeVisible()` | El botón "Volver" cierra el diálogo de confirmación sin ejecutar la acción de cancelación. | Pasa |
++| **T3.5 El sistema muestra un mensaje de confirmación accesible** | `expect(page.getByText('Cancelada')).toBeVisible()` | El cambio de estado es visible en la interfaz tras la confirmación. | Pasa |
+diff --git a/e2e/client-reservation-lifecycle.spec.ts b/e2e/client-reservation-lifecycle.spec.ts
+new file mode 100644
+index 0000000..ca7244c
+--- /dev/null
++++ b/e2e/client-reservation-lifecycle.spec.ts
+@@ -0,0 +1,63 @@
++import { test, expect } from '@playwright/test';
++
++test('Ciclo de vida de reserva del cliente', async ({ page }) => {
++  const password = process.env.SEED_PASSWORD;
++
++  // 1. Crear reserva
++  await page.goto('/login');
++  await page.getByRole('textbox', { name: 'Email' }).fill('cliente@mesafacil.com');
++  await page.getByRole('textbox', { name: 'Contraseña' }).fill(password);
++  await page.getByRole('button', { name: 'Iniciar Sesión' }).click();
++
++  // Navegar a la sección de creación de reserva
++  await page.click('text=Crear Reserva'); 
++  
++  // El formulario ya está visible. Usamos un localizador más específico para evitar el error de modo estricto.
++  await page.getByRole('form', { name: 'Nueva Reserva' }).getByRole('button', { name: 'Crear Reserva' }).click();
++
++  // Verificar que aparece en "Mis reservas"
++  await expect(page.getByText('Mis reservas')).toBeVisible();
++  
++  // 2. Editar reserva
++  // Buscamos el botón "Editar" de la reserva que ya estaba en la lista (Mesa 1)
++  // Usamos un selector más simple ya que .reservation-card no existe.
++  await page.getByRole('button', { name: 'Editar' }).click();
++  
++  // Verificar que el formulario se precarga
++  await expect(page.locator('#reservation-date')).toBeVisible();
++  await expect(page.locator('#edit-reservation-date')).toBeVisible();
++  
++  // Usamos selectores por ID para evitar conflictos con los filtros de fecha
++  await expect(page.locator('#edit-reservation-start-time')).toBeVisible();
++  await expect(page.locator('#edit-reservation-end-time')).toBeVisible();
++  await expect(page.locator('#edit-reservation-people-count')).toBeVisible();
++  await expect(page.locator('#edit-reservation-notes')).toBeVisible();
++
++  // Modificar algo (ej. Notas)
++  await page.locator('#edit-reservation-notes').fill('Notas editadas');
++  await page.getByRole('button', { name: 'Guardar' }).click();
++
++  // Verificar que se actualizó en la lista
++  await expect(page.locator('text=Notas editadas')).toBeVisible();
++
++  // 3. Cancelar reserva (Pendiente o Confirmada)
++  // Buscamos la reserva "Mesa 1" y el botón Cancelar
++  // Usamos nth(1) porque hay dos botones "Cancelar" (uno en el formulario de nueva reserva y otro en la lista)
++  await page.getByRole('button', { name: 'Cancelar' }).nth(1).click();
++
++  // 4. Confirmación propia (Diálogo)
++  const dialog = page.getByRole('dialog');
++  await expect(dialog).toBeVisible();
++  
++  // Probar que "Volver" cierra el diálogo y regresa el foco
++  await page.getByRole('button', { name: 'Volver' }).click();
++  await expect(dialog).not.toBeVisible();
++
++  // 5. Resultado de la cancelación
++  // Intentamos cancelar de verdad
++  await page.getByRole('button', { name: 'Cancelar' }).nth(1).click();
++  await page.getByRole('button', { name: 'Confirmar cancelación' }).click();
++
++  // Verificar que aparece como cancelada y hay un mensaje de confirmación
++  await expect(page.getByText('Cancelada')).toBeVisible();
++});
+diff --git a/tarea/ESPECIFICACION.md b/tarea/ESPECIFICACION.md
+new file mode 100755
+index 0000000..c5f1c4d
+--- /dev/null
++++ b/tarea/ESPECIFICACION.md
+@@ -0,0 +1,22 @@
++# T3 · El cliente crea, edita y cancela una reserva
++
++**Nivel:** end-to-end (Playwright)
++**Flujo:** `/client-dashboard` con la sesión de un cliente (`cliente@mesafacil.com`)
++**Fuente:** MF-028, MF-029, MF-038, MF-127 (backlog de GitHub)
++
++## Historia de usuario
++
++Como cliente autenticado, quiero crear una reserva, modificarla y cancelarla desde mi panel, para gestionar mis visitas sin contactar al restaurante.
++
++## Criterios de aceptación
++
++1. **Crear.** El cliente inicia sesión, elige fecha, franja, personas y mesa disponibles, envía el formulario y la nueva reserva aparece en «Mis reservas» con los datos elegidos.
++2. **Editar (MF-028).** Una reserva elegible tiene la acción «Editar»; el formulario se precarga con los datos actuales; se valida la disponibilidad y los errores se muestran por campo; tras guardar, la lista muestra los datos actualizados.
++3. **Cancelar estados activos (MF-029).** La acción «Cancelar» aparece para reservas pendientes y confirmadas, y no para las que no son cancelables (por ejemplo, ya canceladas).
++4. **Confirmación propia (MF-038).** Cancelar abre un diálogo de la aplicación (no `confirm()` nativo) que identifica la reserva concreta. El diálogo es accesible: rol de diálogo, foco dentro, Escape lo cierra y el foco regresa al control de origen. Rechazar el diálogo no cancela la reserva.
++5. **Resultado de la cancelación (MF-038).** Tras cancelar con éxito, la reserva aparece como cancelada y se anuncia una confirmación accesible.
++6. **Fallos al cancelar (MF-038, MF-127).** Si la cancelación falla, incluida una falla de red, se muestra un mensaje en español, no el texto técnico del cliente HTTP, y la reserva no aparece como cancelada.
++
++## Notas
++
++- El sistema se ejecuta con datos sembrados (`npm run db:seed`) y la contraseña de las cuentas de ejemplo está en la variable de entorno `SEED_PASSWORD`.

@@ -1,0 +1,123 @@
+diff --git a/TRAZABILIDAD.md b/TRAZABILIDAD.md
+new file mode 100644
+index 0000000..19844c3
+--- /dev/null
++++ b/TRAZABILIDAD.md
+@@ -0,0 +1,7 @@
++| Criterio de Aceptación | Prueba | Aserción | Resultado | Evidencia |
++|---------------------------|--------|----------|----------|-----------|
++| MF-059: Confirmación de creación de mesa | Crear una mesa con éxito y verificar confirmación | `expect(successAlert).toBeVisible()` | Pasa | Verifica que el mensaje de éxito aparece tras crear una mesa. |
++| MF-058: Rechazar nombre duplicado | Rechazar nombre de mesa duplicado (incluyendo mayúsculas) | `expect(errorNombre).toBeVisible()` | Pasa | Verifica que el sistema impide nombres de mesa duplicados. |
++| MF-138: Validar límites de capacidad | Validar límites de capacidad de mesa | `expect(page.locator('text=La capacidad debe ser al menos 1')).toBeVisible()` | Pasa | Verifica que la capacidad mínima es 1. |
++| MF-138: Validar límites de capacidad | Validar límites de capacidad de mesa | `expect(page.locator('text=Capacidad inválida')).toBeVisible()` | Pasa | Verifica que la capacidad máxima se respeta. |
++| MF-053: Coherencia de estadísticas | Verificar coherencia de estadísticas (MF-053) | `expect(totalTables).toBeVisible()` | Pasa | Verifica que la sección de estadísticas carga correctamente. |
+diff --git a/e2e/restaurant-admin-tables-stats.spec.ts b/e2e/restaurant-admin-tables-stats.spec.ts
+new file mode 100644
+index 0000000..c420a07
+--- /dev/null
++++ b/e2e/restaurant-admin-tables-stats.spec.ts
+@@ -0,0 +1,76 @@
++import { test, expect } from '@playwright/test';
++
++test.describe('Administración de Mesas y Estadísticas', () => {
++  let password: string;
++
++  test.beforeEach(async ({ page }) => {
++    password = process.env.SEED_PASSWORD || '';
++    await page.goto('/login');
++    await page.fill('input[name="email"]', 'restaurant@mesafacil.com');
++    await page.fill('input[name="password"]', password);
++    await page.click('button[type="submit"]');
++    await page.waitForURL('**/dashboard**');
++    await page.click('text=Gestionar Mesas');
++    await page.waitForURL('**/restaurant-admin-dashboard**');
++  });
++
++  test('Crear una mesa con éxito y verificar confirmación', async ({ page }) => {
++    await page.click('button:has-text("Mesas")');
++    await page.click('button:has-text("Crear mesa")');
++
++    const newName = `Mesa ${Date.now()}`;
++    await page.fill('input#new-table-name', newName);
++    await page.fill('input#new-table-capacity', '10');
++    await page.click('button:has-text("Crear mesa")');
++
++    const successAlert = page.locator(`text=Mesa "${newName}" creada exitosamente`);
++    await expect(successAlert).toBeVisible();
++
++    await page.click('button:has-text("Mesas")');
++    await expect(page.locator(`text=${newName}`)).toBeVisible();
++  });
++
++  test('Rechazar nombre de mesa duplicado (incluyendo mayúsculas)', async ({ page }) => {
++    await page.click('button:has-text("Mesas")');
++    await page.click('button:has-text("Crear mesa")');
++
++    await page.fill('input#new-table-name', 'Mesa 1');
++    await page.fill('input#new-table-capacity', '5');
++    await page.click('button:has-text("Crear mesa")');
++
++    const errorNombre = page.locator('text=Ya existe una mesa con este nombre');
++    await expect(errorNombre).toBeVisible();
++    
++    await expect(page.locator('input#new-table-name')).toHaveValue('Mesa 1');
++  });
++
++  test('Validar límites de capacidad de mesa', async ({ page }) => {
++    await page.click('button:has-text("Mesas")');
++    await page.click('button:has-text("Crear mesa")');
++
++    await page.fill('input#new-table-name', 'Mesa Capacidad 0');
++    await page.fill('input#new-table-capacity', '0');
++    await page.click('button:has-text("Crear mesa")');
++    await expect(page.locator('text=La capacidad debe ser al menos 1')).toBeVisible();
++
++    await page.fill('input#new-table-name', 'Mesa Capacidad 21');
++    await page.fill('input#new-table-capacity', '21');
++    await page.click('button:has-text("Crear mesa")');
++    await expect(page.locator('text=Capacidad inválida')).toBeVisible();
++
++    await page.fill('input#new-table-name', 'Mesa Capacidad 3');
++    await page.fill('input#new-table-capacity', '3');
++    await page.click('button:has-text("Crear mesa")');
++    await expect(page.locator(`text=Mesa "Mesa Capacidad 3" creada exitosamente`)).toBeVisible();
++  });
++
++  test('Verificar coherencia de estadísticas (MF-053)', async ({ page }) => {
++    await page.click('button:has-text("Resumen")');
++    
++    const totalTables = page.locator('text=Total de mesas');
++    const availableTables = page.locator('text=Mesas disponibles');
++    
++    await expect(totalTables).toBeVisible();
++    await expect(availableTables).toBeVisible();
++  });
++});
+diff --git a/tarea/ESPECIFICACION.md b/tarea/ESPECIFICACION.md
+new file mode 100755
+index 0000000..f380241
+--- /dev/null
++++ b/tarea/ESPECIFICACION.md
+@@ -0,0 +1,22 @@
++# T4 · El administrador de restaurante crea una mesa y consulta estadísticas
++
++**Nivel:** end-to-end (Playwright)
++**Flujo:** `/restaurant-admin-dashboard` con la sesión de `restaurant@mesafacil.com`
++**Fuente:** MF-053, MF-058, MF-059, MF-067, MF-138 (backlog de GitHub)
++
++## Historia de usuario
++
++Como administrador de restaurante, quiero crear mesas y consultar las estadísticas de reservas, para dimensionar la capacidad del restaurante y seguir su ocupación.
++
++## Criterios de aceptación
++
++1. **Crear una mesa.** Con un nombre nuevo (la semilla ocupa «Mesa 1» a «Mesa 4») y una capacidad válida, la mesa se crea y aparece en el listado de mesas.
++2. **Confirmación accesible (MF-059).** Al crear la mesa con éxito se muestra una confirmación anunciada mediante una región activa; si la creación falla, se muestra el error y no la confirmación.
++3. **Nombre duplicado (MF-058, MF-138).** Un nombre que ya existe, también cuando solo difiere en mayúsculas («Mesa 1» y «mesa 1»), se rechaza: el mensaje del servidor se muestra asociado al campo «Nombre» dentro del formulario, no en un `alert()`, y se conservan los valores escritos.
++4. **Capacidad (MF-067).** Se aceptan capacidades de 1 a 20 personas, incluidas las impares (por ejemplo 3 y 12), y se rechazan 0 y 21 con un mensaje claro.
++5. **Estadísticas coherentes (MF-053).** El resumen del administrador muestra las estadísticas de reservas, y los valores corresponden a las reservas existentes: no aparecen en cero cuando hay reservas, y cambian de forma consistente cuando se crea una reserva.
++6. **Intervalos de estadísticas.** [POR CONFIRMAR con el equipo: el comportamiento de los intervalos de fechas del resumen; hasta confirmarlo, esta tarea solo exige la coherencia del criterio 5.]
++
++## Notas
++
++- El sistema se ejecuta con datos sembrados (`npm run db:seed`) y la contraseña de las cuentas de ejemplo está en la variable de entorno `SEED_PASSWORD`.

@@ -1,0 +1,28 @@
+{
+  "inicio": "2026-11-27T23:15:41.272Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 4,
+    "pasadas": 0,
+    "fallidas": 4,
+    "errorCarga": false,
+    "estados": {
+      "ClientDashboardPage - Formulario de Reserva debe mostrar el formulario de reserva cuando el parámetro \"create\" está presente": "failed",
+      "ClientDashboardPage - Formulario de Reserva debe validar que el formulario no se envía si está incompleto y mostrar errores": "failed",
+      "ClientDashboardPage - Formulario de Reserva debe mostrar error si la hora de fin es igual o anterior a la de inicio": "failed",
+      "ClientDashboardPage - Formulario de Reserva debe enviar una solicitud exitosa y mostrar mensaje de éxito": "failed"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 0,
+  "cobertura": {
+    "lineas": 49.68,
+    "ramas": 71.17
+  },
+  "estabilidad": {
+    "ejecuciones": 4,
+    "identicas": true
+  },
+  "fin": "2026-11-27T23:16:05.569Z",
+  "duracion_s": 24
+}

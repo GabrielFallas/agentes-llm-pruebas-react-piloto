@@ -1,0 +1,80 @@
+{
+  "turnos": 60,
+  "llamadas": {
+    "total": 59,
+    "porHerramienta": {
+      "bash": 24,
+      "read_file": 3,
+      "browser_navigate": 2,
+      "browser_fill_form": 1,
+      "browser_type": 5,
+      "browser_click": 12,
+      "write_file": 11,
+      "browser_snapshot": 1
+    },
+    "mcp": 21,
+    "noMcp": 38
+  },
+  "iteraciones": 10,
+  "tokens": {
+    "entrada": 911071,
+    "salida": 16140,
+    "maxPrompt": 27980
+  },
+  "erroresDeHerramienta": 17,
+  "empujones": 1,
+  "compactaciones": 30,
+  "terminadoPor": "limite-turnos",
+  "veredicto": null,
+  "versionMcp": {
+    "name": "Playwright",
+    "version": "1.66.0-alpha-2026-11-18"
+  },
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "_repeticiones": 1,
+  "_ultimaFirma": "bash{\"command\":\"export SEED_PASSWORD=<redactado>\\nnpx playwright test e2e/restaurant-admin-tables-stats.spec.ts --reporter=line\"}",
+  "duracionMs": 252600
+}

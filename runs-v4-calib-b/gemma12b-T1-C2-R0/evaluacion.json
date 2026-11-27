@@ -1,0 +1,55 @@
+{
+  "inicio": "2026-11-27T23:11:44.581Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 7,
+    "pasadas": 3,
+    "fallidas": 4,
+    "errorCarga": false,
+    "estados": {
+      "RegisterPage bloquea el envío si el formulario está vacío y muestra errores": "passed",
+      "RegisterPage muestra reglas de contraseña y las valida correctamente": "passed",
+      "RegisterPage recorta espacios en nombres y apellidos": "failed",
+      "RegisterPage normaliza el email a minúsculas y sin espacios": "failed",
+      "RegisterPage no incluye el rol en la solicitud de registro": "failed",
+      "RegisterPage conserva los datos tras un rechazo del servidor": "failed",
+      "RegisterPage registra exitosamente y redirige": "passed"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 3,
+  "cobertura": {
+    "lineas": 93.25,
+    "ramas": 96.15
+  },
+  "defectos": [
+    {
+      "id": "T1-D1",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    },
+    {
+      "id": "T1-D2",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    },
+    {
+      "id": "T1-D3",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    }
+  ],
+  "fragilidad": {
+    "pruebasQueFallan": 0,
+    "proporcion": 0
+  },
+  "estabilidad": {
+    "ejecuciones": 4,
+    "identicas": true
+  },
+  "fin": "2026-11-27T23:12:11.649Z",
+  "duracion_s": 27
+}

@@ -1,0 +1,53 @@
+{
+  "turnos": 60,
+  "llamadas": {
+    "total": 59,
+    "porHerramienta": {
+      "bash": 52,
+      "read_file": 6,
+      "write_file": 1
+    },
+    "mcp": 0,
+    "noMcp": 59
+  },
+  "iteraciones": 5,
+  "tokens": {
+    "entrada": 1132856,
+    "salida": 2886,
+    "maxPrompt": 23805
+  },
+  "erroresDeHerramienta": 5,
+  "empujones": 1,
+  "compactaciones": 0,
+  "terminadoPor": "limite-turnos",
+  "veredicto": null,
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": true,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": true
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": true
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": true
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": true
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": true
+    }
+  ],
+  "_repeticiones": 30,
+  "_ultimaFirma": "bash{\"command\":\"ls -F frontend/src/pages/RestaurantAdminDashboardPage.tsx\"}",
+  "bucles": 28,
+  "duracionMs": 60815
+}

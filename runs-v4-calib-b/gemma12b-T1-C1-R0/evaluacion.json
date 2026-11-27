@@ -1,0 +1,55 @@
+{
+  "inicio": "2026-11-27T23:06:20.506Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 7,
+    "pasadas": 4,
+    "fallidas": 3,
+    "errorCarga": false,
+    "estados": {
+      "RegisterPage should block submission and show errors for empty fields (MF-006)": "passed",
+      "RegisterPage should show password requirements and validate them (MF-012)": "failed",
+      "RegisterPage should trim names and reject if only spaces (MF-068)": "failed",
+      "RegisterPage should normalize email to lowercase and trim (MF-055)": "failed",
+      "RegisterPage should not include role in the request (MF-001)": "passed",
+      "RegisterPage should keep data after a server rejection (MF-008)": "passed",
+      "RegisterPage should register successfully and redirect (MF-001, MF-055, MF-068, MF-012, MF-006, MF-008, MF-055)": "passed"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 4,
+  "cobertura": {
+    "lineas": 84.64,
+    "ramas": 81.81
+  },
+  "defectos": [
+    {
+      "id": "T1-D1",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    },
+    {
+      "id": "T1-D2",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    },
+    {
+      "id": "T1-D3",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    }
+  ],
+  "fragilidad": {
+    "pruebasQueFallan": 0,
+    "proporcion": 0
+  },
+  "estabilidad": {
+    "ejecuciones": 4,
+    "identicas": true
+  },
+  "fin": "2026-11-27T23:06:36.296Z",
+  "duracion_s": 16
+}

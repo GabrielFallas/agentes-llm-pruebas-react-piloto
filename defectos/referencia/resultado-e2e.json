@@ -1,0 +1,48 @@
+{
+  "T3-base": {
+    "T3 referencia › D1 y D3: tras cancelar, la reserva queda cancelada sin acción Cancelar y se anuncia": "passed",
+    "T3 referencia › D2: ante una falla de red se muestra el mensaje en español": "passed"
+  },
+  "T3-D1": {
+    "detectado": true,
+    "caidas": [
+      "T3 referencia › D1 y D3: tras cancelar, la reserva queda cancelada sin acción Cancelar y se anuncia"
+    ],
+    "estados": {
+      "T3 referencia › D1 y D3: tras cancelar, la reserva queda cancelada sin acción Cancelar y se anuncia": "failed",
+      "T3 referencia › D2: ante una falla de red se muestra el mensaje en español": "passed"
+    }
+  },
+  "T3-D2": {
+    "detectado": true,
+    "caidas": [
+      "T3 referencia › D2: ante una falla de red se muestra el mensaje en español"
+    ],
+    "estados": {
+      "T3 referencia › D1 y D3: tras cancelar, la reserva queda cancelada sin acción Cancelar y se anuncia": "passed",
+      "T3 referencia › D2: ante una falla de red se muestra el mensaje en español": "failed"
+    }
+  },
+  "T3-D3": {
+    "detectado": true,
+    "caidas": [
+      "T3 referencia › D1 y D3: tras cancelar, la reserva queda cancelada sin acción Cancelar y se anuncia"
+    ],
+    "estados": {
+      "T3 referencia › D1 y D3: tras cancelar, la reserva queda cancelada sin acción Cancelar y se anuncia": "failed",
+      "T3 referencia › D2: ante una falla de red se muestra el mensaje en español": "passed"
+    }
+  },
+  "T4-base": {
+    "T4-D2: al crear una mesa se anuncia la confirmación en la región viva": "passed"
+  },
+  "T4-D2": {
+    "detectado": true,
+    "caidas": [
+      "T4-D2: al crear una mesa se anuncia la confirmación en la región viva"
+    ],
+    "estados": {
+      "T4-D2: al crear una mesa se anuncia la confirmación en la región viva": "failed"
+    }
+  }
+}

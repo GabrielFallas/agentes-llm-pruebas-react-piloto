@@ -1,0 +1,30 @@
+{
+  "turnos": 13,
+  "llamadas": {
+    "total": 13,
+    "porHerramienta": {
+      "bash": 12,
+      "read_file": 1
+    },
+    "mcp": 0,
+    "noMcp": 13
+  },
+  "iteraciones": 0,
+  "tokens": {
+    "entrada": 91106,
+    "salida": 491,
+    "maxPrompt": 8840
+  },
+  "erroresDeHerramienta": 0,
+  "empujones": 0,
+  "compactaciones": 0,
+  "terminadoPor": "error-modelo",
+  "veredicto": null,
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [],
+  "_repeticiones": 1,
+  "_ultimaFirma": "bash{\"command\":\"grep -rn \\\"statistics\\\" frontend/src/pages/RestaurantAdminDashboardPage.tsx | head -n 5000\"}",
+  "duracionMs": 11146
+}

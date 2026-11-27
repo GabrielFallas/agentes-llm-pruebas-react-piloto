@@ -1,0 +1,172 @@
+{
+  "version": "v4-agente-robusto",
+  "raizTrabajo": "<RAIZ>/trabajo",
+  "repositorio": "<RAIZ>/mesafacil2026",
+  "remoto": "origin",
+  "ramaBase": "dev",
+  "semilla": 20261201,
+  "replicas": 10,
+  "limiteIteraciones": 10,
+  "limiteMinutos": 10,
+  "limiteTurnos": 60,
+  "esfuerzo": "medium",
+  "ollama": {
+    "urlAnfitrion": "http://127.0.0.1:11434",
+    "numCtx": 32768,
+    "temperatura": 0.2
+  },
+  "modelos": [
+    {
+      "id": "qwen14b",
+      "cli": "qwen3:14b",
+      "pensar": false
+    },
+    {
+      "id": "coder30b",
+      "cli": "qwen3-coder:30b"
+    },
+    {
+      "id": "gemma12b",
+      "cli": "gemma4:12b",
+      "pensar": false
+    }
+  ],
+  "baseDatos": {
+    "usuario": "postgres",
+    "clave": "postgres"
+  },
+  "playwrightMcp": "@playwright/mcp@0.0.86",
+  "imagenPlaywright": "mcr.microsoft.com/playwright:v1.63.0-noble",
+  "imagenPostgres": "postgres:17.3-alpine",
+  "rag": {
+    "modeloEmbeddings": "Xenova/all-MiniLM-L6-v2",
+    "tamanoFragmento": 1200,
+    "solape": 200,
+    "fragmentos": 5,
+    "estrategia": "hibrida",
+    "cupos": {
+      "codigo": 2,
+      "pruebas": 2,
+      "docs": 1
+    }
+  },
+  "tareas": {
+    "T1": {
+      "nivel": "componente",
+      "archivoPrueba": "frontend/src/pages/RegisterPage.test.tsx",
+      "moduloObjetivo": "frontend/src/pages/RegisterPage.tsx"
+    },
+    "T2": {
+      "nivel": "componente",
+      "archivoPrueba": "frontend/src/pages/ClientDashboardPage.reservationForm.test.tsx",
+      "moduloObjetivo": "frontend/src/pages/ClientDashboardPage.tsx"
+    },
+    "T3": {
+      "nivel": "e2e",
+      "archivoPrueba": "e2e/client-reservation-lifecycle.spec.ts"
+    },
+    "T4": {
+      "nivel": "e2e",
+      "archivoPrueba": "e2e/restaurant-admin-tables-stats.spec.ts"
+    }
+  },
+  "configuraciones": {
+    "C1": {
+      "rag": false,
+      "mcp": false
+    },
+    "C2": {
+      "rag": true,
+      "mcp": false
+    },
+    "C3": {
+      "rag": false,
+      "mcp": true
+    },
+    "C4": {
+      "rag": true,
+      "mcp": true
+    }
+  },
+  "celdas": {
+    "T1": [
+      "C1",
+      "C2"
+    ],
+    "T2": [
+      "C1",
+      "C2"
+    ],
+    "T3": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "T4": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ]
+  },
+  "exclusiones": {
+    "archivosDelAgente": [
+      "CLAUDE.md",
+      "AGENTS.md",
+      ".agents",
+      ".claude"
+    ],
+    "directoriosRetirados": [
+      "docs"
+    ],
+    "pruebasObjetivo": [
+      "frontend/src/App.register.test.tsx",
+      "frontend/src/pages/ClientDashboardPage*.test.tsx",
+      "frontend/src/pages/RegisterPage*.test.tsx"
+    ],
+    "pruebasE2EObjetivo": [
+      "e2e/client-dashboard-load-error.spec.ts",
+      "e2e/client-reservation-filters.spec.ts",
+      "e2e/dashboard-actions.spec.ts",
+      "e2e/delete-table-active-reservations.spec.ts",
+      "e2e/quality.spec.ts",
+      "e2e/reload-after-action.spec.ts",
+      "e2e/restaurant-statistics-intervals.spec.ts",
+      "e2e/restaurant-table-status.spec.ts",
+      "e2e/restaurant-upcoming-reservations.spec.ts",
+      "e2e/success-live-region.spec.ts"
+    ],
+    "fuentesDeRequisitos": {
+      "T1": [
+        "MF-001",
+        "MF-006",
+        "MF-008",
+        "MF-012",
+        "MF-055",
+        "MF-068"
+      ],
+      "T2": [
+        "MF-030",
+        "MF-033",
+        "MF-037",
+        "MF-049",
+        "MF-156"
+      ],
+      "T3": [
+        "MF-028",
+        "MF-029",
+        "MF-038",
+        "MF-127"
+      ],
+      "T4": [
+        "MF-053",
+        "MF-058",
+        "MF-059",
+        "MF-067",
+        "MF-138"
+      ]
+    }
+  },
+  "agente": "agente-min-v4.mjs"
+}

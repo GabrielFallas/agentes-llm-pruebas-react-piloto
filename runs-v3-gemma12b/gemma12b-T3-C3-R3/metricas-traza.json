@@ -1,0 +1,81 @@
+{
+  "turnos": 48,
+  "llamadas": {
+    "total": 48,
+    "porHerramienta": {
+      "bash": 13,
+      "read_file": 1,
+      "browser_navigate": 1,
+      "browser_fill_form": 1,
+      "browser_type": 3,
+      "browser_click": 13,
+      "browser_snapshot": 3,
+      "write_file": 12,
+      "finish": 1
+    },
+    "mcp": 21,
+    "noMcp": 27
+  },
+  "iteraciones": 10,
+  "tokens": {
+    "entrada": 688429,
+    "salida": 11794,
+    "maxPrompt": 26576
+  },
+  "erroresDeHerramienta": 19,
+  "empujones": 0,
+  "compactaciones": 22,
+  "terminadoPor": "finish",
+  "veredicto": "Las pruebas fallaron debido a problemas con los selectores de las tarjetas de reserva y la redirección automática tras la creación. El sistema parece funcionar pero los selectores en el test no coinciden con la estructura real del DOM observada.",
+  "versionMcp": {
+    "name": "Playwright",
+    "version": "1.66.0-alpha-2026-11-18"
+  },
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "_repeticiones": 1,
+  "_ultimaFirma": "finish{\"verdict\":\"Las pruebas fallaron debido a problemas con los selectores de las tarjetas de reserva y la redirección automática tras la creación. El sistema parece funcionar pero los selectores en el test no coinciden con la estructura real del DOM observada.\"}",
+  "duracionMs": 525415
+}

@@ -1,0 +1,33 @@
+{
+  "id": "gemma12b-T4-C2-R3",
+  "version": "v3-agente-minimo",
+  "modelo": "gemma4:12b",
+  "tarea": "T4",
+  "configuracion": "C2",
+  "replica": 3,
+  "semilla": 20261125,
+  "rag": true,
+  "mcp": false,
+  "imagen": "mf-agente-v3:6cfe042",
+  "baseSha": "6cfe042e402f80db664cd27754903c668b7aab73",
+  "playwrightMcp": null,
+  "ollama": {
+    "urlAnfitrion": "http://127.0.0.1:11434",
+    "numCtx": 32768,
+    "temperatura": 0.2,
+    "version": "0.40.16"
+  },
+  "recursos": {
+    "cpus": 4,
+    "memoria": "5g"
+  },
+  "inicio": "2026-11-23T02:44:47.544Z",
+  "fin": "2026-11-23T02:51:05.499Z",
+  "duracionAgente_s": 184,
+  "terminadoPor": "limite-turnos",
+  "archivosCambiados": [
+    "e2e/restaurant-admin-tables-stats.spec.ts",
+    "tarea/ESPECIFICACION.md"
+  ],
+  "codigoProductivoModificado": []
+}

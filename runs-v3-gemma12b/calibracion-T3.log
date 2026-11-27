@@ -1,0 +1,4 @@
+[gemma12b-T3-C3-R0] agente (gemma4:12b, C3, réplica 0)
+[gemma12b-T3-C3-R0] evaluación
+[gemma12b-T3-C3-R0] listo: agente 272s (finish, 10 ejec., 55 llamadas, mcp 23); suite 0/1; defectos -; eval 13s
+Plan terminado

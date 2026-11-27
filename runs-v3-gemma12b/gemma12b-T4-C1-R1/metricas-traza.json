@@ -1,0 +1,64 @@
+{
+  "turnos": 30,
+  "llamadas": {
+    "total": 29,
+    "porHerramienta": {
+      "bash": 16,
+      "read_file": 6,
+      "write_file": 7
+    },
+    "mcp": 0,
+    "noMcp": 29
+  },
+  "iteraciones": 8,
+  "tokens": {
+    "entrada": 438454,
+    "salida": 10862,
+    "maxPrompt": 26896
+  },
+  "erroresDeHerramienta": 9,
+  "empujones": 1,
+  "compactaciones": 11,
+  "terminadoPor": "limite-tiempo",
+  "veredicto": null,
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": true
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": true
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "_repeticiones": 1,
+  "_ultimaFirma": "bash{\"command\":\"npx playwright test e2e/restaurant-admin-tables-stats.spec.ts --reporter=line\"}",
+  "duracionMs": 608671
+}

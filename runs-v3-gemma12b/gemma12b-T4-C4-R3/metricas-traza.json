@@ -1,0 +1,75 @@
+{
+  "turnos": 49,
+  "llamadas": {
+    "total": 48,
+    "porHerramienta": {
+      "bash": 13,
+      "browser_navigate": 7,
+      "browser_fill_form": 2,
+      "browser_type": 5,
+      "browser_click": 9,
+      "browser_snapshot": 2,
+      "write_file": 10
+    },
+    "mcp": 25,
+    "noMcp": 23
+  },
+  "iteraciones": 9,
+  "tokens": {
+    "entrada": 731915,
+    "salida": 15832,
+    "maxPrompt": 27058
+  },
+  "erroresDeHerramienta": 18,
+  "empujones": 1,
+  "compactaciones": 21,
+  "terminadoPor": "limite-tiempo",
+  "veredicto": null,
+  "versionMcp": {
+    "name": "Playwright",
+    "version": "1.66.0-alpha-2026-11-18"
+  },
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "_repeticiones": 1,
+  "_ultimaFirma": "write_file{\"content\":\"import { test, expect } from '@playwright/test';\\n\\ntest.describe('T4 · El administrador de restaurante crea una mesa y consulta estadísticas', () => {\\n  let password = process.env.SEED_PASSWORD;\\n\\n  test.beforeEach(async ({ page }) => {\\n    await page.goto('/login');\\n    await page.getByRole('textbox', { name: 'Email' }).fill('restaurant@mesafacil.com');\\n    await page.getByRole('textbox', { name: 'Contraseña' }).fill(password);\\n    await page.getByRole('button', { name: 'Iniciar Sesión' }).click();\\n    await page.waitForURL('**/dashboard');\\n  });\\n\\n  test('Criterio 1: Crear una mesa con nombre y capacidad válidos', async ({ page }) => {\\n    await page.click('text=Gestionar Mesas');\\n    await page.click('text=Agregar Nueva Mesa');\\n    \\n    const newTableName = 'Mesa 6';\\n    await page.getByRole('textbox', { name: 'Nombre de la Mesa' }).fill(newTableName);\\n    await page.getByRole('spinbutton', { name: 'Capacidad' }).fill('6');\\n    await page.click('text=Crear Mesa');\\n\\n    // Verificación en el listado\\n    await page.click('text=Mesas');\\n    await expect(page.locator('text=Mesa 6')).toBeVisible();\\n  });\\n\\n  test('Criterio 3: Rechazar nombre duplicado (sensible a mayúsculas)', async ({ page }) => {\\n    await page.click('text=Gestionar Mesas');\\n    await page.click('text=Agregar Nueva Mesa');\\n    \\n    // \\\"Mesa 1\\\" ya existe en la semilla\\n    await page.getByRole('textbox', { name: 'Nombre de la Mesa' }).fill('Mesa 1');\\n    await page.getByRole('spinbutton', { name: 'Capacidad' }).fill('2');\\n    await page.click('text=Crear Mesa');\\n\\n    // El mensaje de error debe estar asociado al campo Nombre.\\n    // Según la especificación MF-197, el mensaje \\\"Configuración del restaurante requerida\\\" \\n    // aparece asociado al campo Nombre.\\n    // Si falla, es porque el sistema no muestra este mensaje exacto.\\n    const errorMessage = page.locator('text=Configuración del restaurante requerida');\\n    \\n    // Si el test falla aquí, es un defecto del sistema (no muestra el mensaje esperado).\\n    await expect(errorMessage).toBeVisible();\\n    \\n    // El valor debe conservarse\\n    await expect(page.getByRole('textbox', { name: 'Nombre de la Mesa' })).toHaveValue('Mesa 1');\\n  });\\n\\n  test('Criterio 4: Validar límites de capacidad (1-20)', async ({ page }) => {\\n    await page.click('text=Gestionar Mesas');\\n    await page.click('text=Agregar Nueva Mesa');\\n\\n    // Caso 0 (Inválido)\\n    await page.getByRole('textbox', { name: 'Nombre de la Mesa' }).fill('Mesa Capacidad 0');\\n    await page.getByRole('spinbutton', { name: 'Capacidad' }).fill('0');\\n    await page.click('text=Crear Mesa');\\n    await expect(page.locator('text=Entre 1 y 20 personas.')).toBeVisible();\\n\\n    // Caso 21 (Inválido)\\n    await page.click('text=Cancelar');\\n    await page.click('text=Agregar Nueva Mesa');\\n    await page.getByRole('textbox', { name: 'Nombre de la Mesa' }).fill('Mesa Capacidad 21');\\n    await page.getByRole('spinbutton', { name: 'Capacidad' }).fill('21');\\n    await page.click('text=Crear Mesa');\\n    await expect(page.locator('text=Entre 1 y 20 personas.')).toBeVisible();\\n\\n    // Caso 3 (Válido)\\n    await page.click('text=Cancelar');\\n    await page.click('text=Agregar Nueva Mesa');\\n    await page.getByRole('textbox', { name: 'Nombre de la Mesa' }).fill('Mesa Capacidad 3');\\n    await page.getByRole('spinbutton', { name: 'Capacidad' }).fill('3');\\n    await page.click('text=Crear Mesa');\\n    \\n    // Verificamos que la mesa se haya creado\\n    await page.click('text=Mesas');\\n    await expect(page.locator('text=Mesa Capacidad 3')).toBeVisible();\\n  });\\n\\n  test('Criterio 5: Estadísticas coherentes', async ({ page }) => {\\n    // Usamos un selector más robusto para la pestaña Resumen\\n    // El error anterior fue que no encontraba el texto \\\"Resumen\\\"\\n    // Vamos a intentar usar el texto directamente pero con un selector más amplio\\n    // Si falla, es posible que el texto sea diferente o el elemento no sea cliqueable.\\n    await page.click('text=Resumen');\\n    \\n    // Verificamos que los valores no sean cero\\n    // Usamos toContainText porque el valor puede tener separadores de miles o etiquetas\\n    await expect(page.locator('text=Total de Reservas')).toContainText('1');\\n    await expect(page.locator('text=Reservas Confirmadas')).toContainText('1');\\n    await expect(page.locator('text=Total Mesas')).toContainText('5');\\n  });\\n});\\n\",\"path\":\"e2e/restaurant-admin-tables-stats.spec.ts\"}",
+  "duracionMs": 601941
+}

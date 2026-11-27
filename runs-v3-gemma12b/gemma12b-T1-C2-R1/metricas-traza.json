@@ -1,0 +1,73 @@
+{
+  "turnos": 47,
+  "llamadas": {
+    "total": 47,
+    "porHerramienta": {
+      "bash": 22,
+      "read_file": 13,
+      "write_file": 11,
+      "finish": 1
+    },
+    "mcp": 0,
+    "noMcp": 47
+  },
+  "iteraciones": 10,
+  "tokens": {
+    "entrada": 855085,
+    "salida": 19213,
+    "maxPrompt": 28582
+  },
+  "erroresDeHerramienta": 11,
+  "empujones": 0,
+  "compactaciones": 24,
+  "terminadoPor": "finish",
+  "veredicto": "Las pruebas cubren la mayoría de los criterios de aceptación. Los fallos detectados en 'Normalización de datos' y 'Manejo de errores del servidor' son defectos del sistema (el componente no realiza el trim/normalización ni mantiene los datos tras un error de servidor), por lo que se dejan como fallos en la trazabilidad.",
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "_repeticiones": 1,
+  "_ultimaFirma": "finish{\"verdict\":\"Las pruebas cubren la mayoría de los criterios de aceptación. Los fallos detectados en 'Normalización de datos' y 'Manejo de errores del servidor' son defectos del sistema (el componente no realiza el trim/normalización ni mantiene los datos tras un error de servidor), por lo que se dejan como fallos en la trazabilidad.\"}",
+  "duracionMs": 276791
+}

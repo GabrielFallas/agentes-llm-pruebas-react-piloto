@@ -1,0 +1,112 @@
+diff --git a/e2e/client-reservation-lifecycle.spec.ts b/e2e/client-reservation-lifecycle.spec.ts
+new file mode 100644
+index 0000000..360f885
+--- /dev/null
++++ b/e2e/client-reservation-lifecycle.spec.ts
+@@ -0,0 +1,78 @@
++import { test, expect } from '@playwright/test';
++
++test.describe('Ciclo de vida de reserva del cliente', () => {
++  test.beforeEach(async ({ page }) => {
++    await page.goto('/login');
++    await page.getByRole('textbox', { name: 'Email' }).fill('cliente@mesafacil.com');
++    await page.getByRole('textbox', { name: 'Contraseña' }).fill(process.env.SEED_PASSWORD);
++    await page.getByRole('button', { name: 'Iniciar Sesión' }).click();
++    await page.waitForURL('**/dashboard');
++  });
++
++  test('Crear una nueva reserva', async ({ page }) => {
++    await page.click('text=Crear Reserva');
++    await page.waitForURL('**/client-dashboard?create=true');
++
++    // Llenar formulario
++    await page.getByLabel('Número de personas').selectOption('3 personas');
++    await page.getByLabel('Hora de Inicio').selectOption('19:00');
++    await page.getByLabel('Hora de Fin').selectOption('21:00');
++    
++    // Esperar a que las mesas carguen
++    const mesaSelector = 'div[role="button"]:has-text("Mesa")';
++    await page.waitForSelector(mesaSelector);
++    await page.click(mesaSelector);
++
++    await page.getByLabel('Notas Adicionales').fill('Reserva para aniversario');
++    await page.getByRole('button', { name: 'Crear Reserva' }).click();
++
++    // Verificar que aparece en "Mis reservas"
++    await page.waitForURL('**/client-dashboard');
++    const reservaCard = page.locator('.reservation-card', { hasText: 'Reserva para aniversario' });
++    await expect(reservaCard).toBeVisible();
++  });
++
++  test('Editar una reserva existente', async ({ page }) => {
++    await page.click('text=Ver Reservas');
++    await page.waitForURL('**/client-dashboard');
++
++    // Localizar la reserva de ejemplo y editarla
++    const reservaEjemplo = page.locator('.reservation-card', { hasText: 'Reserva de ejemplo' });
++    await reservaEjemplo.getByRole('button', { name: 'Editar' }).click();
++
++    // Verificar que se precarga
++    await expect(page.getByLabel('Notas')).toHaveValue('Reserva de ejemplo');
++
++    // Modificar
++    await page.getByLabel('Notas').fill('Reserva de ejemplo modificada');
++    await page.getByRole('button', { name: 'Guardar' }).click();
++
++    // Verificar actualización
++    await expect(reservaEjemplo).toContainText('Reserva de ejemplo modificada');
++  });
++
++  test('Cancelar una reserva activa (Confirmada/Pendiente)', async ({ page }) => {
++    await page.click('text=Ver Reservas');
++    await page.waitForURL('**/client-dashboard');
++
++    const reservaEjemplo = page.locator('.reservation-card', { hasText: 'Reserva de ejemplo' });
++    await reservaEjemplo.getByRole('button', { name: 'Cancelar' }).click();
++
++    // Diálogo de confirmación
++    const dialogo = page.getByRole('dialog');
++    await expect(dialogo).toBeVisible();
++    await expect(dialogo).toContainText('Mesa 1');
++
++    // Probar rechazar (Volver)
++    await page.getByRole('button', { name: 'Volver' }).click();
++    await expect(reservaEjemplo).toContainText('Confirmada');
++
++    // Probar confirmar
++    await reservaEjemplo.getByRole('button', { name: 'Cancelar' }).click();
++    await page.getByRole('button', { name: 'Confirmar cancelación' }).click();
++
++    // Verificar éxito
++    await expect(page.getByText('Reserva cancelada con éxito')).toBeVisible();
++    await expect(reservaEjemplo).toContainText('Cancelada');
++  });
++});
+diff --git a/tarea/ESPECIFICACION.md b/tarea/ESPECIFICACION.md
+new file mode 100755
+index 0000000..c5f1c4d
+--- /dev/null
++++ b/tarea/ESPECIFICACION.md
+@@ -0,0 +1,22 @@
++# T3 · El cliente crea, edita y cancela una reserva
++
++**Nivel:** end-to-end (Playwright)
++**Flujo:** `/client-dashboard` con la sesión de un cliente (`cliente@mesafacil.com`)
++**Fuente:** MF-028, MF-029, MF-038, MF-127 (backlog de GitHub)
++
++## Historia de usuario
++
++Como cliente autenticado, quiero crear una reserva, modificarla y cancelarla desde mi panel, para gestionar mis visitas sin contactar al restaurante.
++
++## Criterios de aceptación
++
++1. **Crear.** El cliente inicia sesión, elige fecha, franja, personas y mesa disponibles, envía el formulario y la nueva reserva aparece en «Mis reservas» con los datos elegidos.
++2. **Editar (MF-028).** Una reserva elegible tiene la acción «Editar»; el formulario se precarga con los datos actuales; se valida la disponibilidad y los errores se muestran por campo; tras guardar, la lista muestra los datos actualizados.
++3. **Cancelar estados activos (MF-029).** La acción «Cancelar» aparece para reservas pendientes y confirmadas, y no para las que no son cancelables (por ejemplo, ya canceladas).
++4. **Confirmación propia (MF-038).** Cancelar abre un diálogo de la aplicación (no `confirm()` nativo) que identifica la reserva concreta. El diálogo es accesible: rol de diálogo, foco dentro, Escape lo cierra y el foco regresa al control de origen. Rechazar el diálogo no cancela la reserva.
++5. **Resultado de la cancelación (MF-038).** Tras cancelar con éxito, la reserva aparece como cancelada y se anuncia una confirmación accesible.
++6. **Fallos al cancelar (MF-038, MF-127).** Si la cancelación falla, incluida una falla de red, se muestra un mensaje en español, no el texto técnico del cliente HTTP, y la reserva no aparece como cancelada.
++
++## Notas
++
++- El sistema se ejecuta con datos sembrados (`npm run db:seed`) y la contraseña de las cuentas de ejemplo está en la variable de entorno `SEED_PASSWORD`.

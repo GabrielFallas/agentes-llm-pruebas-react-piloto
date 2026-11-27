@@ -1,0 +1,86 @@
+{
+  "turnos": 50,
+  "llamadas": {
+    "total": 50,
+    "porHerramienta": {
+      "bash": 14,
+      "browser_navigate": 6,
+      "browser_fill_form": 1,
+      "browser_type": 5,
+      "browser_click": 11,
+      "write_file": 12,
+      "finish": 1
+    },
+    "mcp": 23,
+    "noMcp": 27
+  },
+  "iteraciones": 10,
+  "tokens": {
+    "entrada": 810963,
+    "salida": 16584,
+    "maxPrompt": 26479
+  },
+  "erroresDeHerramienta": 17,
+  "empujones": 0,
+  "compactaciones": 22,
+  "terminadoPor": "finish",
+  "veredicto": "Las pruebas fallaron en varios criterios debido a discrepancias entre los mensajes de error esperados y los mostrados por el sistema, así como a dificultades en la selección de elementos de estadísticas. El sistema cumple con la funcionalidad básica de creación de mesas, pero la validación de errores y estadísticas requiere ajustes en la interfaz o en las pruebas.",
+  "versionMcp": {
+    "name": "Playwright",
+    "version": "1.66.0-alpha-2026-11-18"
+  },
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "robustez": {
+    "rutasInvalidas": 0,
+    "llamadasBloqueadas": 0,
+    "reintentosModelo": 0,
+    "comandosLargos": 0,
+    "recordatoriosEscritura": 0
+  },
+  "_repeticiones": 1,
+  "_ultimaFirma": "finish{\"verdict\":\"Las pruebas fallaron en varios criterios debido a discrepancias entre los mensajes de error esperados y los mostrados por el sistema, así como a dificultades en la selección de elementos de estadísticas. El sistema cumple con la funcionalidad básica de creación de mesas, pero la validación de errores y estadísticas requiere ajustes en la interfaz o en las pruebas.\"}",
+  "duracionMs": 535423
+}

@@ -1,0 +1,54 @@
+{
+  "turnos": 60,
+  "llamadas": {
+    "total": 60,
+    "porHerramienta": {
+      "bash": 60
+    },
+    "mcp": 0,
+    "noMcp": 60
+  },
+  "iteraciones": 6,
+  "tokens": {
+    "entrada": 653898,
+    "salida": 5933,
+    "maxPrompt": 27004
+  },
+  "erroresDeHerramienta": 7,
+  "empujones": 0,
+  "compactaciones": 22,
+  "terminadoPor": "limite-turnos",
+  "veredicto": null,
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "_repeticiones": 1,
+  "_ultimaFirma": "bash{\"command\":\"cat -n frontend/src/pages/ClientDashboardPage.tsx | sed -n '5800,6000p'\"}",
+  "duracionMs": 89233
+}

@@ -1,0 +1,52 @@
+{
+  "inicio": "2026-11-22T23:12:16.922Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 4,
+    "pasadas": 1,
+    "fallidas": 3,
+    "errorCarga": false,
+    "estados": {
+      "ClientDashboardPage - Reservation Form should submit the form as a form element and show errors on invalid submission": "passed",
+      "ClientDashboardPage - Reservation Form should not allow an end time equal to or before the start time": "failed",
+      "ClientDashboardPage - Reservation Form should show a success message and update the list on successful reservation": "failed",
+      "ClientDashboardPage - Reservation Form should show errors for specific fields and be accessible": "failed"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 1,
+  "cobertura": {
+    "lineas": 45.51,
+    "ramas": 65.93
+  },
+  "defectos": [
+    {
+      "id": "T2-D1",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    },
+    {
+      "id": "T2-D2",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    },
+    {
+      "id": "T2-D3",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    }
+  ],
+  "fragilidad": {
+    "pruebasQueFallan": 0,
+    "proporcion": 0
+  },
+  "estabilidad": {
+    "ejecuciones": 4,
+    "identicas": true
+  },
+  "fin": "2026-11-22T23:12:59.495Z",
+  "duracion_s": 43
+}

@@ -1,0 +1,80 @@
+{
+  "turnos": 56,
+  "llamadas": {
+    "total": 53,
+    "porHerramienta": {
+      "bash": 30,
+      "read_file": 11,
+      "write_file": 11,
+      "finish": 1
+    },
+    "mcp": 0,
+    "noMcp": 53
+  },
+  "iteraciones": 10,
+  "tokens": {
+    "entrada": 916684,
+    "salida": 19065,
+    "maxPrompt": 27063
+  },
+  "erroresDeHerramienta": 11,
+  "empujones": 3,
+  "compactaciones": 22,
+  "terminadoPor": "finish",
+  "veredicto": "Las pruebas fallaron debido a problemas de sincronización en el renderizado asíncrono del componente (estado de carga) y a que algunas validaciones no están completamente implementadas en el componente o no son capturadas por las aserciones actuales. Se requiere ajustar el manejo de estados de carga en las pruebas y completar las validaciones en el componente.",
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "robustez": {
+    "rutasInvalidas": 1,
+    "llamadasBloqueadas": 0,
+    "reintentosModelo": 0,
+    "comandosLargos": 0,
+    "recordatoriosEscritura": 0
+  },
+  "_repeticiones": 1,
+  "_ultimaFirma": "finish{\"verdict\":\"Las pruebas fallaron debido a problemas de sincronización en el renderizado asíncrono del componente (estado de carga) y a que algunas validaciones no están completamente implementadas en el componente o no son capturadas por las aserciones actuales. Se requiere ajustar el manejo de estados de carga en las pruebas y completar las validaciones en el componente.\"}",
+  "duracionMs": 216783
+}

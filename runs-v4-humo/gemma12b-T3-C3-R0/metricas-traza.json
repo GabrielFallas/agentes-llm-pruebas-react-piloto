@@ -1,0 +1,74 @@
+{
+  "turnos": 27,
+  "llamadas": {
+    "total": 27,
+    "porHerramienta": {
+      "bash": 9,
+      "read_file": 1,
+      "browser_navigate": 1,
+      "browser_fill_form": 1,
+      "browser_type": 3,
+      "browser_click": 5,
+      "write_file": 7
+    },
+    "mcp": 10,
+    "noMcp": 17
+  },
+  "iteraciones": 7,
+  "tokens": {
+    "entrada": 363149,
+    "salida": 7542,
+    "maxPrompt": 26746
+  },
+  "erroresDeHerramienta": 9,
+  "empujones": 0,
+  "compactaciones": 13,
+  "terminadoPor": "limite-tiempo",
+  "veredicto": null,
+  "versionMcp": {
+    "name": "Playwright",
+    "version": "1.66.0-alpha-2026-11-18"
+  },
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "robustez": {
+    "rutasInvalidas": 0,
+    "llamadasBloqueadas": 0,
+    "reintentosModelo": 0,
+    "comandosLargos": 0,
+    "recordatoriosEscritura": 0
+  },
+  "_repeticiones": 1,
+  "_ultimaFirma": "bash{\"command\":\"export SEED_PASSWORD=<redactado>\\nnpx playwright test e2e/client-reservation-lifecycle.spec.ts --reporter=line\"}",
+  "duracionMs": 638998
+}

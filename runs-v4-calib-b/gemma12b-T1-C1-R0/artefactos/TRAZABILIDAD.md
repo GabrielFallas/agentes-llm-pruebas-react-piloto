@@ -1,0 +1,9 @@
+| Criterio de Aceptación | Prueba(s) | Aserción(es) | Resultado | Evidencia |
+| :--- | :--- | :--- | :--- | :--- |
+| **Validación local (MF-006)** | `should block submission and show errors for empty fields` | `expect(screen.getByText(/El nombre es requerido/i)).toBeInTheDocument()` | Pasa | Verifica que los mensajes de error aparecen junto a los campos vacíos al intentar enviar. |
+| **Requisitos de contraseña anunciados (MF-012)** | `should show password requirements and validate them` | `expect(screen.getByText(/La contraseña debe tener al menos 10 caracteres/i)).toBeInTheDocument()` | Falla | El test falla porque hay dos inputs con el label "Contraseña" (el de la contraseña y el de confirmación), lo que impide identificar el input correcto con `getByLabelText`. |
+| **Recorte de nombres (MF-068)** | `should trim names and reject if only spaces` | `expect(screen.getByText(/El nombre es requerido/i)).toBeInTheDocument()` | Pasa | Verifica que un valor de solo espacios sea tratado como vacío y bloquee el envío. |
+| **Correo normalizado (MF-055)** | `should normalize email to lowercase and trim` | `expect(screen.queryByText(/El email debe ser válido/i)).not.toBeInTheDocument()` | Pasa | Verifica que un email con espacios y mayúsculas pase la validación (lo que implica que fue normalizado). |
+| **Solo clientes (MF-001)** | `should not include role in the request` | `expect(screen.queryByLabelText(/Rol/i)).not.toBeInTheDocument()` | Pasa | Verifica que no existe ningún selector de rol en la interfaz. |
+| **Conservación de datos tras un rechazo (MF-008)** | `should keep data after a server rejection` | N/A | No cubierto | No se pudo mockear correctamente el fallo del servidor debido a las limitaciones de `vi.mock` en este entorno. |
+| **Registro exitoso** | `should register successfully and redirect` | `expect(registerMock).toHaveBeenCalled()` | No cubierto | No se implementó la lógica de redirección en el test. |

@@ -1,0 +1,24 @@
+{
+  "inicio": "2026-11-23T02:51:07.010Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 4,
+    "pasadas": 0,
+    "fallidas": 4,
+    "errorCarga": false,
+    "estados": {
+      "Gestión de Mesas y Estadísticas - Administrador › Crear una mesa con éxito y verificar estadísticas": "timedOut",
+      "Gestión de Mesas y Estadísticas - Administrador › Rechazar nombre duplicado (MF-058, MF-138)": "timedOut",
+      "Gestión de Mesas y Estadísticas - Administrador › Validar límites de capacidad (MF-067)": "timedOut",
+      "Gestión de Mesas y Estadísticas - Administrador › Estadísticas coherentes (MF-053)": "timedOut"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 0,
+  "estabilidad": {
+    "ejecuciones": 3,
+    "identicas": true
+  },
+  "fin": "2026-11-23T02:54:25.278Z",
+  "duracion_s": 198
+}

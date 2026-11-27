@@ -1,0 +1,56 @@
+{
+  "turnos": 33,
+  "llamadas": {
+    "total": 33,
+    "porHerramienta": {
+      "bash": 24,
+      "read_file": 6,
+      "write_file": 3
+    },
+    "mcp": 0,
+    "noMcp": 33
+  },
+  "iteraciones": 6,
+  "tokens": {
+    "entrada": 491772,
+    "salida": 8769,
+    "maxPrompt": 27025
+  },
+  "erroresDeHerramienta": 7,
+  "empujones": 0,
+  "compactaciones": 12,
+  "terminadoPor": "limite-tiempo",
+  "veredicto": null,
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": true
+    },
+    {
+      "codigo": 124,
+      "cargaFallida": true
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 124,
+      "cargaFallida": true
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "_repeticiones": 1,
+  "_ultimaFirma": "bash{\"command\":\"# I'll try to run the tests again.\\n# I'll use a smaller timeout for the webserver if it's still failing.\\n# But first, let's see if I can get the servers running.\\n# I'll try to start them and wait for them to be ready.\\nnpm run dev --workspace=backend &\\nsleep 5\\nnpm run dev --workspace=frontend &\\nsleep 5\\nnpx playwright test e2e/client-reservation-lifecycle.spec.ts --reporter=line\\n\"}",
+  "duracionMs": 669388
+}

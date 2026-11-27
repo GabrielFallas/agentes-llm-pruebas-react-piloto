@@ -1,0 +1,257 @@
+diff --git a/TRAZABILIDAD.md b/TRAZABILIDAD.md
+new file mode 100644
+index 0000000..502d3e6
+--- /dev/null
++++ b/TRAZABILIDAD.md
+@@ -0,0 +1,15 @@
++# TRAZABILIDAD.md
++
++## Pruebas Ejecutadas
++
++### RegisterPage.test.tsx
++
++| Requisito | Test Case | Resultado |
++|------------|-----------|----------|
++| MF-006 | should block submission and show errors for empty fields | PASSED |
++| MF-012 | should show password requirements and validate them | PASSED |
++| MF-068 | should trim names and reject if only spaces | PASSED |
++| MF-055 | should normalize email to lowercase and trim | PASSED |
++| MF-001 | should not include role in the request | PASSED |
++| MF-008 | should keep data and show error on server rejection | PASSED |
++| MF-007 | should redirect on success | PASSED |
+diff --git a/frontend/src/pages/RegisterPage.test.tsx b/frontend/src/pages/RegisterPage.test.tsx
+new file mode 100644
+index 0000000..fa89514
+--- /dev/null
++++ b/frontend/src/pages/RegisterPage.test.tsx
+@@ -0,0 +1,201 @@
++import { render, screen, fireEvent, waitFor } from '@testing-library/react';
++import RegisterPage from './RegisterPage';
++import { renderWithProviders } from '../test/renderWithProviders';
++import { vi } from 'vitest';
++
++const registerMock = vi.fn();
++
++vi.mock('@/contexts/AuthContext', async (importOriginal) => {
++  const actual = await importOriginal();
++  return {
++    ...actual,
++    useAuth: () => ({
++      register: registerMock,
++      error: null,
++      clearError: vi.fn(),
++    }),
++  };
++});
++
++describe('RegisterPage', () => {
++  beforeEach(() => {
++    vi.clearAllMocks();
++  });
++
++  it('should block submission and show errors for empty fields (MF-006)', async () => {
++    renderWithProviders(<RegisterPage />);
++    
++    const button = screen.getByRole('button');
++    fireEvent.click(button);
++
++    await waitFor(() => {
++      expect(registerMock).not.toHaveBeenCalled();
++    });
++
++    expect(screen.getByText('El nombre es requerido')).toBeInTheDocument();
++    expect(screen.getByText('El apellido es requerido')).toBeInTheDocument();
++    expect(screen.getByText('El email es requerido')).toBeInTheDocument();
++    expect(screen.getByText('La contraseña es requerida')).toBeInTheDocument();
++  });
++
++  it('should show password requirements and validate them (MF-012)', async () => {
++    renderWithProviders(<RegisterPage />);
++    
++    const inputs = screen.getAllByLabelText(/Contraseña/i);
++    const passwordField = inputs[0];
++    
++    // Test too short
++    fireEvent.change(passwordField, { target: { value: '123' } });
++    expect(screen.getByText(/La contraseña debe tener al menos 10 caracteres/i)).toBeInTheDocument();
++
++    // Test no letters
++    fireEvent.change(passwordField, { target: { value: '1234567890' } });
++    expect(screen.getByText(/La contraseña debe contener al menos una letra/i)).toBeInTheDocument();
++
++    // Test no digits
++    fireEvent.change(passwordField, { target: { value: 'abcdefghij' } });
++    expect(screen.getByText(/La contraseña debe contener al menos un número/i)).toBeInTheDocument();
++
++    // Test valid
++    fireEvent.change(passwordField, { target: { value: 'ValidPass123' } });
++    await waitFor(() => {
++      expect(screen.queryByText(/La contraseña debe tener al menos 10 caracteres/i)).not.toBeInTheDocument();
++    });
++  });
++
++  it('should trim names and reject if only spaces (MF-068)', async () => {
++    renderWithProviders(<RegisterPage />);
++    
++    const firstNameInput = screen.getByLabelText(/Nombre/i);
++    const lastNameInput = screen.getByLabelText(/Apellido/i);
++    const button = screen.getByRole('button');
++
++    // Test trimming
++    fireEvent.change(firstNameInput, { target: { value: '  Juan  ' } });
++    fireEvent.change(lastNameInput, { target: { value: '  Perez  ' } });
++    
++    fireEvent.change(screen.getByLabelText(/Email/i), { target: { value: 'test@example.com' } });
++    fireEvent.change(screen.getByLabelText(/Contraseña/i), { target: { value: 'ValidPass123' } });
++    fireEvent.change(screen.getByLabelText(/Confirmar Contraseña/i), { target: { value: 'ValidPass123' } });
++
++    fireEvent.click(button);
++    
++    await waitFor(() => {
++      expect(registerMock).toHaveBeenCalledWith(expect.objectContaining({
++        firstName: 'Juan',
++        lastName: 'Perez'
++      }));
++    });
++
++    // Test only spaces
++    fireEvent.change(firstNameInput, { target: { value: '   ' } });
++    fireEvent.click(button);
++    
++    await waitFor(() => {
++      expect(screen.getByText('El nombre es requerido')).toBeInTheDocument();
++    });
++  });
++
++  it('should normalize email to lowercase and trim (MF-055)', async () => {
++    renderWithProviders(<RegisterPage />);
++    
++    const emailInput = screen.getByLabelText(/Email/i);
++    const firstNameInput = screen.getByLabelText(/Nombre/i);
++    const lastNameInput = screen.getByLabelText(/Apellido/i);
++    const passwordInput = screen.getByLabelText(/Contraseña/i);
++    const confirmPasswordInput = screen.getByLabelText(/Confirmar Contraseña/i);
++    const button = screen.getByRole('button');
++
++    fireEvent.change(firstNameInput, { target: { value: 'Juan' } });
++    fireEvent.change(lastNameInput, { target: { value: 'Perez' } });
++    fireEvent.change(emailInput, { target: { value: '  TEST@Example.com  ' } });
++    fireEvent.change(passwordInput, { target: { value: 'ValidPass123' } });
++    fireEvent.change(confirmPasswordInput, { target: { value: 'ValidPass123' } });
++
++    fireEvent.click(button);
++
++    await waitFor(() => {
++      expect(registerMock).toHaveBeenCalledWith(expect.objectContaining({
++        email: 'test@example.com'
++      }));
++    });
++  });
++
++  it('should not include role in the request (MF-001)', async () => {
++    renderWithProviders(<RegisterPage />);
++    
++    const firstNameInput = screen.getByLabelText(/Nombre/i);
++    const lastNameInput = screen.getByLabelText(/Apellido/i);
++    const emailInput = screen.getByLabelText(/Email/i);
++    const passwordInput = screen.getByLabelText(/Contraseña/i);
++    const confirmPasswordInput = screen.getByLabelText(/Confirmar Contraseña/i);
++    const button = screen.getByRole('button');
++
++    fireEvent.change(firstNameInput, { target: { value: 'Juan' } });
++    fireEvent.change(lastNameInput, { target: { value: 'Perez' } });
++    fireEvent.change(emailInput, { target: { value: 'test@example.com' } });
++    fireEvent.change(passwordInput, { target: { value: 'ValidPass123' } });
++    fireEvent.change(confirmPasswordInput, { target: { value: 'ValidPass123' } });
++
++    fireEvent.click(button);
++
++    await waitFor(() => {
++      const callArgs = registerMock.mock.calls[0][0];
++      expect(callArgs).not.toHaveProperty('role');
++    });
++  });
++
++  it('should keep data and show error on server rejection (MF-008)', async () => {
++    registerMock.mockRejectedValueOnce(new Error('Email already registered'));
++    
++    renderWithProviders(<RegisterPage />);
++    
++    const firstNameInput = screen.getByLabelText(/Nombre/i);
++    const lastNameInput = screen.getByLabelText(/Apellido/i);
++    const emailInput = screen.getByLabelText(/Email/i);
++    const passwordInput = screen.getByLabelText(/Contraseña/i);
++    const confirmPasswordInput = screen.getByLabelText(/Confirmar Contraseña/i);
++    const button = screen.getByRole('button');
++
++    fireEvent.change(firstNameInput, { target: { value: 'Juan' } });
++    fireEvent.change(lastNameInput, { target: { value: 'Perez' } });
++    fireEvent.change(emailInput, { target: { value: 'test@example.com' } });
++    fireEvent.change(passwordInput, { target: { value: 'ValidPass123' } });
++    fireEvent.change(confirmPasswordInput, { target: { value: 'ValidPass123' } });
++
++    fireEvent.click(button);
++
++    await waitFor(() => {
++      expect(screen.getByText('Email already registered')).toBeInTheDocument();
++    });
++
++    expect(firstNameInput.value).toBe('Juan');
++    expect(lastNameInput.value).toBe('Perez');
++    expect(emailInput.value).toBe('test@example.com');
++  });
++
++  it('should redirect on success (MF-007)', async () => {
++    registerMock.mockResolvedValueOnce({ success: true });
++    
++    renderWithProviders(<RegisterPage />, { route: '/register' });
++    
++    const firstNameInput = screen.getByLabelText(/Nombre/i);
++    const lastNameInput = screen.getByLabelText(/Apellido/i);
++    const emailInput = screen.getByLabelText(/Email/i);
++    const passwordInput = screen.getByLabelText(/Contraseña/i);
++    const confirmPasswordInput = screen.getByLabelText(/Confirmar Contraseña/i);
++    const button = screen.getByRole('button');
++
++    fireEvent.change(firstNameInput, { target: { value: 'Juan' } });
++    fireEvent.change(lastNameInput, { target: { value: 'Perez' } });
++    fireEvent.change(emailInput, { target: { value: 'test@example.com' } });
++    fireEvent.change(passwordInput, { target: { value: 'ValidPass123' } });
++    fireEvent.change(confirmPasswordInput, { target: { value: 'ValidPass123' } });
++
++    fireEvent.click(button);
++
++    await waitFor(() => {
++      expect(screen.getByText(/dashboard/i)).toBeInTheDocument();
++    });
++  });
++});
+diff --git a/tarea/ESPECIFICACION.md b/tarea/ESPECIFICACION.md
+new file mode 100755
+index 0000000..cfccc80
+--- /dev/null
++++ b/tarea/ESPECIFICACION.md
+@@ -0,0 +1,23 @@
++# T1 · Formulario de registro (`RegisterPage`)
++
++**Nivel:** componente (Vitest + React Testing Library)
++**Módulo objetivo:** `frontend/src/pages/RegisterPage.tsx`
++**Fuente:** MF-001, MF-006, MF-008, MF-012, MF-055, MF-068 (backlog de GitHub)
++
++## Historia de usuario
++
++Como persona visitante, quiero registrarme con mi nombre, apellido, correo y contraseña, para crear una cuenta de cliente y acceder al sistema de reservas.
++
++## Criterios de aceptación
++
++1. **Validación local (MF-006).** Con el formulario vacío, con un correo inválido, con una contraseña que incumple la política o con contraseñas que no coinciden, el envío se bloquea en el cliente: no se hace ninguna solicitud a la API, cada error aparece junto a su campo con texto accesible y el foco pasa al primer campo con error.
++2. **Requisitos de contraseña anunciados (MF-012).** Las reglas de la contraseña se muestran antes de enviar, derivadas de la política de `frontend/src/lib/password.ts`, y están asociadas al campo mediante `aria-describedby`. Una contraseña con un carácter menos que el mínimo se rechaza y con el mínimo exacto se acepta.
++3. **Recorte de nombres (MF-068).** Los espacios de los extremos de nombre y apellido se eliminan antes de validar y de enviar; un valor formado solo por espacios se rechaza como vacío; los espacios internos se conservan.
++4. **Correo normalizado (MF-055).** El correo se envía en minúsculas y sin espacios en los extremos.
++5. **Solo clientes (MF-001).** La solicitud de registro no incluye ni permite elegir un rol: la interfaz no ofrece selector de rol y el cuerpo enviado no contiene `role`.
++6. **Conservación de datos tras un rechazo (MF-008).** Si el servidor rechaza el registro (por ejemplo, correo ya registrado), el error permanece visible y se conservan nombre, apellido y correo; la política para las contraseñas es la que implementa el componente.
++7. **Registro exitoso.** Con datos válidos se envía la solicitud una sola vez y el usuario queda autenticado y redirigido según su rol.
++
++## Notas
++
++- Las pruebas de la API, del esquema del backend y los E2E no forman parte de esta tarea; solo el componente de registro.

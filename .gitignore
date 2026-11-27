@@ -1,0 +1,11 @@
+node_modules/
+trabajo/
+mesafacil2026/
+runs/*
+!runs/base-manifiesto.json
+runs-archivo/
+runs-v3/
+runs-v3-coder30b/
+conference.antes-*.tex
+*.bak
+*.log.tmp

@@ -1,0 +1,72 @@
+{
+  "turnos": 40,
+  "llamadas": {
+    "total": 40,
+    "porHerramienta": {
+      "bash": 15,
+      "read_file": 10,
+      "write_file": 15
+    },
+    "mcp": 0,
+    "noMcp": 40
+  },
+  "iteraciones": 10,
+  "tokens": {
+    "entrada": 785440,
+    "salida": 26843,
+    "maxPrompt": 32690
+  },
+  "erroresDeHerramienta": 13,
+  "empujones": 0,
+  "compactaciones": 21,
+  "terminadoPor": "error-modelo",
+  "veredicto": null,
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "_repeticiones": 1,
+  "_ultimaFirma": "bash{\"command\":\"npm run test --workspace=frontend -- RegisterPage.test.tsx\"}",
+  "duracionMs": 345577
+}

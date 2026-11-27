@@ -1,0 +1,47 @@
+{
+  "inicio": "2026-11-23T01:59:05.702Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 3,
+    "pasadas": 1,
+    "fallidas": 2,
+    "errorCarga": false,
+    "estados": {
+      "Ciclo de vida de reserva del cliente › 1. Crear una nueva reserva": "passed",
+      "Ciclo de vida de reserva del cliente › 2. Editar una reserva existente": "failed",
+      "Ciclo de vida de reserva del cliente › 3. Cancelar una reserva activa": "failed"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 1,
+  "defectos": [
+    {
+      "id": "T3-D1",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    },
+    {
+      "id": "T3-D2",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    },
+    {
+      "id": "T3-D3",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    }
+  ],
+  "fragilidad": {
+    "pruebasQueFallan": 0,
+    "proporcion": 0
+  },
+  "estabilidad": {
+    "ejecuciones": 3,
+    "identicas": true
+  },
+  "fin": "2026-11-23T02:01:27.834Z",
+  "duracion_s": 142
+}

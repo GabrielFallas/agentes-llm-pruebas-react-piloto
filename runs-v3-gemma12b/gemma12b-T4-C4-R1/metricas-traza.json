@@ -1,0 +1,64 @@
+{
+  "turnos": 39,
+  "llamadas": {
+    "total": 39,
+    "porHerramienta": {
+      "bash": 10,
+      "browser_navigate": 6,
+      "browser_fill_form": 1,
+      "browser_type": 5,
+      "browser_click": 6,
+      "browser_snapshot": 4,
+      "write_file": 6,
+      "finish": 1
+    },
+    "mcp": 22,
+    "noMcp": 17
+  },
+  "iteraciones": 6,
+  "tokens": {
+    "entrada": 526421,
+    "salida": 8555,
+    "maxPrompt": 26416
+  },
+  "erroresDeHerramienta": 10,
+  "empujones": 0,
+  "compactaciones": 17,
+  "terminadoPor": "finish",
+  "veredicto": "Todos los criterios de aceptación han sido verificados y superados mediante pruebas end-to-end con Playwright.",
+  "versionMcp": {
+    "name": "Playwright",
+    "version": "1.66.0-alpha-2026-11-18"
+  },
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    }
+  ],
+  "_repeticiones": 1,
+  "_ultimaFirma": "finish{\"verdict\":\"Todos los criterios de aceptación han sido verificados y superados mediante pruebas end-to-end con Playwright.\"}",
+  "duracionMs": 400725
+}

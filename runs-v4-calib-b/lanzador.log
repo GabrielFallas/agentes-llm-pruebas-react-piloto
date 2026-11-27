@@ -1,0 +1,14 @@
+gemma12b-T1-C1-R0 [v4-agente-robusto/agente-min-v4.mjs]  ejecutable=true  aprobadas=4
+gemma12b-T1-C2-R0 [v4-agente-robusto/agente-min-v4.mjs]  ejecutable=true  aprobadas=3
+gemma12b-T2-C1-R0 [v4-agente-robusto/agente-min-v4.mjs]  ejecutable=true  aprobadas=0
+gemma12b-T2-C2-R0 [v4-agente-robusto/agente-min-v4.mjs]  ejecutable=false  aprobadas=0
+gemma12b-T3-C1-R0 [v4-agente-robusto/agente-min-v4.mjs]  ejecutable=false  aprobadas=0
+gemma12b-T3-C4-R0 [v4-agente-robusto/agente-min-v4.mjs]  ejecutable=false  aprobadas=0
+gemma12b-T4-C1-R0 [v4-agente-robusto/agente-min-v4.mjs]  ejecutable=false  aprobadas=0
+gemma12b-T4-C4-R0 [v4-agente-robusto/agente-min-v4.mjs]  ejecutable=true  aprobadas=0
+
+Corridas evaluadas: 8 (esperadas 8)
+Suite ejecutable:   4/8  (umbral 6/8)
+>=1 prueba aprobada: 2/8  (umbral 3/8)
+
+COMPUERTA: NO (no lanzar la corrida principal; ver Fase 4: modelo más capaz)

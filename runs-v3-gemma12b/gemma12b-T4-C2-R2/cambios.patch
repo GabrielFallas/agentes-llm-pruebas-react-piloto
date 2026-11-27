@@ -1,0 +1,129 @@
+diff --git a/e2e/restaurant-admin-tables-stats.spec.ts`) b/e2e/restaurant-admin-tables-stats.spec.ts`)
+new file mode 100644
+index 0000000..865dcc4
+--- /dev/null
++++ b/e2e/restaurant-admin-tables-stats.spec.ts`)
+@@ -0,0 +1,95 @@
++import { test, expect } from '@playwright/test';
++
++test.describe('Gestión de mesas y estadísticas - Administrador', () => {
++  let password = process.env.SEED_PASSWORD;
++
++  test.beforeEach(async ({ page }) => {
++    // Login como administrador
++    await page.goto('/login');
++    await page.fill('input[name="email"]', 'restaurant@mesafacil.com');
++    await page.fill('input[name="password"]', password);
++    await page.click('button[type="submit"]');
++    await page.waitForURL('**/restaurant-admin-dashboard');
++  });
++
++  test('Crear una mesa con éxito y verificar estadísticas', async ({ page }) => {
++    // Ir a la pestaña de mesas
++    await page.click('text=Mesas');
++    
++    // Abrir formulario de nueva mesa
++    await page.click('button:has-text("Agregar Nueva Mesa")');
++    
++    const newTableName = `Mesa Especial ${Date.now()}`;
++    const newCapacity = 5;
++
++    await page.fill('#new-table-name', newTableName);
++    await page.fill('#new-table-capacity', newCapacity.toString());
++    await page.click('button:has-text("Crear Mesa")');
++
++    // Verificación de éxito (Criterio 2)
++    const successAlert = page.locator('role=alert'); // El componente de éxito suele ser un alert o similar
++    // Según el código, se usa un estado successMessage que renderiza un mensaje.
++    // Buscamos el texto de éxito.
++    await expect(page.locator('text=Mesa "').toContainText(newTableName)).toBeVisible();
++
++    // Verificar que aparece en la lista (Criterio 1)
++    await page.click('text=Resumen');
++    // El resumen muestra estadísticas. Verificamos que la estadística de mesas no sea 0
++    // si ya hay mesas (la semilla tiene 4).
++    const tableStats = page.locator('text=Total de mesas');
++    await expect(tableStats).not.toContainText('0');
++  });
++
++  test('Rechazar nombre de mesa duplicado', async ({ page }) => {
++    await page.click('text=Mesas');
++    await page.click('button:has-text("Agregar Nueva Mesa")');
++
++    // "Mesa 1" ya existe en la semilla
++    await page.fill('#new-table-name', 'Mesa 1');
++    await page.fill('#new-table-capacity', '2');
++    await page.click('button:has-text("Crear Mesa")');
++
++    // Verificación de error (Criterio 3)
++    // El código indica que si es 409, el error se asocia al campo 'nombre'
++    const nameError = page.locator('#new-table-name').getAttribute('aria-describedby');
++    // El código usa un estado errorNuevaMesa que pone el mensaje en el campo.
++    // Verificamos que el campo tenga el mensaje de error del servidor.
++    await expect(page.locator('#new-table-name')).toHaveAttribute('aria-invalid', 'true');
++    
++    // El mensaje de error debería ser "Ya existe una mesa con este nombre" (según el controlador)
++    // Pero el frontend lo muestra en el campo.
++    await expect(page.locator('#new-table-name')).toContainText('Ya existe una mesa con este nombre');
++  });
++
++  test('Validar límites de capacidad', async ({ page }) => {
++    await page.click('text=Mesas');
++    await page.click('button:has-text("Agregar Nueva Mesa")');
++
++    // Caso 0 (Criterio 4)
++    await page.fill('#new-table-name', 'Mesa Invalida 0');
++    await page.fill('#new-table-capacity', '0');
++    await page.click('button:has-text("Crear Mesa")');
++    await expect(page.locator('#new-table-capacity')).toContainText('La capacidad debe ser al menos 1');
++
++    // Caso 21 (Criterio 4)
++    await page.fill('#new-table-name', 'Mesa Invalida 21');
++    await page.fill('#new-table-capacity', '21');
++    // El máximo lo da la configuración. Si no cargó, el servidor dará 400.
++    await page.click('button:has-text("Crear Mesa")');
++    // El controlador devuelve 400 con "Capacidad inválida" o el mensaje de Zod.
++    await expect(page.locator('#new-table-capacity')).toContainText(/Capacidad/);
++  });
++
++  test('Estadísticas coherentes con reservas existentes', async ({ page }) => {
++    await page.click('text=Resumen');
++    
++    // Verificamos que los valores no sean cero (Criterio 5)
++    // Como hay datos sembrados, las estadísticas deberían tener valores.
++    const totalReservas = page.locator('text=Total de reservas');
++    await expect(totalReservas).not.toContainText('0');
++    
++    // Verificamos que la estadística de mesas sea coherente (Criterio 5)
++    const totalMesas = page.locator('text=Total de mesas');
++    await expect(totalMesas).not.toContainText('0');
++  });
++});
+diff --git a/tarea/ESPECIFICACION.md b/tarea/ESPECIFICACION.md
+new file mode 100755
+index 0000000..f380241
+--- /dev/null
++++ b/tarea/ESPECIFICACION.md
+@@ -0,0 +1,22 @@
++# T4 · El administrador de restaurante crea una mesa y consulta estadísticas
++
++**Nivel:** end-to-end (Playwright)
++**Flujo:** `/restaurant-admin-dashboard` con la sesión de `restaurant@mesafacil.com`
++**Fuente:** MF-053, MF-058, MF-059, MF-067, MF-138 (backlog de GitHub)
++
++## Historia de usuario
++
++Como administrador de restaurante, quiero crear mesas y consultar las estadísticas de reservas, para dimensionar la capacidad del restaurante y seguir su ocupación.
++
++## Criterios de aceptación
++
++1. **Crear una mesa.** Con un nombre nuevo (la semilla ocupa «Mesa 1» a «Mesa 4») y una capacidad válida, la mesa se crea y aparece en el listado de mesas.
++2. **Confirmación accesible (MF-059).** Al crear la mesa con éxito se muestra una confirmación anunciada mediante una región activa; si la creación falla, se muestra el error y no la confirmación.
++3. **Nombre duplicado (MF-058, MF-138).** Un nombre que ya existe, también cuando solo difiere en mayúsculas («Mesa 1» y «mesa 1»), se rechaza: el mensaje del servidor se muestra asociado al campo «Nombre» dentro del formulario, no en un `alert()`, y se conservan los valores escritos.
++4. **Capacidad (MF-067).** Se aceptan capacidades de 1 a 20 personas, incluidas las impares (por ejemplo 3 y 12), y se rechazan 0 y 21 con un mensaje claro.
++5. **Estadísticas coherentes (MF-053).** El resumen del administrador muestra las estadísticas de reservas, y los valores corresponden a las reservas existentes: no aparecen en cero cuando hay reservas, y cambian de forma consistente cuando se crea una reserva.
++6. **Intervalos de estadísticas.** [POR CONFIRMAR con el equipo: el comportamiento de los intervalos de fechas del resumen; hasta confirmarlo, esta tarea solo exige la coherencia del criterio 5.]
++
++## Notas
++
++- El sistema se ejecuta con datos sembrados (`npm run db:seed`) y la contraseña de las cuentas de ejemplo está en la variable de entorno `SEED_PASSWORD`.

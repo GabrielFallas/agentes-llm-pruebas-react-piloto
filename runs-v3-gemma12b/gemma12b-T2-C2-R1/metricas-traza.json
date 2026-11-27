@@ -1,0 +1,72 @@
+{
+  "turnos": 60,
+  "llamadas": {
+    "total": 60,
+    "porHerramienta": {
+      "bash": 49,
+      "read_file": 11
+    },
+    "mcp": 0,
+    "noMcp": 60
+  },
+  "iteraciones": 10,
+  "tokens": {
+    "entrada": 974413,
+    "salida": 12066,
+    "maxPrompt": 26306
+  },
+  "erroresDeHerramienta": 7,
+  "empujones": 0,
+  "compactaciones": 21,
+  "terminadoPor": "limite-turnos",
+  "veredicto": null,
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "_repeticiones": 6,
+  "_ultimaFirma": "bash{\"command\":\"# I will check the `isValidReservationTimeRange` function again.\\n# It's in `frontend/src/pages/ClientDashboardPage.tsx`.\\n# I'll check the `isValidTimeRange` function in `frontend/src/utils/timeRange.ts`.\\n# The test is failing because it's not finding the button.\\n# I'll use a more robust way to find the button.\\n# I'll also check if the form is actually rendered.\\n# The error \\\"Unable to find a label with the text of: /crear reserva/i\\\" suggests that the button text is different.\\n# Let's check the button text in the code.\\n# Line 1195: 'Crear Reserva'\\n# Wait, the test is failing because it's not finding the button.\\n# It could be because the form is not rendered yet or the button is hidden.\\n# I'll use a more generic query for the button to see what's there.\\n\"}",
+  "bucles": 6,
+  "duracionMs": 156711
+}

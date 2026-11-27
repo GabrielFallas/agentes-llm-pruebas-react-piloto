@@ -1,0 +1,16 @@
+[gemma12b-T1-C1-R0] agente (gemma4:12b, C1, réplica 0)
+[gemma12b-T1-C1-R0] evaluación
+[gemma12b-T1-C1-R0] listo: agente 95s (finish, 10 ejec., 23 llamadas, mcp 0); suite 4/7; defectos 0/3; eval 16s
+Plan terminado
+[gemma12b-T2-C1-R0] agente (gemma4:12b, C1, réplica 0)
+[gemma12b-T2-C1-R0] evaluación
+[gemma12b-T2-C1-R0] listo: agente 236s (finish, 10 ejec., 45 llamadas, mcp 0); suite 0/4; defectos -; eval 24s
+Plan terminado
+[gemma12b-T3-C1-R0] agente (gemma4:12b, C1, réplica 0)
+[gemma12b-T3-C1-R0] evaluación
+[gemma12b-T3-C1-R0] listo: agente 69s (limite-turnos, 0 ejec., 60 llamadas, mcp 0); suite 0/0; defectos -; eval 5s
+Plan terminado
+[gemma12b-T4-C1-R0] agente (gemma4:12b, C1, réplica 0)
+[gemma12b-T4-C1-R0] evaluación
+[gemma12b-T4-C1-R0] listo: agente 190s (limite-turnos, 0 ejec., 59 llamadas, mcp 0); suite ausente; defectos -; eval 0s
+Plan terminado

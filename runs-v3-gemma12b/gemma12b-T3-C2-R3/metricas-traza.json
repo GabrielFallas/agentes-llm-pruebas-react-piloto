@@ -1,0 +1,52 @@
+{
+  "turnos": 36,
+  "llamadas": {
+    "total": 35,
+    "porHerramienta": {
+      "bash": 22,
+      "read_file": 8,
+      "write_file": 5
+    },
+    "mcp": 0,
+    "noMcp": 35
+  },
+  "iteraciones": 5,
+  "tokens": {
+    "entrada": 584031,
+    "salida": 23631,
+    "maxPrompt": 28349
+  },
+  "erroresDeHerramienta": 8,
+  "empujones": 1,
+  "compactaciones": 14,
+  "terminadoPor": null,
+  "veredicto": null,
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "_repeticiones": 1,
+  "_ultimaFirma": "bash{\"command\":\"npx playwright test e2e/client-reservation-lifecycle.spec.ts --reporter=line\"}",
+  "duracionMs": 348933
+}

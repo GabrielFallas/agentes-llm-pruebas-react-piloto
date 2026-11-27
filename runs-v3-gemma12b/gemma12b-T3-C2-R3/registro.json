@@ -1,0 +1,33 @@
+{
+  "id": "gemma12b-T3-C2-R3",
+  "version": "v3-agente-minimo",
+  "modelo": "gemma4:12b",
+  "tarea": "T3",
+  "configuracion": "C2",
+  "replica": 3,
+  "semilla": 20261125,
+  "rag": true,
+  "mcp": false,
+  "imagen": "mf-agente-v3:6cfe042",
+  "baseSha": "6cfe042e402f80db664cd27754903c668b7aab73",
+  "playwrightMcp": null,
+  "ollama": {
+    "urlAnfitrion": "http://127.0.0.1:11434",
+    "numCtx": 32768,
+    "temperatura": 0.2,
+    "version": "0.40.16"
+  },
+  "recursos": {
+    "cpus": 4,
+    "memoria": "5g"
+  },
+  "inicio": "2026-11-23T02:25:24.003Z",
+  "errorEntorno": "Error: spawn ENAMETOOLONG\n    at ChildProcess.spawn (node:internal/child_process:458:11)\n    at spawn (node:child_process:813:9)\n    at file:///<RAIZ>/scripts/agente-min.mjs:73:18\n    at new Promise (<anonymous>)\n    at dockerExec (file:///<RAIZ>/scripts/agente-min.mjs:72:10)\n    at ejecutarAgente (file:///<RAIZ>/scripts/agente-min.mjs:263:31)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async corridaV3 (file:///<RAIZ>/scripts/corrida-v3.mjs:273:22)\n    at async file:///<RAIZ>/scripts/ejecutar-v3.mjs:29:5",
+  "duracionAgente_s": 349,
+  "terminadoPor": "error-arnes",
+  "archivosCambiados": [
+    "e2e/client-reservation-lifecycle.spec.ts"
+  ],
+  "codigoProductivoModificado": [],
+  "evaluacionRecuperada": "2026-11-23T03:36:06.603Z"
+}

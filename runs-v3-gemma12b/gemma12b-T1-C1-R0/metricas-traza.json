@@ -1,0 +1,73 @@
+{
+  "turnos": 37,
+  "llamadas": {
+    "total": 37,
+    "porHerramienta": {
+      "bash": 15,
+      "read_file": 10,
+      "write_file": 11,
+      "finish": 1
+    },
+    "mcp": 0,
+    "noMcp": 37
+  },
+  "iteraciones": 10,
+  "tokens": {
+    "entrada": 629283,
+    "salida": 20274,
+    "maxPrompt": 28245
+  },
+  "erroresDeHerramienta": 10,
+  "empujones": 0,
+  "compactaciones": 20,
+  "terminadoPor": "finish",
+  "veredicto": "Las pruebas cubren la mayoría de los requisitos. Los fallos en MF-068 y MF-001 (redirección) se deben a que el componente actual no implementa el recorte de strings ni la redirección tras el éxito, incumpliendo la especificación.",
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "_repeticiones": 1,
+  "_ultimaFirma": "finish{\"verdict\":\"Las pruebas cubren la mayoría de los requisitos. Los fallos en MF-068 y MF-001 (redirección) se deben a que el componente actual no implementa el recorte de strings ni la redirección tras el éxito, incumpliendo la especificación.\"}",
+  "duracionMs": 273534
+}

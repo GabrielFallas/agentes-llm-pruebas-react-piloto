@@ -1,0 +1,65 @@
+{
+  "consulta": "[omitida: es el texto de tareas/Tn.md]",
+  "fragmentos": [
+    {
+      "rango": 1,
+      "idFragmento": "F609",
+      "tipo": "docs",
+      "puntaje": 0.01877,
+      "semantico": 0.7962,
+      "bm25": 32.898,
+      "fuente": "docs/docs/qa/modulos.md",
+      "lineas": "92-112",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1298
+    },
+    {
+      "rango": 2,
+      "idFragmento": "F848",
+      "tipo": "pruebas",
+      "puntaje": 0.01027,
+      "semantico": 0.3649,
+      "bm25": 43.802,
+      "fuente": "pruebas/backend/src/services/reservationService.businessRules.test.ts",
+      "lineas": "149-184",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1211
+    },
+    {
+      "rango": 3,
+      "idFragmento": "F1149",
+      "tipo": "pruebas",
+      "puntaje": 0.00844,
+      "semantico": 0.3566,
+      "bm25": 40.105,
+      "fuente": "pruebas/frontend/src/pages/SystemAdminDashboardPage.createUser.test.tsx",
+      "lineas": "39-80",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1218
+    },
+    {
+      "rango": 4,
+      "idFragmento": "F245",
+      "tipo": "codigo",
+      "puntaje": 0.00608,
+      "semantico": 0.4368,
+      "bm25": 33.82,
+      "fuente": "codigo/frontend/src/lib/adminForms.ts",
+      "lineas": "1-33",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1231
+    },
+    {
+      "rango": 5,
+      "idFragmento": "F248",
+      "tipo": "codigo",
+      "puntaje": 0.00518,
+      "semantico": 0.3911,
+      "bm25": 31.377,
+      "fuente": "codigo/frontend/src/lib/documentTitle.ts",
+      "lineas": "1-34",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1237
+    }
+  ]
+}

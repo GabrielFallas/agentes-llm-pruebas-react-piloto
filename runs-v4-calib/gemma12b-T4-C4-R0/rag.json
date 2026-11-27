@@ -1,0 +1,50 @@
+{
+  "consulta": "[omitida: es el texto de tareas/Tn.md]",
+  "fragmentos": [
+    {
+      "rango": 1,
+      "idFragmento": "F1784",
+      "puntaje": 0.839,
+      "fuente": "requisitos/MF-197.md",
+      "lineas": "27-46",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1273
+    },
+    {
+      "rango": 2,
+      "idFragmento": "F1320",
+      "puntaje": 0.83,
+      "fuente": "requisitos/MF-035.md",
+      "lineas": "1-32",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1204
+    },
+    {
+      "rango": 3,
+      "idFragmento": "F1322",
+      "puntaje": 0.8271,
+      "fuente": "requisitos/MF-035.md",
+      "lineas": "56-77",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1217
+    },
+    {
+      "rango": 4,
+      "idFragmento": "F1635",
+      "puntaje": 0.8117,
+      "fuente": "requisitos/MF-151.md",
+      "lineas": "1-27",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1295
+    },
+    {
+      "rango": 5,
+      "idFragmento": "F1331",
+      "puntaje": 0.8111,
+      "fuente": "requisitos/MF-039.md",
+      "lineas": "1-31",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1213
+    }
+  ]
+}

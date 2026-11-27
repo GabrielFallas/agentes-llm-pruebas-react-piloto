@@ -1,0 +1,15 @@
+{
+  "inicio": "2026-11-27T20:42:14.665Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 0,
+    "pasadas": 0,
+    "fallidas": 0,
+    "errorCarga": true,
+    "estados": {}
+  },
+  "ejecutable": false,
+  "aprobadasBase": 0,
+  "fin": "2026-11-27T20:42:16.224Z",
+  "duracion_s": 2
+}

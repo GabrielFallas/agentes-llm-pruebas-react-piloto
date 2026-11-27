@@ -1,0 +1,80 @@
+{
+  "turnos": 49,
+  "llamadas": {
+    "total": 49,
+    "porHerramienta": {
+      "bash": 14,
+      "read_file": 1,
+      "browser_navigate": 1,
+      "browser_fill_form": 1,
+      "browser_type": 5,
+      "browser_click": 14,
+      "write_file": 12,
+      "finish": 1
+    },
+    "mcp": 21,
+    "noMcp": 28
+  },
+  "iteraciones": 10,
+  "tokens": {
+    "entrada": 747727,
+    "salida": 15720,
+    "maxPrompt": 27034
+  },
+  "erroresDeHerramienta": 14,
+  "empujones": 0,
+  "compactaciones": 25,
+  "terminadoPor": "finish",
+  "veredicto": "Las pruebas fallaron debido a problemas con los selectores de texto y la estructura de la página (específicamente los selectores de encabezado y los contenedores de estadísticas). El sistema parece funcionar correctamente, pero las aserciones de Playwright no lograron localizar los elementos exactos en el DOM.",
+  "versionMcp": {
+    "name": "Playwright",
+    "version": "1.66.0-alpha-2026-11-18"
+  },
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": true
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "_repeticiones": 1,
+  "_ultimaFirma": "finish{\"verdict\":\"Las pruebas fallaron debido a problemas con los selectores de texto y la estructura de la página (específicamente los selectores de encabezado y los contenedores de estadísticas). El sistema parece funcionar correctamente, pero las aserciones de Playwright no lograron localizar los elementos exactos en el DOM.\"}",
+  "duracionMs": 508040
+}

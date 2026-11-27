@@ -1,0 +1,21 @@
+{
+  "inicio": "2026-11-23T03:07:06.091Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 1,
+    "pasadas": 0,
+    "fallidas": 1,
+    "errorCarga": false,
+    "estados": {
+      "Administrador puede crear una mesa y ver estadísticas": "failed"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 0,
+  "estabilidad": {
+    "ejecuciones": 3,
+    "identicas": true
+  },
+  "fin": "2026-11-23T03:07:18.623Z",
+  "duracion_s": 13
+}

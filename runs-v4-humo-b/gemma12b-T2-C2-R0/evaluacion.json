@@ -1,0 +1,52 @@
+{
+  "inicio": "2026-11-27T21:04:28.455Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 4,
+    "pasadas": 2,
+    "fallidas": 2,
+    "errorCarga": false,
+    "estados": {
+      "ClientDashboardPage - Formulario de Reserva debe enviar el formulario correctamente con datos válidos": "failed",
+      "ClientDashboardPage - Formulario de Reserva debe mostrar error si la hora de fin es anterior a la de inicio": "passed",
+      "ClientDashboardPage - Formulario de Reserva debe mostrar error si la fecha es pasada": "passed",
+      "ClientDashboardPage - Formulario de Reserva debe mostrar errores de validación de campo al intentar enviar con datos incompletos": "failed"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 2,
+  "cobertura": {
+    "lineas": 48.81,
+    "ramas": 69.52
+  },
+  "defectos": [
+    {
+      "id": "T2-D1",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    },
+    {
+      "id": "T2-D2",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    },
+    {
+      "id": "T2-D3",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    }
+  ],
+  "fragilidad": {
+    "pruebasQueFallan": 0,
+    "proporcion": 0
+  },
+  "estabilidad": {
+    "ejecuciones": 4,
+    "identicas": true
+  },
+  "fin": "2026-11-27T21:04:44.495Z",
+  "duracion_s": 16
+}

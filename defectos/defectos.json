@@ -1,0 +1,30 @@
+{
+  "descripcion": "Defectos sembrados (v3), fijados antes de ejecutar las corridas. Cada uno es un reemplazo literal en un archivo del frontend, vinculado a un criterio de aceptación de la tarea. Un defecto se considera detectado si al menos una prueba que aprueba en el sistema original falla con el defecto aplicado.",
+  "T1": [
+    { "id": "T1-D1", "criterio": "CA1 (MF-006) contraseñas que no coinciden", "archivo": "frontend/src/pages/RegisterPage.tsx", "buscar": "data.password === data.confirmPassword", "reemplazar": "true" },
+    { "id": "T1-D2", "criterio": "CA2 (MF-012) longitud mínima de la contraseña", "archivo": "frontend/src/lib/password.ts", "buscar": ".min(PASSWORD_MIN_LENGTH, PASSWORD_LENGTH_MESSAGE)", "reemplazar": ".min(PASSWORD_MIN_LENGTH - 1, PASSWORD_LENGTH_MESSAGE)" },
+    { "id": "T1-D3", "criterio": "CA6 (MF-008) conservación del correo tras un rechazo", "archivo": "frontend/src/pages/RegisterPage.tsx", "buscar": "setValue('password', '');", "reemplazar": "setValue('password', ''); setValue('email', '');" }
+  ],
+  "T2": [
+    { "id": "T2-D1", "criterio": "CA2 (MF-030) hora de fin igual a la de inicio", "archivo": "frontend/src/utils/timeRange.ts", "buscar": "end !== null && end > start", "reemplazar": "end !== null && end >= start" },
+    { "id": "T2-D2", "criterio": "CA7 (MF-049) la solicitud lleva los valores elegidos", "archivo": "frontend/src/pages/ClientDashboardPage.tsx", "buscar": "await ReservationService.createReservation(formData);", "reemplazar": "await ReservationService.createReservation({ ...formData, peopleCount: 2 });" },
+    { "id": "T2-D3", "criterio": "CA5 (MF-049) duración máxima derivada de la configuración", "archivo": "frontend/src/pages/ClientDashboardPage.tsx", "buscar": "duration <= settings.maxReservationDurationHours * 60", "reemplazar": "duration <= settings.maxReservationDurationHours * 60 + 60" }
+  ],
+  "T3": [
+    { "id": "T3-D1", "criterio": "CA3 (MF-029) Cancelar no se ofrece en reservas canceladas", "archivo": "frontend/src/pages/ClientDashboardPage.tsx", "buscar": "['PENDING', 'CONFIRMED'];", "reemplazar": "['PENDING', 'CONFIRMED', 'CANCELLED'];" },
+    { "id": "T3-D2", "criterio": "CA6 (MF-038, MF-127) mensaje en español ante un fallo", "archivo": "frontend/src/pages/ClientDashboardPage.tsx", "buscar": "'Error al cancelar la reserva. Por favor, inténtalo de nuevo.'", "reemplazar": "String((error as Error)?.message)" },
+    { "id": "T3-D3", "criterio": "CA5 (MF-038) confirmación accesible de la cancelación", "archivo": "frontend/src/pages/ClientDashboardPage.tsx", "buscar": "setSuccessMessage(`Reserva de ${tableName} cancelada exitosamente`);", "reemplazar": "void tableName;" }
+  ],
+  "T4": [
+    { "id": "T4-D1", "criterio": "CA4 (MF-067) se aceptan capacidades impares", "archivo": "frontend/src/lib/adminForms.ts", "buscar": ".int('La capacidad debe ser un número entero')", "reemplazar": ".int('La capacidad debe ser un número entero').refine((c) => c % 2 === 0, 'La capacidad debe ser par')" },
+    { "id": "T4-D2", "criterio": "CA2 (MF-059) confirmación anunciada al crear la mesa", "archivo": "frontend/src/pages/RestaurantAdminDashboardPage.tsx", "buscar": "setSuccessMessage(`Mesa \"${tableName}\" creada exitosamente`);", "reemplazar": "void tableName;" },
+    { "id": "T4-D3", "criterio": "CA3 (MF-058, MF-138) error de duplicado asociado al campo Nombre", "archivo": "frontend/src/pages/RestaurantAdminDashboardPage.tsx", "buscar": "campo: estado === 409 ? 'nombre' : null,", "reemplazar": "campo: null," }
+  ],
+  "fragilidad": {
+    "descripcion": "Cambio no funcional: se antepone una clase CSS a todos los atributos className del módulo de la interfaz de la tarea.",
+    "T1": "frontend/src/pages/RegisterPage.tsx",
+    "T2": "frontend/src/pages/ClientDashboardPage.tsx",
+    "T3": "frontend/src/pages/ClientDashboardPage.tsx",
+    "T4": "frontend/src/pages/RestaurantAdminDashboardPage.tsx"
+  }
+}

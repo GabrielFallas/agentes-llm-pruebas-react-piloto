@@ -1,0 +1,24 @@
+{
+  "inicio": "2026-11-27T23:39:06.289Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 4,
+    "pasadas": 0,
+    "fallidas": 4,
+    "errorCarga": false,
+    "estados": {
+      "T4 · El administrador de restaurante crea una mesa y consulta estadísticas › Criterio 1 y 2: Crear una mesa y confirmar éxito": "failed",
+      "T4 · El administrador de restaurante crea una mesa y consulta estadísticas › Criterio 3: Nombre duplicado se rechaza y conserva valores": "failed",
+      "T4 · El administrador de restaurante crea una mesa y consulta estadísticas › Criterio 4: Validación de capacidad (1-20)": "failed",
+      "T4 · El administrador de restaurante crea una mesa y consulta estadísticas › Criterio 5: Estadísticas coherentes": "timedOut"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 0,
+  "estabilidad": {
+    "ejecuciones": 3,
+    "identicas": true
+  },
+  "fin": "2026-11-27T23:40:43.875Z",
+  "duracion_s": 98
+}

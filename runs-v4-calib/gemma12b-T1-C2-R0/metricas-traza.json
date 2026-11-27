@@ -1,0 +1,44 @@
+{
+  "turnos": 60,
+  "llamadas": {
+    "total": 60,
+    "porHerramienta": {
+      "bash": 47,
+      "read_file": 7,
+      "write_file": 6
+    },
+    "mcp": 0,
+    "noMcp": 60
+  },
+  "iteraciones": 1,
+  "tokens": {
+    "entrada": 989533,
+    "salida": 11897,
+    "maxPrompt": 26692
+  },
+  "erroresDeHerramienta": 41,
+  "empujones": 0,
+  "compactaciones": 9,
+  "terminadoPor": "limite-turnos",
+  "veredicto": null,
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "robustez": {
+    "rutasInvalidas": 6,
+    "llamadasBloqueadas": 32,
+    "reintentosModelo": 0,
+    "comandosLargos": 0,
+    "recordatoriosEscritura": 0
+  },
+  "_repeticiones": 36,
+  "_ultimaFirma": "bash{\"command\":\"ls -F frontend/src/pages/RegisterPage.tsx\"}",
+  "bucles": 3,
+  "duracionMs": 93301
+}

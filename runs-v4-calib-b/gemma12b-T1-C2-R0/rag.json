@@ -1,0 +1,65 @@
+{
+  "consulta": "[omitida: es el texto de tareas/Tn.md]",
+  "fragmentos": [
+    {
+      "rango": 1,
+      "idFragmento": "F256",
+      "tipo": "codigo",
+      "puntaje": 0.0151,
+      "semantico": 0.7468,
+      "bm25": 48.642,
+      "fuente": "codigo/frontend/src/lib/password.ts",
+      "lineas": "1-31",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1226
+    },
+    {
+      "rango": 2,
+      "idFragmento": "F1024",
+      "tipo": "pruebas",
+      "puntaje": 0.01413,
+      "semantico": 0.2758,
+      "bm25": 56.394,
+      "fuente": "pruebas/frontend/src/components/PasswordRequirements.test.tsx",
+      "lineas": "1-42",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1202
+    },
+    {
+      "rango": 3,
+      "idFragmento": "F245",
+      "tipo": "codigo",
+      "puntaje": 0.01407,
+      "semantico": 0.515,
+      "bm25": 55.109,
+      "fuente": "codigo/frontend/src/lib/adminForms.ts",
+      "lineas": "1-33",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1231
+    },
+    {
+      "rango": 4,
+      "idFragmento": "F1153",
+      "tipo": "pruebas",
+      "puntaje": 0.01274,
+      "semantico": 0.3934,
+      "bm25": 51.858,
+      "fuente": "pruebas/frontend/src/pages/SystemAdminDashboardPage.createUser.test.tsx",
+      "lineas": "167-207",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1206
+    },
+    {
+      "rango": 5,
+      "idFragmento": "F650",
+      "tipo": "docs",
+      "puntaje": 0.01254,
+      "semantico": 0.7587,
+      "bm25": 40.267,
+      "fuente": "docs/docs/ui-acciones-panel.md",
+      "lineas": "1-19",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1275
+    }
+  ]
+}

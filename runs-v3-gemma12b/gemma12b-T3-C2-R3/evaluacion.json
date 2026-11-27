@@ -1,0 +1,26 @@
+{
+  "inicio": "2026-11-23T03:35:09.947Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 1,
+    "pasadas": 0,
+    "fallidas": 1,
+    "errorCarga": false,
+    "estados": {
+      "Ciclo de vida de reserva del cliente": "timedOut"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 0,
+  "estabilidad": {
+    "ejecuciones": 3,
+    "identicas": true
+  },
+  "fin": "2026-11-23T03:36:06.602Z",
+  "duracion_s": 57,
+  "suiteRecuperada": {
+    "deTraza": true,
+    "turno": 34,
+    "motivo": "el agente se interrumpió por un error del arnés (spawn ENAMETOOLONG)"
+  }
+}

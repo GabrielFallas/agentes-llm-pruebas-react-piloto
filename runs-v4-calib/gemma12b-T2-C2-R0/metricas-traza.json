@@ -1,0 +1,79 @@
+{
+  "turnos": 60,
+  "llamadas": {
+    "total": 57,
+    "porHerramienta": {
+      "bash": 32,
+      "read_file": 15,
+      "write_file": 10
+    },
+    "mcp": 0,
+    "noMcp": 57
+  },
+  "iteraciones": 10,
+  "tokens": {
+    "entrada": 1032772,
+    "salida": 19961,
+    "maxPrompt": 28526
+  },
+  "erroresDeHerramienta": 11,
+  "empujones": 3,
+  "compactaciones": 28,
+  "terminadoPor": "limite-turnos",
+  "veredicto": null,
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "robustez": {
+    "rutasInvalidas": 1,
+    "llamadasBloqueadas": 0,
+    "reintentosModelo": 0,
+    "comandosLargos": 0,
+    "recordatoriosEscritura": 0
+  },
+  "_repeticiones": 1,
+  "_ultimaFirma": "read_file{\"path\":\"frontend/src/pages/ClientDashboardPage.tsx\",\"start_line\":940}",
+  "duracionMs": 265434
+}

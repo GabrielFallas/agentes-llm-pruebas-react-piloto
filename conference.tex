@@ -1,0 +1,541 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\addto\captionsspanish{\def\tablename{Tabla}}
+\usepackage{cite}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{xcolor}
+
+\begin{document}
+
+\title{Estudio piloto de agentes LLM aumentados con RAG y MCP para la automatización de pruebas de componentes y end-to-end en aplicaciones React}
+
+\author{\IEEEauthorblockN{Gabriel Isaías Fallas López (C5A121)}
+\IEEEauthorblockA{\textit{Maestría Profesional en Computación e Informática}\\
+Universidad de Costa Rica\\
+Curso PF-3867: Laboratorio de Pruebas de Software\\
+Profesor: Mag. Andrés Arias Camaño\\
+II Semestre, 2026}}
+
+\maketitle
+
+\begin{abstract}
+Este estudio piloto evalúa si un agente basado en un modelo de lenguaje de gran escala (LLM), aumentado con recuperación de contexto (RAG) y con el navegador mediante Playwright MCP, genera pruebas de componentes y end-to-end confiables en una aplicación React. Se diseñó un experimento factorial de 12 celdas con un agente de andamiaje mínimo y 12 defectos sembrados, cuya detectabilidad se validó con pruebas de referencia. Con gemma4:12b, un modelo abierto local, y tres réplicas por celda (36 corridas, 190 minutos), aprobaron 19 de 96 pruebas y se detectaron 3 de los 27 defectos en que la detección estaba definida, todos en la primera réplica; 11 corridas no dejaron suite por fallos del agente. Ningún contraste de RAG o de MCP en defectos alcanzó el umbral de un defecto. De forma exploratoria, en E2E las pruebas aprobadas solo aparecieron con MCP (5 de 12 corridas frente a 0 de 12) y RAG sin MCP redujo la ejecutabilidad; además, los 90 fragmentos recuperados eran requisitos de otros módulos y ninguno fue leído. Dos calibraciones posteriores con un agente más robusto y una recuperación rediseñada no superaron la compuerta de capacidad preregistrada, por lo que el diseño no se repitió. Los resultados muestran que la capacidad del modelo, la robustez del agente y la pertinencia de la recuperación limitan lo que puede estimarse, que la capacidad debe verificarse antes del experimento y que la ejecutabilidad aparente engaña sobre la calidad del oráculo.
+\end{abstract}
+
+\begin{IEEEkeywords}
+agentes LLM, pruebas de software, RAG, MCP, Playwright, Vitest, React
+\end{IEEEkeywords}
+
+\section{Introducción}
+
+Las aplicaciones web construidas con React y TypeScript combinan componentes interactivos, rutas, formularios, validaciones, estados asíncronos y flujos de usuario que demandan una estrategia de pruebas que abarque los niveles unitario, de componentes y end-to-end. En este contexto, Vitest y React Testing Library permiten verificar la lógica y el comportamiento de los componentes, mientras que Playwright permite validar recorridos completos de usuario en el navegador.
+
+Los modelos de lenguaje de gran escala (\textit{Large Language Models}, LLM) y los agentes que los incorporan ofrecen la posibilidad de automatizar parcialmente la creación y el mantenimiento de pruebas. Sin embargo, el valor de esta automatización no puede establecerse únicamente a partir de la cantidad de pruebas generadas ni de que estas compilen o se ejecuten. Una prueba puede pasar y, aun así, no validar el requisito relevante, depender de un selector frágil, emplear un \textit{mock} incorrecto o contener aserciones superficiales.
+
+La literatura reciente muestra un interés creciente en el uso de generación aumentada por recuperación (\textit{Retrieval-Augmented Generation}, RAG) y arquitecturas agénticas para apoyar tareas de ingeniería de software y generación de pruebas \cite{fingleton2026,kica2026,rastenis2026}. También se ha cuestionado el valor efectivo de las pruebas producidas por agentes cuando estas se estudian dentro de trayectorias reales de resolución de tareas \cite{chen2026}. Por ello, el reto actual trasciende la generación textual de archivos de prueba: requiere evaluar si el agente se comporta como un asistente de pruebas confiable, trazable y controlable.
+
+Este trabajo presenta un estudio piloto, exploratorio, de agentes LLM aumentados con RAG y el Protocolo de Contexto de Modelo (\textit{Model Context Protocol}, MCP), con Playwright MCP para la interacción observable con la interfaz web. Se examina cómo el agente recupera evidencia, explora la aplicación, selecciona herramientas, formula oráculos, ejecuta pruebas y corrige errores, y se mide la calidad de los artefactos de prueba resultantes.
+
+Las contribuciones son tres: (i) un diseño factorial $2\times 2$ y un protocolo para evaluar el efecto de RAG y de Playwright MCP sobre pruebas de componente y end-to-end de una aplicación React, que comprende un arnés aislado con trazas completas, un agente con reglas de robustez, indicadores principales y una compuerta de capacidad del modelo fijados antes de lanzar el diseño completo; (ii) una evaluación con 12 defectos sembrados, validados con pruebas de referencia, que mide la detección de defectos más allá de la ejecutabilidad y la cobertura; y (iii) evidencia preliminar, obtenida con un modelo abierto local, sobre las condiciones que limitan lo que puede estimarse del efecto de RAG y de MCP (capacidad del modelo, robustez del agente y pertinencia del contexto recuperado) y de que la ejecutabilidad aparente no refleja la calidad del oráculo. El resto del artículo presenta el problema y su justificación, el marco conceptual, los objetivos, los antecedentes, la metodología, los resultados y las conclusiones.
+
+\section{Problema y justificación}
+
+\subsection{Problema}
+
+Las configuraciones actuales de agentes LLM pueden generar pruebas para aplicaciones web modernas; no obstante, su salida puede ser aparentemente válida sin aportar una verificación sustantiva del comportamiento esperado. Entre los riesgos se encuentran la invención de componentes o API, los \textit{mocks} inadecuados, los localizadores frágiles, los errores de tipos y las aserciones que solo confirman estados visibles sin constituir un oráculo confiable. Asimismo, un agente puede modificar una prueba para que deje de fallar sin demostrar que el defecto original fue identificado correctamente.
+
+El problema de investigación consiste en la falta de una evaluación aplicada que permita determinar la confiabilidad del proceso agéntico de pruebas en un entorno React. En particular, falta evidencia sobre el efecto combinado de RAG y Playwright MCP en la generación, ejecución y corrección de pruebas de componentes y end-to-end, y sobre el costo, la reproducibilidad y la trazabilidad de las decisiones tomadas por el agente.
+
+En consecuencia, la pregunta central del estudio es: \textit{¿en qué medida un agente LLM aumentado con RAG y Playwright MCP puede generar, ejecutar y corregir pruebas automatizadas que sean no solo ejecutables, sino también trazables, justificadas y confiables en aplicaciones React?}
+
+Para responderla se compararon cuatro configuraciones, con y sin RAG y con y sin acceso a Playwright MCP. El diseño usó un modelo abierto local, gemma4:12b, sobre un agente de andamiaje mínimo que hace cumplir el ciclo de ejecutar y corregir, y evaluó cada suite inmediatamente con defectos sembrados (subsección~\ref{sec:procedimiento}). Todas las configuraciones conservaron la capacidad de editar y ejecutar pruebas, el \textit{prompt} base y las herramientas distintas del navegador. La evaluación consideró ejecutabilidad, cobertura, detección de defectos sembrados, perfil de los oráculos, fragilidad, estabilidad, trazabilidad, uso de herramientas, número de iteraciones y costo.
+
+\subsection{Justificación}
+
+El estudio se justifica porque RAG ya se perfila como un mecanismo útil para incorporar contexto relevante en automatización de pruebas e inspección de software \cite{fingleton2026}, y los enfoques agénticos ya se aplican a la recuperación de documentos y a la generación de escenarios de prueba \cite{kica2026}. Estos avances confirman la pertinencia tecnológica del tema, pero también evidencian que utilizar RAG o agentes, por sí solo, no constituye una contribución suficiente.
+
+El aporte diferenciador consiste en analizar el proceso completo del agente como un sistema bajo prueba. Esta perspectiva incluye las trazas de recuperación de contexto, las llamadas a herramientas, la exploración de la interfaz mediante MCP, la interpretación de fallos, las decisiones de corrección y la justificación de cada aserción. El enfoque se alinea con propuestas de pruebas estructurales para agentes LLM que enfatizan las trazas, los \textit{mocks} y la reproducibilidad \cite{kohl2025}.
+
+Además, la calidad de un agente de pruebas depende de la confiabilidad de sus oráculos. Las pruebas deben comprobar requisitos y comportamientos relevantes, no solamente hacer que el código de prueba finalice sin errores. El uso de generación aumentada por requisitos para construir pruebas de aceptación confiables refuerza la necesidad de estudiar evidencia, trazabilidad y calibración de los veredictos generados \cite{wang2026}.
+
+El estudio busca aportar evidencia sobre las condiciones en que RAG y Playwright MCP mejoran la calidad y la trazabilidad de las pruebas, y sobre cuándo el aumento de herramientas introduce sobrecosto, no determinismo o correcciones orientadas únicamente a lograr pruebas exitosas. Así, ofrece elementos para decidir si un agente puede utilizarse como apoyo confiable en la automatización de pruebas web, en lugar de limitarse a demostrar que puede producir código de prueba. Sus resultados, acotados por la capacidad del modelo local empleado, se discuten en las secciones finales.
+
+\section{Marco conceptual}
+
+El presente estudio entiende la automatización de pruebas como un proceso que diseña entradas, acciones y condiciones de verificación para obtener evidencia sobre el comportamiento de un sistema. En consecuencia, que una prueba termine sin errores no demuestra, por sí solo, que haya comprobado el requisito de interés. El marco distingue la ejecución del artefacto, su capacidad para revelar comportamientos incorrectos y la validez de la afirmación que sostiene su veredicto.
+
+El modelo conceptual propone que el acceso a contexto recuperado (RAG) y el acceso a interacción observable con el navegador mediante Playwright MCP son condiciones de intervención. Su efecto esperado sobre la calidad de las pruebas no se presupone directo: está mediado por la pertinencia del contexto recuperado, la calidad de la observación de la interfaz y las decisiones que el agente toma durante su trayectoria. Los resultados de interés son la calidad de las pruebas y de sus oráculos, la evidencia de trazabilidad y la estabilidad de los resultados. Dentro de cada modelo, la versión y configuración del agente, el esfuerzo de razonamiento, el ámbito de la aplicación, el requisito asignado y el entorno de ejecución se consideran condiciones de control; por tanto, no se atribuye a RAG o a MCP una diferencia que pueda explicarse por dichos factores.
+
+\subsection{Pruebas de software en aplicaciones React}
+
+Una aplicación React puede analizarse mediante niveles complementarios. Las pruebas unitarias aíslan funciones, \textit{hooks} o unidades pequeñas; las pruebas de componentes examinan el renderizado y la interacción de un componente; las pruebas de integración observan la colaboración entre unidades; y las pruebas end-to-end (E2E) ejercen recorridos de usuario sobre la aplicación completa. Estos niveles no son intercambiables: la evidencia disponible muestra diferencias relevantes de complejidad y consumo de recursos entre pruebas unitarias y E2E \cite{sotosanchez2022}. Por ello, los resultados se interpretan por nivel de prueba y no se agrega una única métrica que oculte esas diferencias.
+
+En las pruebas de interfaz, un comportamiento observable y accesible es preferible a un detalle interno de implementación como objeto de la aserción. Así, una aserción sobre contenido, estado, navegación o manejo de error aporta evidencia más próxima al requisito que una aserción basada únicamente en una clase CSS o estructura privada. Vitest, React Testing Library y Playwright son instrumentos de la implementación experimental; su configuración y uso se describen en la metodología, no se asumen como propiedades del constructo de calidad.
+
+\subsection{Modelos de lenguaje y agentes}
+
+Un modelo de lenguaje de gran escala (LLM) constituye el componente generativo capaz de interpretar instrucciones y producir texto o código. Para esta investigación, un agente LLM es el sistema que integra ese modelo en un ciclo de decisión con contexto, herramientas y retroalimentación del entorno. La evaluación reciente de agentes distingue capacidades como planificación, uso de herramientas y memoria \cite{yehudai2026}. Por tanto, generar un archivo de prueba no es suficiente para considerar que existe comportamiento agéntico: también se debe valorar cómo el sistema llega a ese artefacto.
+
+En ingeniería de software, el agente se estudia como un sistema iterativo que inspecciona un repositorio, modifica artefactos, ejecuta herramientas y usa la retroalimentación para decidir el siguiente paso; en pruebas ya existen aplicaciones concretas en las que coordina información, acciones y resultados \cite{kica2026,rastenis2026}. Un \textit{preprint} sobre trayectorias en SWE-bench Verified observó que variar mediante \textit{prompts} el volumen de pruebas escritas por el agente no cambió significativamente los resultados finales \cite{chen2026}; esa observación, limitada a su escenario, sustenta que el estudio evalúe la utilidad de las pruebas y las razones de las decisiones del agente, y no solo cuántos casos produce. Aquí, esa coordinación se observa en el ciclo de interpretar el requisito, recuperar contexto, inspeccionar el código o la interfaz, proponer una prueba, ejecutarla, analizar el fallo y decidir si la corrección está justificada.
+
+La trayectoria del agente es una unidad de análisis, junto con la tarea y los artefactos que produce. Una corrida es la resolución de una tarea predefinida por un agente bajo una configuración dada, y puede generar varias pruebas y aserciones. Siguiendo la propuesta de pruebas estructurales de agentes LLM \cite{kohl2025}, la traza vincula la información consultada, las herramientas invocadas, las observaciones, los cambios y la justificación del veredicto, de modo que el agente se evalúa por el producto, por el uso de herramientas y por la evidencia que deja.
+
+\subsection{Generación aumentada por recuperación}
+
+La generación aumentada por recuperación (RAG) combina la memoria paramétrica del modelo con información externa recuperada dinámicamente para condicionar la respuesta \cite{lewis2020}. En este proyecto, el repositorio de código, los requisitos, las historias de usuario, la documentación y las pruebas existentes forman un corpus de evidencia. La recuperación es pertinente cuando el fragmento seleccionado es relevante para el requisito y la decisión de prueba; la mera presencia de contexto no constituye evidencia de una decisión fundamentada.
+
+RAG no se asume como garantía de exactitud. La recuperación puede ser incompleta, irrelevante o contradictoria; además, el modelo puede interpretar incorrectamente un fragmento pertinente. Por ello, la trazabilidad se define como la posibilidad de reconstruir el vínculo entre requisito, contexto recuperado, decisión del agente, prueba o aserción y resultado de ejecución. Esta cadena permite distinguir contexto disponible de contexto efectivamente utilizado para justificar una decisión.
+
+\subsection{MCP y Playwright MCP como canal de herramientas}
+
+El Model Context Protocol (MCP) es una arquitectura de comunicación estructurada entre agentes, herramientas y controladores \cite{nargund2025}. En esta investigación se trata como una frontera observable entre el agente y el entorno. Una interacción trazable debe identificar la herramienta, los parámetros, la respuesta, el momento de ejecución y el efecto observable.
+
+Playwright MCP representa la capacidad concreta de observar y accionar un navegador dentro de esa frontera. No se equipara con MCP: el primero proporciona la modalidad de interacción con la interfaz y el segundo define el canal de integración. La condición experimental es el acceso o la ausencia de acceso a esa modalidad, manteniendo constantes el modelo, las tareas y las demás herramientas. Su efecto se interpreta a partir de la calidad de las observaciones y decisiones registradas, no a partir del número de llamadas aislado.
+
+\subsection{Oráculos, calidad y evidencia de las pruebas}
+
+Un oráculo de prueba es el mecanismo que permite decidir si el comportamiento observado es correcto para una entrada dada. El problema del oráculo aparece cuando no existe una especificación suficientemente precisa para distinguir de manera automática entre un resultado esperado y uno defectuoso \cite{barr2015}. En una prueba generada por un agente, una aserción como ``el elemento existe'' puede ser ejecutable y pasar, pero resultar insuficiente si el requisito exige validar contenido, transición de estado, persistencia o manejo de errores.
+
+Por esta razón, la calidad del oráculo comprende tres dimensiones: pertinencia respecto del requisito, capacidad para discriminar un comportamiento incorrecto y evidencia que justifica su selección. La cobertura de código es un indicador complementario y no sustituye la calidad semántica del oráculo. Asimismo, el análisis de mutación introduce cambios controlados en el programa para observar si las pruebas los detectan; evalúa la adecuación de la suite, no prueba por sí solo que todos los mutantes representen defectos reales \cite{petrovic2022}. La clasificación de relevancia de los mutantes debe, por tanto, referirse explícitamente al requisito evaluado.
+
+\subsection{Confiabilidad, trazabilidad y reproducibilidad}
+
+Para este estudio, la confiabilidad no es sinónimo de ejecutabilidad ni una métrica única. Se entiende como una evaluación integrada de cinco dimensiones: (i) ejecutabilidad de la prueba; (ii) validez del oráculo respecto del requisito; (iii) capacidad de revelar mutantes relevantes; (iv) corrección de fallos sin ocultar el defecto ni modificar innecesariamente el código productivo; y (v) estabilidad entre repeticiones. Esta composición es una definición operacional del estudio. La literatura reciente de evaluación de agentes identifica la eficiencia de costo y la robustez como brechas que requieren evaluación más detallada \cite{yehudai2026}. Cada dimensión se reporta por separado antes de cualquier síntesis.
+
+En este estudio, la trazabilidad exige conservar el contexto recuperado, las interacciones con herramientas, las observaciones, los cambios y los resultados, de modo que pueda reconstruirse la secuencia de operaciones que antecede a un veredicto \cite{kohl2025}. La reproducibilidad se define operacionalmente como la posibilidad de repetir una corrida bajo condiciones equivalentes y obtener resultados dentro de un criterio de estabilidad previamente definido, sin exigir una trayectoria idéntica en un sistema estocástico. La variabilidad de la generación se observa con tres réplicas por celda, con semillas distintas y registradas, y se evalúa además la estabilidad de ejecución de cada suite con ejecuciones repetidas (cuatro en componente y tres en E2E). Las condiciones equivalentes incluyen modelo y versión, parámetros de generación, \textit{prompt}, corpus e índice de RAG, versión del repositorio, navegador y entorno de ejecución.
+
+La fragilidad se define operacionalmente como la sensibilidad de una prueba a cambios que preservan el comportamiento especificado, tales como una modificación no funcional del DOM o una variación controlada del entorno. Se distingue de la \textit{flakiness}, entendida como un comportamiento no determinista por el que una prueba puede aprobar o fallar en ejecuciones repetidas sin cambios pertinentes \cite{gruber2024}. El costo comprende los recursos consumidos para resolver una tarea ---tiempo, uso del modelo y llamadas a herramientas---, mientras que el número de iteraciones corresponde a los ciclos completos de propuesta, ejecución, análisis y corrección que realiza el agente antes de emitir su veredicto.
+
+En síntesis, el marco organiza la evaluación en tres niveles: el producto generado, el proceso agéntico y la evidencia. RAG y Playwright MCP no se interpretan como mejoras automáticas, sino como condiciones cuyo efecto se determina mediante los indicadores definidos en la metodología.
+
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+Explorar el efecto de RAG y de Playwright MCP sobre la confiabilidad de las pruebas de componentes y end-to-end generadas por un agente LLM para MesaFácil, un sistema de reservas en React y TypeScript, mediante un experimento factorial con un modelo abierto local, un agente de andamiaje mínimo y 12 celdas (cuatro configuraciones en las tareas E2E y dos en las de componente).
+
+\subsection{Objetivos específicos}
+
+\begin{enumerate}
+\item Medir la ejecutabilidad, la cobertura y la detección de defectos de las suites generadas, y valorar de forma exploratoria la pertinencia de sus oráculos.
+
+\item Estimar de forma descriptiva el efecto de RAG, de Playwright MCP y de su interacción sobre la detección de defectos sembrados, con un umbral de relevancia de un defecto. El efecto de MCP se estima solo con las tareas E2E y es exploratorio.
+
+\item Caracterizar el comportamiento del agente (trazabilidad, costo, iteraciones y tipo de corrección) y la estabilidad de sus suites, aceptable si al menos 90\,\% produce resultados idénticos en todas sus ejecuciones repetidas.
+
+\item Documentar un protocolo reproducible (arnés, trazas, defectos sembrados y calibración previa del modelo) que permita replicar la evaluación del efecto de RAG y de Playwright MCP sobre la confiabilidad de las pruebas.
+\end{enumerate}
+
+El diseño experimental es el procedimiento para alcanzar estos objetivos y se detalla en la metodología.
+
+\section{Antecedentes}
+
+Esta sección revisa la literatura de 2025 y 2026 en cinco ejes que sustentan el diseño del estudio: la generación de pruebas con LLM y sus límites, las pruebas end-to-end y web, el uso de RAG, los agentes con herramientas (MCP) y la calidad, la fragilidad y la estabilidad de las pruebas generadas. Cierra con la brecha que el estudio atiende. Algunas fuentes son \textit{preprints} sin sede arbitrada y se identifican como tales.
+
+La búsqueda no constituye una revisión sistemática. Se realizó en noviembre de 2026 en arXiv y Google Scholar, con apoyo de un asistente de inteligencia artificial para localizar trabajos candidatos, combinando términos de los cinco ejes (generación de pruebas con LLM, pruebas \textit{end-to-end} y web, RAG, agentes y MCP, y calidad y estabilidad de las pruebas). Se consideraron trabajos de 2025 y 2026 sobre pruebas de software con LLM, agentes, RAG o MCP, con preferencia por sedes arbitradas; se añadieron fuentes anteriores solo para definir conceptos (RAG, el problema del oráculo, la mutación) o para sustentar la metodología. Como el asistente solo propuso candidatos, cada referencia se verificó contra una fuente primaria (la interfaz de arXiv o los metadatos de Crossref y de las actas) el 27 de noviembre de 2026, y los \textit{preprints} se identifican como tales. Por no ser sistemática, la búsqueda puede omitir trabajos relevantes, de modo que la brecha descrita al final de esta sección debe leerse con esa salvedad.
+
+\subsection{Generación de pruebas con LLM: de la ejecución a la detección de fallos}
+
+Los estudios recientes coinciden en que generar pruebas ejecutables no equivale a generar pruebas que detecten defectos. Wang et al. advierten que la cobertura predice débilmente la capacidad de detectar fallos, pues algunas suites con 100\,\% de cobertura alcanzan solo 4\,\% de puntuación de mutación; su enfoque, que retroalimenta al modelo con los resultados de mutación, superó a EvoSuite y a la generación con \textit{prompts} simples en 204 sujetos \cite{wangmut2026}.
+
+Otros trabajos atacan el problema desde la arquitectura y el contexto. Zhang et al. organizan la generación en un flujo multiagente con planificador, generador y revisor inspirado en el trabajo de los probadores humanos, y reportan una puntuación de mutación de 83,69\,\% en seis proyectos Java \cite{zhang2026}. Li et al., por su parte, inyectan en el modelo conocimiento del proyecto y de pruebas, y obtienen mayor corrección y cobertura que otras técnicas de generación \cite{li2026}. No obstante, la evidencia proviene mayoritariamente de bibliotecas Java o Python; es escasa para interfaces React.
+
+\subsection{Pruebas end-to-end y web con LLM}
+
+En el ámbito web, Moretti et al. construyeron GenE2E, que transforma casos de uso en pruebas Playwright con modelos locales, y concluyen que estos apoyan la generación pero aún no son autónomos; la calidad de la especificación y la completitud del modelo de objetos de página influyeron fuertemente en la calidad de las pruebas \cite{moretti2026}. Chevrot et al. adaptaron agentes web autónomos para ejecutar casos de prueba en lenguaje natural y observaron que, aunque detectan fallos reales, producen falsas alarmas, por lo que aún no son confiables como probadores autónomos \cite{chevrot2025}. Ye et al. presentan, como \textit{preprint}, un agente que explora sitios web y reporta problemas de usabilidad que herramientas tradicionales omitieron \cite{ye2025}, y Rastenis et al. documentan una arquitectura multiagente para generar pruebas a escala industrial \cite{rastenis2026}. En conjunto, los resultados apoyan la utilidad asistida de los agentes, pero no su autonomía confiable.
+
+\subsection{Generación aumentada por recuperación en pruebas}
+
+RAG combina la memoria paramétrica del modelo con información externa recuperada al momento de generar \cite{lewis2020}. En pruebas de software su motivación principal es reducir las alucinaciones, es decir, las salidas incorrectas producidas con aparente seguridad. Fingleton et al., en un \textit{preprint}, integran una tubería RAG con fuentes de conocimiento adicionales para dos actividades de verificación y validación: la generación de casos de prueba y la inspección de código con LLM. Concluyen que el contexto externo tiene un efecto en general positivo sobre ambas y que podría ahorrar tiempo de probadores e inspectores \cite{fingleton2026}.
+
+Otros trabajos incorporan la recuperación dentro de arquitecturas con agentes. Kica et al., en un \textit{preprint} aceptado en ACDSA 2026, presentan agentes especializados coordinados por un agente supervisor en topología de estrella: uno genera escenarios de prueba a partir de una descripción detallada de requisitos, y otros recuperan, resumen y responden preguntas sobre la documentación de un producto de software \cite{kica2026}. Wang et al. llevan la idea a los oráculos con la generación aumentada por requisitos (REAG), que recupera requisitos, conocimiento del dominio y perfiles de usuario para producir oráculos sensibles al contexto en pruebas de aceptación. Reconocen que la recuperación puede traer restricciones irrelevantes, malinterpretar la intención o inventar requisitos, por lo que añaden un mecanismo que acepta, escala o descarta cada veredicto según su confianza; en un caso industrial, REAG alcanzó una calidad de oráculo de 3,91 sobre 5 \cite{wang2026}. Li et al. aportan evidencia en el nivel de unidad: la inyección de conocimiento del proyecto y de pruebas mejora la corrección y la cobertura de las pruebas generadas \cite{li2026}.
+
+El contexto recuperado también puede perjudicar. Berndt et al. observaron que los modelos heredan la inestabilidad presente en el contexto del \textit{prompt} \cite{berndt2026}, de modo que un fragmento defectuoso puede trasladarse a las pruebas nuevas. En conjunto, estos trabajos muestran el interés en el contexto recuperado, pero no permiten asumir que RAG sea una mejora automática: su efecto depende de qué se recupera y de cómo el modelo lo utiliza. Además, ninguno aísla el efecto de RAG en pruebas de interfaces React ni lo combina con acceso a un navegador.
+
+\subsection{Agentes, herramientas y MCP}
+
+MCP estandariza la comunicación entre agentes y herramientas mediante un marco ligero y modular \cite{nargund2025}, pero su efecto no es uniformemente positivo. Hasan et al., en un \textit{preprint}, analizaron 856 herramientas de 103 servidores MCP y encontraron que 97,1\,\% de sus descripciones presentaba al menos un defecto. Al enriquecerlas, el éxito de las tareas subió en una mediana de 5,85 puntos porcentuales, pero los pasos de ejecución aumentaron 67,46\,\% y el desempeño empeoró en 16,67\,\% de los casos \cite{hasan2026}.
+
+En cuanto a la evaluación de los agentes, Chen et al. mostraron que, en trayectorias reales sobre SWE-bench Verified, variar el volumen de pruebas escritas por el agente no cambió significativamente los resultados \cite{chen2026}. Kohl et al. proponen evaluar a los agentes mediante trazas de sus trayectorias, con \textit{mocks} y aserciones sobre sus componentes internos \cite{kohl2025}. Yehudai et al., en una revisión de la evaluación de agentes, señalan la eficiencia de costo y la robustez como brechas pendientes \cite{yehudai2026}. Estos hallazgos justifican tratar la trayectoria como unidad de análisis y medir el costo junto con la calidad.
+
+\subsection{Calidad, fragilidad y estabilidad de las pruebas generadas}
+
+Berndt et al. estudiaron la \textit{flakiness} de pruebas generadas por LLM en cuatro sistemas de bases de datos y hallaron que fueron ligeramente más inestables que las pruebas existentes, principalmente por depender de un orden de resultados no garantizado, y que los modelos heredaron la inestabilidad del contexto del \textit{prompt} \cite{berndt2026}. Este resultado es relevante para RAG, pues el contexto recuperado puede transferir defectos a las pruebas nuevas. Junto con el trabajo sobre generación guiada por mutación \cite{wangmut2026}, respalda la decisión de medir la detección de mutantes como indicador principal de la calidad del oráculo, de complementarla con la cobertura y de repetir las ejecuciones para valorar la estabilidad.
+
+\subsection{Brecha y aporte del estudio}
+
+En la literatura de 2025 y 2026 revisada para este estudio no se identificaron estudios arbitrados que evalúen conjuntamente el efecto de RAG y del acceso a un navegador mediante MCP sobre la calidad de oráculos, la trazabilidad y la estabilidad de pruebas de componentes y end-to-end en aplicaciones React. Los trabajos existentes se concentran en Java o Python, evalúan una sola técnica a la vez o describen agentes sin aislar el efecto de cada componente. El presente estudio atiende esta brecha mediante un diseño factorial que separa la contribución de RAG, la de Playwright MCP y su interacción, y los mide con indicadores ya establecidos en la literatura.
+
+\section{Metodología}
+
+\subsection{Tipo de estudio y diseño}
+
+Se realiza un experimento controlado de carácter exploratorio con dos factores: RAG (presente o ausente) y acceso a Playwright MCP (presente o ausente), que definen cuatro configuraciones: C1 (sin RAG, sin MCP), C2 (con RAG, sin MCP), C3 (sin RAG, con MCP) y C4 (con RAG, con MCP). La unidad de análisis es la corrida, definida como la resolución de una tarea predefinida por el agente bajo una configuración, junto con su trayectoria registrada.
+
+El factor MCP se aplica solo a las tareas E2E, pues Playwright MCP opera sobre un navegador que las pruebas de componente en Vitest no utilizan: las tareas de componente (T1 y T2) se ejecutan en C1 y C2, y las E2E (T3 y T4) en las cuatro configuraciones, lo que da 12 celdas. Cada celda se replica con semillas distintas y registradas, de modo que pueda observarse la variabilidad de la generación, que en los LLM persiste incluso con parámetros fijos \cite{ouyang2025}. Se utiliza un único modelo abierto, gemma4:12b, servido localmente con Ollama, lo que elimina el costo por \textit{token} y fija los pesos del modelo, condición favorable a la reproducibilidad \cite{baltes2026}. Siguiendo las recomendaciones de declarar el modelo, su versión, la configuración y las desviaciones en estudios con LLM \cite{sallou2024,baltes2026}, el arnés registra estos datos en cada corrida (subsección~\ref{sec:procedimiento}).
+
+\subsection{Sistema bajo prueba}
+
+El sistema bajo prueba es MesaFácil, un sistema de reservas para restaurantes desarrollado como proyecto grupal del curso PF-3866 con React 18, Vite, TypeScript, TanStack Query y React Hook Form en el \textit{frontend}, y Express con Prisma sobre PostgreSQL en el \textit{backend}. Se usa la versión de la rama de desarrollo fijada en el \textit{commit} \texttt{6cfe042} (18 de noviembre de 2026), y cada corrida se ejecuta sobre una copia aislada de esa versión. Para evitar contaminación, la copia de trabajo excluye los archivos de instrucciones para agentes del repositorio (\texttt{CLAUDE.md}, \texttt{AGENTS.md} y el directorio \texttt{.agents}), así como las pruebas existentes de los módulos objetivo; las pruebas restantes y la documentación de QA se retiran del directorio de trabajo y solo están disponibles mediante recuperación en las configuraciones con RAG.
+
+\subsection{Tareas de prueba}
+
+Se definen cuatro tareas, dos de nivel de componente con Vitest y React Testing Library y dos de nivel end-to-end con Playwright (Tabla~\ref{tab:tareas}). Cada tarea se especifica con una historia de usuario y sus criterios de aceptación tomados del \textit{backlog} del proyecto en GitHub, y se entrega al agente con un \textit{prompt} base idéntico para todas las configuraciones.
+
+\begin{table}[!t]
+\centering
+\caption{Tareas de prueba del experimento}
+\label{tab:tareas}
+\small
+\begin{tabular}{@{}l p{2.6cm} p{2.6cm}@{}}
+\hline
+\textbf{ID} & \textbf{Tarea} & \textbf{Nivel / herramienta} \\
+\hline
+T1 & Formulario de registro (\texttt{RegisterPage}) & Componente / Vitest + RTL \\
+T2 & Formulario de reserva (\texttt{ClientDashboardPage}) & Componente / Vitest + RTL \\
+T3 & Cliente crea, edita y cancela una reserva & E2E / Playwright \\
+T4 & Admin. de restaurante crea una mesa y consulta estadísticas & E2E / Playwright \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Configuraciones del agente}
+\label{sec:config}
+
+El agente es un bucle mínimo de herramientas (\texttt{scripts/agente-min.mjs}), siguiendo la evidencia de que los andamiajes simples, con pocas herramientas y un \textit{prompt} breve, igualan o superan a agentes complejos a menor costo \cite{xia2025}. Usa la API nativa de Ollama (versión 0.40.16) con cuatro herramientas: \texttt{bash}, \texttt{read\_file}, \texttt{write\_file} y \texttt{finish}. El modelo es gemma4:12b (cuantización de Ollama), con ventana de 32\,768 \textit{tokens}, temperatura 0,2, razonamiento desactivado y semilla fija por réplica, en una GPU NVIDIA RTX 5070 Ti de 16\,GB con atención flash, caché de clave y valor cuantizada a q8\_0 y una sola solicitud en paralelo; ocupa unos 8\,GB, sin descarga a la CPU. Cada corrida usa una red Docker interna sin salida a Internet, con PostgreSQL propio y un contenedor del sistema (Playwright 1.63 con Chromium, 4 CPU, 6\,GB) donde el agente ejecuta sus comandos.
+
+El arnés hace cumplir el ciclo de trabajo de ejecutar y corregir: recuerda usar herramientas si el modelo responde sin llamarlas, rechaza \texttt{finish} si no ejecutó las pruebas o su última ejecución no cargó la suite (hasta cuatro rechazos), señala tres llamadas idénticas seguidas y, cuando el \textit{prompt} supera el 80\,\% de la ventana, recorta a 300 caracteres las salidas antiguas de más de 600 (compactación). Las corridas de calibración llevaron a añadir al \textit{prompt} base, igual para todas las configuraciones, convenciones del proyecto (Vitest con \texttt{vi} y no \texttt{jest}, cómo simular \texttt{useAuth} y los servicios, el ayudante de renderizado, la ruta de inicio de sesión y las cuentas sembradas), para evitar errores de convención que el modelo no lograba corregir. Se mantienen constantes el \textit{prompt}, la versión del repositorio, el navegador, el entorno y las herramientas; cada corrida tiene un límite de 10 minutos, 10 ejecuciones de pruebas y 60 turnos. El tiempo se verifica al inicio de cada turno, por lo que una corrida puede superarlo hasta 180\,s.
+
+El factor RAG añade al contexto inicial los cinco fragmentos más similares a la tarea (similitud semántica con all-MiniLM-L6-v2, fragmentos de 1\,200 caracteres con solape de 200) de un corpus con 18 documentos de QA, 84 archivos de código, 108 pruebas y 147 requisitos de otros módulos; la consulta, los fragmentos y su puntuación se registran. Cada fragmento lleva un identificador, y el arnés indica que pueden ser pertinentes o no y que, si una decisión se apoya en uno, se cite en \texttt{TRAZABILIDAD.md}, archivo que el \textit{prompt} base pide en todas las configuraciones para vincular cada criterio con sus pruebas y resultados. El requisito de la tarea se entrega siempre; sin RAG el agente solo dispone de él y del código que logre leer. El factor MCP habilita Playwright MCP (0.0.86, \textit{headless}, perfil aislado) con el sistema en ejecución y la instrucción de explorarlo antes de escribir las pruebas. Como la calidad de las descripciones MCP varía y puede aumentar el costo \cite{hasan2026}, se expone un subconjunto de siete herramientas (navegar, árbol de accesibilidad, clic, escribir, llenar formularios, seleccionar opciones y pulsar teclas), con un presupuesto de 20 llamadas y las capturas siempre en línea, sin asumir que mejore los resultados.
+
+\subsection{Indicadores e instrumentos}
+
+Los indicadores se reportan por separado y por nivel de prueba, y se calculan automáticamente al terminar cada corrida, en el mismo contenedor y con la base de datos re-sembrada antes de cada ejecución de la suite. La ejecutabilidad indica si la suite final carga y ejecuta al menos una prueba sin error de compilación o de entorno; se reportan además las pruebas aprobadas y fallidas. La cobertura de líneas y ramas se mide con Vitest (v8) sobre el módulo objetivo de T1 y T2. La detección de defectos, indicador principal de la calidad del oráculo en la línea de la generación guiada por mutación \cite{wangmut2026}, usa 12 defectos sembrados, tres por tarea, fijados antes de las corridas (\texttt{defectos/defectos.json}). Cada uno es una mutación dirigida a un criterio de aceptación (por ejemplo, aceptar contraseñas que no coinciden u ofrecer «Cancelar» en reservas canceladas) y se considera detectado si al menos una prueba que aprueba en el sistema original falla con el defecto aplicado; por tanto, la detección solo se define para suites con al menos una prueba aprobada. Su detectabilidad se comprobó a posteriori (subsección~\ref{sec:defectos}). Este instrumento sustituye a StrykerJS, previsto en el diseño original, porque cada mutante debía referirse a un requisito y el tiempo no permitía mutación sistemática. La fragilidad es la proporción de pruebas aprobadas que dejan de pasar tras anteponer una clase CSS a todos los \texttt{className} del módulo de la tarea. La estabilidad repite la ejecución de la suite final \cite{berndt2026} (cuatro ejecuciones en componente y tres en E2E) y exige resultados idénticos prueba por prueba; cada prueba E2E tiene un límite de 15\,s. La auditoría manual prevista se sustituye por un perfil estático de aserciones (de existencia o visibilidad, tautológicas, sobre llamadas a \textit{mocks}) y de localizadores (accesibles frente a CSS o \texttt{data-testid}). La trazabilidad se reporta como de acciones (requisito, acción, aserción y resultado), en todas las configuraciones, y de contexto (vínculo con el fragmento recuperado), solo con RAG. Estas medidas, el costo (tiempo, \textit{tokens} y llamadas) y el número de iteraciones se obtienen de las trazas \cite{kohl2025}, que conservan requisito, contexto recuperado, llamadas, cambios y resultados. Se registra además, para cada corrección de una prueba fallida, si el agente modificó la prueba o el código productivo.
+
+\subsection{Procedimiento}
+\label{sec:procedimiento}
+
+El procedimiento tiene cuatro fases: (1) preparación de la copia aislada, el corpus e índice de RAG, los defectos y el arnés; (2) dos corridas de calibración, descartadas, para verificar el arnés y la capacidad del modelo; (3) ejecución en orden aleatorio, con semilla registrada por réplica (\texttt{scripts/ejecutar-v3.mjs}), cada corrida sobre un contenedor y una base nuevos; y (4) evaluación automática inmediata y análisis (\texttt{scripts/resumen-v3.mjs}). El código, las trazas, los parches y las evaluaciones se conservan con el informe.
+
+\textit{Selección y calibración del modelo.} Para completar el diseño en unas 3 horas se buscó un modelo que cupiera en la GPU y se fijó, antes de las corridas principales, una condición de capacidad: producir en la calibración al menos una prueba aprobada en el sistema original, para que la detección quedara definida. gemma4:12b ocupa unos 8\,GB y se ejecuta por completo en la GPU; en su calibración (T1-C1 y T3-C3, réplica 0, excluidas) la suite de T1-C1 aprobó 3 de 7 pruebas con 93\,\% de cobertura de líneas y superó la condición. Esta condición es mínima: se evaluó con una sola corrida y no garantizaba que la detección quedara definida en una proporción útil de las corridas principales; de hecho, lo quedó en 9 de 36. Una condición más exigente (por ejemplo, una proporción mínima de corridas de calibración con pruebas aprobadas, o varias corridas) habría anticipado el efecto suelo.
+
+\textit{Ejecución.} Las corridas se lanzaron con dos trabajadores en paralelo. El arnés incluye un candado que impide que dos agentes usen el modelo a la vez, para que la preparación y la evaluación de una corrida se solapen con el agente de otra sin esperas por la GPU; genera el informe de cobertura aunque haya pruebas fallidas; y ejecuta por réplicas. La réplica 1 (12 corridas) tomó 62 minutos de tiempo de pared el 22 de noviembre de 2026 (16:18 a 17:21) y las réplicas 2 y 3 (24 corridas), 128 minutos (19:13 a 21:21), sin cambios en el arnés (\texttt{runs-v3-gemma12b}). La corrida T3-C2-R3 se interrumpió por un error del arnés; no se repitió, y su suite final se reconstruyó desde la traza y se evaluó con el evaluador estándar (subsección~\ref{sec:resg}).
+
+\subsection{Análisis de datos}
+
+Los resultados se reportan por tarea y configuración, con el número de réplicas en que se observa cada resultado y, para las variables continuas, la mediana y el rango entre réplicas. El efecto de RAG se estima, para cada tarea, como la diferencia entre las configuraciones con y sin RAG ($\mathrm{C2}-\mathrm{C1}$ en las cuatro tareas y $\mathrm{C4}-\mathrm{C3}$ en T3 y T4). El efecto de MCP ($\mathrm{C3}-\mathrm{C1}$ y $\mathrm{C4}-\mathrm{C2}$) y la interacción ($(\mathrm{C4}-\mathrm{C3})-(\mathrm{C2}-\mathrm{C1})$) se estiman solo en T3 y T4. Las diferencias se expresan en defectos detectados (de 3 por tarea) promediados entre réplicas, y una diferencia de al menos un defecto se considera relevante en términos prácticos. Por el tamaño reducido de la muestra no se usan pruebas de hipótesis y todas las comparaciones son descriptivas. La estabilidad se reporta como la proporción de suites con resultados idénticos en todas sus ejecuciones (cuatro en componente y tres en E2E), con el criterio de al menos 90\,\% definido en los objetivos, y se calcula aparte sobre las suites con al menos una prueba aprobada, porque repetir una suite cuyas pruebas siempre fallan produce resultados idénticos y no aporta evidencia de estabilidad. Los contrastes se calculan como diferencias de medias entre tres réplicas, contando como 0 defectos una suite sin pruebas aprobadas o ausente; con tres réplicas se leen como estimaciones descriptivas. En la sección de resultados se presentan además como proporciones agrupadas por nivel de prueba, y los indicadores que no dependen de la detección se tratan como principales para esas comparaciones, aunque esta decisión se tomó a posteriori. Se comparan además indicadores que no dependen de la detección: ejecutabilidad, proporción de pruebas aprobadas, causa de cada fallo (\texttt{scripts/diagnosticar-v3.mjs}), uso de MCP y costo.
+
+\subsection{Amenazas a la validez y limitaciones}
+
+Con cuatro tareas, un único sistema y un único modelo, el estudio no permite generalizar y sus resultados son evidencia preliminar; el efecto de MCP, estimado con solo dos tareas E2E, es el más frágil. El autor participa en el desarrollo del sistema, lo que puede sesgar la elección de tareas y defectos; se mitiga fijándolos antes de las corridas y publicándolos con el arnés. Los 12 defectos son mutaciones dirigidas que no representan necesariamente fallos reales, y cada uno pesa un tercio de la medida de su tarea. El agente mínimo es un artefacto del estudio: sus reglas forman parte del tratamiento y son idénticas en todas las configuraciones, pero otro andamiaje podría dar resultados distintos. Los modelos se usan cuantizados y la pila de servicio puede alterar las llamadas a herramientas \cite{tang2026}; se registran las versiones. El perfil estático de oráculos es una aproximación por expresiones regulares y no sustituye una auditoría semántica con varios evaluadores.
+
+\textit{Efecto suelo.} La detección solo se define con al menos una prueba aprobada, por lo que con un modelo que pocas veces las produce queda indefinida y las diferencias resultan nulas porque el modelo falla antes de que RAG o MCP actúen, no necesariamente porque no tengan efecto. La detección quedó definida en solo 9 de 36 corridas. Además, el indicador principal depende de pruebas aprobadas y no se definieron de antemano indicadores secundarios; estos se añadieron tras observar los resultados y son exploratorios. Para limitar este riesgo se fijó, antes de las corridas principales, una condición de capacidad evaluada solo en la calibración.
+
+\textit{Pertinencia del contexto recuperado y solapamiento con el \textit{prompt}.} Los 90 fragmentos recuperados (cinco por cada una de las 18 corridas con RAG) provienen todos de la carpeta de requisitos, ninguno corresponde a un requisito de la tarea (los de la tarea se excluyen del corpus y se entregan siempre) y el nombre de ninguno aparece en las llamadas a herramientas del agente; el índice tiene 1\,801 fragmentos (516 de código, 574 de pruebas, 575 de requisitos y 136 de documentación), pero ni el código, ni las pruebas ni la documentación llegaron al top-5. La consulta es el texto completo de la especificación de la tarea, que se parece más a otros requisitos que a código o pruebas, y la recuperación es determinista, por lo que las tres réplicas de una tarea reciben los mismos fragmentos. Además, las convenciones del proyecto que habrían aportado el código y las pruebas recuperados ya están en el \textit{prompt} base de todas las configuraciones (subsección~\ref{sec:config}). Por ambas razones, el factor RAG se evaluó con contexto poco pertinente y con poco margen para aportar, y estos resultados no permiten concluir sobre un RAG con recuperación mejor diseñada (por ejemplo, con cupo por tipo de fuente o consultas separadas para código y pruebas).
+
+\textit{Un único modelo.} Los resultados corresponden a un modelo de 12 mil millones de parámetros cuantizado, y no se sabe si se mantendrían con un modelo más capaz o con otro andamiaje.
+
+\textit{Pocas réplicas y fallos del agente.} Tres réplicas por celda permiten observar una variabilidad grande: ninguna de las dos corridas que detectaron defectos repitió el resultado \cite{ouyang2025}, y una diferencia de medias menor a un defecto puede deberse a una sola corrida. Además, 11 de 36 corridas fallaron en el agente antes de dejar suite, las celdas con RAG sin MCP de T3 y T4 tienen una sola suite ejecutable de tres, y la suite de una corrida interrumpida se evaluó tras reconstruirla desde la traza.
+
+\textit{Saturación del contexto.} 27 de las 36 corridas con gemma4:12b alcanzaron al menos el 75\,\% de la ventana de 32\,768 \textit{tokens} (máximo 32\,690, en T1-C1-R3, terminada por error del modelo) y en 25 se activó la compactación; las corridas con MCP, que devuelven el árbol de accesibilidad en línea, operan cerca del límite. En las trazas el \textit{prompt} nunca supera la ventana y los descensos entre turnos ocurren solo tras superar el 80\,\%, por lo que se atribuyen a la compactación; no hay indicios de truncamiento por Ollama, pero el registro del servidor no se conservó y no pudo confirmarse. La presión sobre el contexto sigue siendo una explicación posible, no demostrada, de parte de los bucles y de los argumentos mal formados. La compactación afecta de forma distinta a cada factor: se activó en las 12 corridas con MCP (media de 20,3 veces por corrida) y en 13 de las 24 sin MCP (media de 9,2), y recorta justamente los árboles de accesibilidad que MCP devuelve. En las 12 corridas con MCP, sin embargo, la primera escritura de la suite precedió a la primera compactación, por lo que el primer borrador se hizo con las observaciones intactas; lo que la compactación degrada es el ciclo de corrección posterior, que quizá resta efecto a MCP.
+
+\section{Resultados}
+
+Esta sección presenta los resultados del experimento con gemma4:12b (36 corridas evaluadas, tres réplicas por celda) y los sintetiza por objetivo específico. Las configuraciones se denotan C1 (sin RAG, sin MCP), C2 (con RAG, sin MCP), C3 (sin RAG, con MCP) y C4 (con RAG, con MCP), y las tareas T1 a T4 según la Tabla~\ref{tab:tareas}. Todas las cifras provienen de los registros, las trazas, los artefactos conservados y la evaluación automática.
+
+\subsection{Resultados del experimento}
+\label{sec:resg}
+
+\subsubsection{Completitud y costo}
+Se completaron y evaluaron las 36 corridas de las réplicas 1 a 3 (tres por celda; se excluyen las dos de calibración), con 62 minutos de tiempo de pared la réplica 1 y 128 las réplicas 2 y 3. La duración del agente tuvo una mediana de 252,5\,s [11--703]: 8 corridas terminaron con \texttt{finish}, 9 agotaron el límite de 10 minutos, 16 el de 60 turnos, 2 terminaron porque Ollama abortó la generación por repetición de \textit{tokens} y 1 por un error del arnés (Tabla~\ref{tab:agenteg}). Los \textit{tokens} de entrada oscilaron entre 91 mil y 1,2 millones por corrida y ninguna corrida modificó código productivo. La corrida con error del arnés, T3-C2-R3, no se repitió para no seleccionar corridas por su resultado: el modelo emitió un comando \texttt{bash} que repetía cientos de veces una línea de comentario y excedía el límite de longitud del anfitrión, y su suite final, escrita en el turno 34 y ejecutada en el 35, se reconstruyó desde la traza y se evaluó con el evaluador estándar en un contenedor nuevo (\texttt{scripts/evaluar-recuperada-v3.mjs}).
+
+\begin{table*}[!t]
+\centering
+\caption{gemma4:12b: embudo de calidad de las suites finales por nivel y configuración (3 réplicas por celda)}
+\label{tab:calidadg}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llcccccc@{}}
+\hline
+\textbf{Nivel} & \textbf{Conf.} & \textbf{Corridas} & \textbf{Suite} & \textbf{Con $\geq 1$ prueba} & \textbf{Sin} & \textbf{Pruebas} & \textbf{Defectos} \\
+ & & & \textbf{ejecutable} & \textbf{aprobada} & \textbf{fallos} & \textbf{aprob./total} & \textbf{det./def.} \\
+\hline
+Componente (T1, T2) & C1 & 6 & 2 & 1 & 0 & 4/11 & 0/3 \\
+ & C2 & 6 & 4 & 3 & 0 & 7/19 & 1/9 \\
+\hline
+E2E (T3, T4) & C1 & 6 & 5 & 0 & 0 & 0/19 & 0/0 \\
+ & C2 & 6 & 2 & 0 & 0 & 0/5 & 0/0 \\
+ & C3 & 6 & 6 & 2 & 0 & 2/16 & 0/6 \\
+ & C4 & 6 & 6 & 3 & 1 & 6/26 & 2/9 \\
+\hline
+\textbf{Total} & & \textbf{36} & \textbf{25} & \textbf{9} & \textbf{1} & \textbf{19/96} & \textbf{3/27} \\
+\hline
+\multicolumn{8}{@{}p{16cm}@{}}{\footnotesize Cada columna es un subconjunto de la anterior: las 11 corridas que no dejaron suite quedan fuera de «Suite ejecutable», y la detección solo se define (columna «def.») en las suites con al menos una prueba aprobada, con 3 defectos por suite. «0/0»: ningún defecto con detección definida. Cobertura (solo componente), fragilidad y estabilidad se describen en el texto.}\\
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]
+\centering
+\caption{gemma4:12b: comportamiento del agente por tarea y configuración (medianas entre 3 réplicas)}
+\label{tab:agenteg}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccccc@{}}
+\hline
+\textbf{Tarea} & \textbf{Conf.} & \textbf{Duración (s)} & \textbf{Turnos} & \textbf{Llamadas} & \textbf{Llamadas MCP} & \textbf{Ejecuciones} & \textbf{\textit{Tokens} entrada} & \textbf{Terminó con} \\
+ & & & & & & \textbf{de pruebas} & \textbf{(miles)} & \textbf{\texttt{finish}} \\
+\hline
+T1 & C1 & 93 & 60 & 58 & n/a & 2 & 806 & 0/3 \\
+ & C2 & 63 & 60 & 60 & n/a & 2 & 1131 & 1/3 \\
+\hline
+T2 & C1 & 54 & 60 & 60 & n/a & 0 & 654 & 0/3 \\
+ & C2 & 157 & 60 & 60 & n/a & 10 & 974 & 1/3 \\
+\hline
+T3 & C1 & 628 & 44 & 44 & n/a & 6 & 537 & 0/3 \\
+ & C2 & 41 & 60 & 60 & n/a & 0 & 584 & 0/3 \\
+ & C3 & 530 & 48 & 46 & 21 & 10 & 685 & 2/3 \\
+ & C4 & 642 & 34 & 34 & 15 & 7 & 509 & 0/3 \\
+\hline
+T4 & C1 & 591 & 38 & 38 & n/a & 8 & 598 & 1/3 \\
+ & C2 & 61 & 60 & 59 & n/a & 2 & 1133 & 0/3 \\
+ & C3 & 253 & 60 & 59 & 21 & 10 & 880 & 2/3 \\
+ & C4 & 602 & 47 & 47 & 25 & 9 & 712 & 1/3 \\
+\hline
+\multicolumn{9}{@{}p{16cm}@{}}{\footnotesize Llamadas MCP: incluyen las que el arnés rechazó por superar el presupuesto de 20 (entre 0 y 5 por corrida). Ninguna corrida modificó código productivo; el evaluador marcó 5 corridas (2 de T1-C1, 2 de T1-C2 y 1 de T4-C2) solo porque el agente escribió la suite con un nombre de archivo inválido, y esos archivos son pruebas.}\\
+\end{tabular}
+\end{table*}
+
+\subsubsection{Ejecutabilidad, pruebas aprobadas y defectos}
+Veinticinco de las 36 suites fueron ejecutables (9, 7 y 9 en las réplicas 1, 2 y 3). Las 11 corridas sin suite fallaron en el agente y no en las pruebas: en 6, la llamada que escribía la suite estaba mal formada (ruta con caracteres sobrantes en 5, 4 de ellas de T1, o sin ruta en 1) y el agente agotó los turnos buscando el archivo; 3 entraron en un bucle, repitiendo entre 41 y 53 veces el mismo comando; 1 agotó los 60 turnos leyendo código; y en 1 Ollama abortó la generación a los 11\,s por repetición de \textit{tokens}. De las 96 pruebas escritas aprobaron 19 (19,8\,\%): 11 de 30 en componente y 8 de 66 en E2E (Tabla~\ref{tab:calidadg}), con mucha variación entre réplicas (11 de 36, 1 de 26 y 7 de 34). Nueve suites tuvieron pruebas aprobadas y solo una, T4-C4-R1, terminó sin fallos.
+
+La detección de defectos quedó definida en esas 9 suites (27 defectos) y se detectaron 3 (11,1\,\%), todos en la réplica 1: T1-C2-R1 detectó el que acepta contraseñas que no coinciden, y T4-C4-R1 el que rechaza capacidades impares y el que desasocia del campo Nombre el error de duplicado, pero no el que elimina el mensaje de confirmación al crear la mesa, porque su prueba recarga la página y comprueba la mesa en el listado sin verificar el mensaje. En las réplicas 2 y 3 no se detectó ninguno de los 15 defectos con detección definida, y ninguno de los dos resultados se repitió: en T1-C2 las réplicas 2 y 3 no dejaron suite por el nombre de archivo inválido, y en T4-C4 ambas suites fallaron sus 4 pruebas. La cobertura de T1 llegó a 93,3\,\% de líneas y 96,2\,\% de ramas en T1-C2-R1 y en T1-C1-R3, pero la segunda (4 de 7 aprobadas) no detectó ningún defecto; en T2 fue de 21,5\,\% en C1 y de 45,5 a 45,8\,\% en C2. La fragilidad fue de 0\,\% en las 9 suites con pruebas aprobadas, que fueron estables en todas sus ejecuciones; las otras 16 suites ejecutables también dieron resultados idénticos, pero de forma trivial, porque sus pruebas fallan de forma determinista. Con tan pocas suites y un solo cambio no funcional, la fragilidad es una medida débil.
+
+\subsubsection{Efectos de RAG y de MCP}
+Como la detección de defectos solo se define en 9 de las 36 corridas, la Tabla~\ref{tab:efectos} agrupa las corridas por nivel y resume cada factor con indicadores que sí están definidos en todas ellas (suite ejecutable y al menos una prueba aprobada), junto con la detección. Los contrastes en defectos, calculados como diferencias de medias entre las tres réplicas de cada celda (subsección de análisis de datos), no alcanzan el umbral de relevancia de un defecto: RAG ($\mathrm{C2}-\mathrm{C1}$) vale $+0,3$ en T1 y 0 en T2, T3 y T4; en T4, RAG con MCP, MCP con RAG y la interacción valen $+0,7$, y en T3 todos son nulos. Los valores distintos de cero proceden de dos corridas de la réplica 1, T1-C2-R1 y T4-C4-R1, que no se repitieron, por lo que estos contrastes no distinguen el efecto de los factores de la variabilidad de la generación.
+
+Los indicadores que no dependen de la detección muestran, en cambio, una diferencia exploratoria asociada a MCP en las tareas E2E: las 12 corridas con MCP dejaron suite ejecutable, frente a 7 de 12 sin MCP, y 5 de las 12 con MCP tuvieron al menos una prueba aprobada, frente a 0 de 12 sin MCP. RAG, en cambio, no mejoró la viabilidad en E2E (8 de 12 suites ejecutables con RAG frente a 11 de 12 sin RAG). El desglose por configuración (Tabla~\ref{tab:e2econf}) muestra que el agrupado por factor oculta una interacción: la ejecutabilidad E2E cae solo en C2 (RAG sin MCP, 2 de 6, con medianas de 60 turnos y pocas ejecuciones de pruebas en T3 y T4), y es de 5 de 6 sin RAG ni MCP, 6 de 6 con MCP sin RAG y 6 de 6 con ambos. Por tanto, la diferencia de ejecutabilidad atribuida a MCP (12 de 12 frente a 7 de 12) se debe sobre todo a que RAG sin MCP la reduce, y no a que MCP la aumente: sin RAG, la diferencia entre C3 y C1 es de 6 de 6 frente a 5 de 6. Lo que sí separa a MCP es la aparición de pruebas aprobadas, que solo se produjeron con MCP, con o sin RAG (2 de 6 en C3 y 3 de 6 en C4, frente a 0 de 6 en C1 y en C2). En componente, RAG se asoció con más suites ejecutables (4 de 6 frente a 2 de 6) y con pruebas aprobadas (3 de 6 frente a 1 de 6), aunque toda esa diferencia procede de T2. Estas cifras, calculadas a posteriori y sobre pocas corridas (que además no son independientes, pues comparten tarea y réplica), no permiten atribuir causalidad, pero sugieren que MCP pudo favorecer la aparición de pruebas aprobadas en E2E y que RAG, tal como se implementó, pudo perjudicar la ejecutabilidad en ausencia de MCP; ninguno de los dos efectos llegó a la detección de defectos.
+
+\begin{table}[!t]
+\centering
+\caption{gemma4:12b: viabilidad de las suites E2E por configuración (T3 y T4, 6 corridas por configuración)}
+\label{tab:e2econf}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\hline
+\textbf{Configuración} & \textbf{Suite ejec.} & \textbf{$\geq 1$ prueba aprob.} & \textbf{Pruebas aprob./total} \\
+\hline
+C1 (sin RAG, sin MCP) & 5/6 & 0/6 & 0/19 \\
+C2 (con RAG, sin MCP) & 2/6 & 0/6 & 0/5 \\
+C3 (sin RAG, con MCP) & 6/6 & 2/6 & 2/16 \\
+C4 (con RAG, con MCP) & 6/6 & 3/6 & 6/26 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{gemma4:12b: efecto de cada factor sobre indicadores de viabilidad y detección (corridas agrupadas por nivel)}
+\label{tab:efectos}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}
+\hline
+\textbf{Contraste} & \textbf{Grupo} & \textbf{Suite} & \textbf{$\geq 1$ prueba} & \textbf{Defectos} \\
+ & & \textbf{ejec.} & \textbf{aprobada} & \textbf{det./def.} \\
+\hline
+RAG, componente & con RAG (C2) & 4/6 & 3/6 & 1/9 \\
+ & sin RAG (C1) & 2/6 & 1/6 & 0/3 \\
+RAG, E2E & con RAG (C2, C4) & 8/12 & 3/12 & 2/9 \\
+ & sin RAG (C1, C3) & 11/12 & 2/12 & 0/6 \\
+MCP, E2E & con MCP (C3, C4) & 12/12 & 5/12 & 2/15 \\
+ & sin MCP (C1, C2) & 7/12 & 0/12 & 0/0 \\
+\hline
+\multicolumn{5}{@{}p{8cm}@{}}{\footnotesize Corridas por grupo: 6 (componente) o 12 (E2E). Cálculo a posteriori; los grupos no son comparables en defectos porque la detección solo se define con pruebas aprobadas.}\\
+\end{tabular}
+\end{table}
+
+\subsubsection{Validez de los defectos sembrados}
+\label{sec:defectos}
+Para comprobar que los defectos son detectables se ejecutaron contra ellos pruebas de referencia (Tabla~\ref{tab:defectos}). Las 69 pruebas existentes de T2 detectan T2-D1 (fallan 2 pruebas) y T2-D3 (falla 1), pero no T2-D2. Las 3 pruebas existentes de T1 no detectan ninguno de sus defectos; una suite de referencia de tres pruebas escrita por el autor (\texttt{defectos/referencia}) detecta los tres, de modo que son detectables y la baja detección de los agentes en T1 no se debe a defectos imposibles. T4-D1 y T4-D3 fueron detectados por un agente, por lo que también lo son. Los cinco restantes (T2-D2, T3-D1 a T3-D3 y T4-D2) se validaron con pruebas de referencia del autor: una de componente para T2-D2 y dos suites E2E, ejecutadas en la imagen del experimento con la base de datos re-sembrada, que pasan en el sistema original y fallan con cada mutante. Por tanto, los 12 defectos son detectables, y la detección nula de los agentes en T2 y T3 refleja la debilidad de sus oráculos y no defectos imposibles de detectar. Las pruebas de referencia son mínimas y no pretenden ser una suite completa.
+
+\begin{table}[!t]
+\centering
+\caption{Defectos sembrados: detección por los agentes (gemma4:12b) y validación}
+\label{tab:defectos}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccl@{}}
+\hline
+\textbf{ID} & \textbf{Mutación} & \textbf{Agentes} & \textbf{Valid.} & \textbf{Con} \\
+ & & \textbf{(det./def.)} & & \\
+\hline
+T1-D1 & Acepta contraseñas distintas & 1/2 & sí & referencia, agente \\
+T1-D2 & Mínimo de contraseña $-1$ & 0/2 & sí & referencia \\
+T1-D3 & Borra el correo tras rechazo & 0/2 & sí & referencia \\
+T2-D1 & Acepta fin igual al inicio & 0/2 & sí & existentes \\
+T2-D2 & Envía siempre 2 personas & 0/2 & sí & referencia \\
+T2-D3 & Duración máxima $+1$\,h & 0/2 & sí & existentes \\
+T3-D1 & Cancelar en canceladas & 0/4 & sí & referencia \\
+T3-D2 & Mensaje de error crudo & 0/4 & sí & referencia \\
+T3-D3 & Sin confirmación al cancelar & 0/4 & sí & referencia \\
+T4-D1 & Rechaza capacidades impares & 1/1 & sí & agente \\
+T4-D2 & Sin confirmación al crear mesa & 0/1 & sí & referencia \\
+T4-D3 & Error de duplicado desasociado & 1/1 & sí & agente \\
+\hline
+\multicolumn{5}{@{}p{8cm}@{}}{\footnotesize Agentes: detecciones sobre las suites con pruebas aprobadas (detección definida). Referencia: suite de tres pruebas del autor; existentes: pruebas del repositorio en el \textit{commit} fijado.}\\
+\end{tabular}
+\end{table}
+
+\subsubsection{Causas de fallo, uso de MCP y de RAG, y perfil de los oráculos}
+Las 19 pruebas de componente fallidas se clasificaron por su primer mensaje de error: 7 esperaban un texto que no coincide con el de la interfaz (por ejemplo, un mensaje de confirmación inventado), 6 buscaban un elemento con un rol o un nombre accesible inexistente, 3 fallaron en una aserción con un valor esperado distinto, 2 agotaron el tiempo de espera y 1 por otra causa. Ninguna falló por la simulación de dependencias. Las 12 corridas con MCP usaron el navegador, con entre 10 y 25 llamadas. En las 18 corridas con RAG ninguna citó un fragmento recuperado; además, los 90 fragmentos recuperados (cinco por corrida) provinieron todos de requisitos de otros módulos, ninguno coincide con un requisito de la tarea y el nombre de ninguno aparece en las llamadas a herramientas del agente (\texttt{scripts/analizar-rag-compactacion-v3.mjs}). La trazabilidad de acciones declarada se produjo en 8 de las 36 corridas. En el perfil estático (Tabla~\ref{tab:perfilg}), el 61,1\,\% de las aserciones de componente y el 58,7\,\% de las E2E solo comprueban la existencia o visibilidad de un elemento; no se encontraron aserciones tautológicas, y los localizadores accesibles predominaron sobre los de CSS o \texttt{data-testid} (392 frente a 32).
+
+\begin{table}[!t]
+\centering
+\caption{gemma4:12b: perfil estático de las aserciones de las suites finales (3 réplicas)}
+\label{tab:perfilg}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\hline
+\textbf{Indicador} & \textbf{Componente} & \textbf{E2E} \\
+\hline
+Suites & 6 & 19 \\
+Casos de prueba & 30 & 66 \\
+Aserciones (\texttt{expect}) & 72 & 184 \\
+\quad de existencia o visibilidad & 44 (61,1\,\%) & 108 (58,7\,\%) \\
+\quad sobre llamadas a \textit{mocks} & 14 & 0 \\
+\quad tautológicas & 0 & 0 \\
+Localizadores accesibles & 136 & 256 \\
+Localizadores CSS o \texttt{data-testid} & 5 & 27 \\
+\hline
+\multicolumn{3}{@{}p{8cm}@{}}{\footnotesize Casos de prueba: bloques \texttt{test} o \texttt{it} en el código; coinciden con las pruebas ejecutadas (30 y 66).}\\
+\end{tabular}
+\end{table}
+
+\subsection{Síntesis por objetivo específico}
+
+\textit{Objetivo 1 (ejecutabilidad, cobertura, defectos y oráculos).} Se atendió: 25 de 36 suites ejecutables, 19 de 96 pruebas aprobadas y 3 de 27 defectos detectados (Tabla~\ref{tab:calidadg}), con cobertura de líneas de 21,5 a 93,3\,\% en componente. La pertinencia de los oráculos se aproximó con el perfil estático (Tabla~\ref{tab:perfilg}) y las causas de fallo.
+
+\textit{Objetivo 2 (efecto de RAG, de MCP y de su interacción).} Se alcanzó parcialmente. Ningún contraste en defectos alcanzó el umbral de un defecto (Tabla~\ref{tab:efectos}) y los valores distintos de cero proceden de dos corridas de la réplica 1 que no se repitieron. MCP se usó en todas las corridas habilitadas y los fragmentos de RAG no se citaron en ninguna.
+
+\textit{Objetivo 3 (comportamiento del agente y estabilidad).} Se atendió: se registraron costo, iteraciones, motivo de terminación y causas de fallo (Tabla~\ref{tab:agenteg}), sin modificaciones del código productivo. Las 9 suites con pruebas aprobadas cumplieron el criterio de estabilidad de 90\,\%; en las demás es trivial. La variabilidad entre réplicas fue grande y es la medida pertinente de la reproducibilidad de la generación. Además, 11 de 36 corridas no dejaron suite por fallos del propio agente.
+
+\textit{Objetivo 4 (protocolo reproducible).} Se atiende con el arnés, las trazas, los parches, las evaluaciones y los scripts conservados, y con las lecciones resumidas en las conclusiones.
+
+\subsection{Discusión de los resultados}
+
+\textit{La capacidad del modelo, verificada antes del experimento.} La condición de capacidad fijada en la calibración, al menos una prueba aprobada en el sistema original, fue necesaria para que la detección de defectos pudiera medirse, y gemma4:12b la superó con unos 8\,GB de memoria. Esa capacidad, sin embargo, no bastó para que los factores tuvieran un efecto observable en los defectos. T4-C4 lo muestra: en la réplica 1, la única suite en verde, construida tras explorar el formulario con el navegador, detectó dos de tres defectos, pero en las réplicas 2 y 3 las suites de la misma celda fallaron sus cuatro pruebas; con una réplica se habría leído como un indicio a favor de RAG con MCP, y con tres es sobre todo variabilidad de la generación \cite{ouyang2025}. Además, 11 de 36 corridas no dejaron suite por llamadas mal formadas, bucles o salidas degeneradas, fallos que ocurren antes de que RAG o MCP puedan actuar y que exigen reglas contra la repetición y validación de los argumentos de las herramientas.
+
+\textit{Un efecto suelo, no un efecto nulo.} Como la detección solo se define sobre pruebas aprobadas y solo 9 de 36 suites las tuvieron, afirmar que RAG o MCP no ayudan sería un error de interpretación: lo que los datos sostienen es que, con un modelo de 12 mil millones de parámetros, ni RAG ni MCP compensaron la capacidad limitada ni la variabilidad de la generación. Los indicadores que no dependen de la detección sugieren que MCP favoreció la aparición de pruebas aprobadas en E2E (5 de 12 corridas frente a 0 de 12 sin MCP), pero no la ejecutabilidad por sí sola: la diferencia de ejecutabilidad (12 de 12 frente a 7 de 12) proviene de que RAG sin MCP la redujo (2 de 6 corridas en C2 frente a 5 de 6 en C1), y sin RAG la ventaja de MCP es mínima (6 de 6 frente a 5 de 6). Todo se calculó a posteriori sobre pocas corridas y no permite atribuir causalidad.
+
+\textit{El factor RAG, evaluado con contexto poco pertinente.} Que RAG no mejorara ningún indicador de calidad, y que ninguna corrida citara un fragmento, tiene una explicación más concreta que la capacidad del modelo: la recuperación entregó siempre cinco requisitos de otros módulos, ninguno pertinente a la tarea y ninguno leído. La consulta (la especificación completa) y el reparto del índice favorecen a los requisitos sobre el código y las pruebas, y el \textit{prompt} base ya contiene las convenciones que el código y las pruebas recuperados habrían aportado. Una réplica debería medir antes la precisión de la recuperación (fragmentos pertinentes entre los recuperados) y, si es baja, rediseñarla, por ejemplo con cupo por tipo de fuente y consultas separadas para código y pruebas, antes de atribuir al modelo la falta de efecto de RAG. Por el momento, lo que este piloto muestra es que RAG con esta recuperación no ayudó, no que RAG no pueda ayudar.
+
+\textit{Verificaciones posteriores del agente y de la recuperación.} Para comprobar si los fallos del agente explicaban por sí solos el efecto suelo, tras las 36 corridas se probó una versión del agente con reglas de robustez (\texttt{scripts/agente-min-v4.mjs}): validación de la ruta de \texttt{write\_file}, bloqueo de la misma llamada repetida cinco veces, un reintento de la generación con otra semilla, rechazo de comandos de más de 8\,000 caracteres y un recordatorio de escribir la suite tras 12 lecturas. Se hicieron tres verificaciones, todas con una sola réplica (réplica 0), fuera del diseño y no incluidas en los resultados. En una prueba de humo de cuatro corridas, las cuatro dejaron suite ejecutable. En una primera calibración de ocho corridas (dos configuraciones por tarea), 6 de 8 dejaron suite ejecutable pero solo 1 de 8 tuvo una prueba aprobada. Tras rediseñar la recuperación de RAG (híbrida, semántica y léxica, con cupo por tipo de fuente: dos fragmentos de código, dos de pruebas y uno de documentación), una segunda calibración de ocho corridas con el agente v4 dio 4 de 8 suites ejecutables y 2 de 8 con una prueba aprobada (T1-C1 con 4 pruebas y T1-C2 con 3; ninguna corrida E2E aprobó una). La compuerta preregistrada para lanzar el diseño completo con esa versión (al menos 6 de 8 suites ejecutables y 3 de 8 con una prueba aprobada) no se cumplió en ninguna de las dos calibraciones, por lo que el diseño completo no se repitió. En la segunda calibración, las cuatro corridas sin suite ejecutable terminaron por límite de turnos, y la validación de rutas no evitó el problema: el modelo siguió emitiendo rutas mal formadas (hasta 33 rechazos en una corrida) y repitiendo llamadas (hasta 33 bloqueadas) aunque el arnés las rechazaba. Con ocho corridas por calibración, una réplica y decisiones tomadas después de ver los resultados, esto no mide tasas ni separa del todo la capacidad del modelo de la robustez del andamiaje, pero indica que, con este modelo, las reglas de robustez y una recuperación más pertinente no bastaron para cumplir la condición de capacidad, y que el modelo no corrige una llamada a herramienta mal formada aun cuando se le devuelve el error.
+
+\textit{Viabilidad y costo.} En una GPU de 16\,GB, gemma4:12b permitió completar tres réplicas por celda en 190 minutos, pero con un costo de robustez del agente. El compromiso entre capacidad, memoria y tiempo es el que advierten los trabajos que piden controlar el costo al evaluar agentes \cite{kapoor2025,yehudai2026}, y limita lo que un laboratorio con hardware local puede concluir sobre RAG y MCP. Es coherente además con que los LLM locales apoyan la generación E2E pero aún no son autónomos \cite{moretti2026} ni probadores confiables \cite{chevrot2025}.
+
+\textit{Ejecutable no equivale a confiable.} Dos suites con 93,3\,\% de cobertura detectaron uno y ningún defecto, y cerca de la mitad de las aserciones solo comprueba la existencia de un elemento. T4-C4 ilustra el límite del oráculo: su prueba comprueba el efecto persistente, la mesa en el listado, y no el mensaje de confirmación que el criterio exige. Esto refuerza que una prueba ejecutable no garantiza un oráculo sustantivo \cite{wangmut2026,barr2015} y que la cobertura no sustituye a la detección.
+
+\textit{Herramientas, andamiaje y trazabilidad.} El resultado es coherente con que un andamiaje mínimo puede igualar a uno complejo \cite{xia2025}, con que las descripciones de las herramientas MCP afectan los pasos y el desempeño \cite{hasan2026} y con que la pila de servicio puede confundir la medición \cite{tang2026}. Por último, la trazabilidad declarada difirió de la efectiva: pese a que el arnés pidió citar los fragmentos recuperados, ninguna de las 18 corridas con RAG lo hizo, de modo que la cadena requisito--contexto--decisión--aserción--resultado solo puede reconstruirse a partir de la traza del arnés.
+
+\section{Conclusiones y trabajo futuro}
+
+\subsection{Conclusiones}
+
+Este trabajo propuso evaluar, mediante un experimento factorial sobre MesaFácil, en qué medida un agente LLM aumentado con RAG y Playwright MCP genera pruebas de componentes y end-to-end que sean no solo ejecutables, sino también trazables, justificadas y confiables. Por restricciones de costo, el estudio se realizó con un modelo abierto local, gemma4:12b, sobre un agente mínimo, con las 12 celdas del diseño y tres réplicas por celda (36 corridas). Con base en esos resultados, se concluye lo siguiente:
+
+\begin{enumerate}
+\item \textit{Ejecutabilidad y oráculos.} 25 de 36 suites fueron ejecutables, aprobaron 19 de 96 pruebas, se alcanzó hasta 93,3\,\% de cobertura de líneas y se detectaron 3 de 27 defectos; los fallos restantes se debieron sobre todo a localizadores y textos que no corresponden a la interfaz. «Ejecutable» solo exige que la suite cargue y ejecute una prueba, aunque falle, y la mayoría de las aserciones solo comprueba la existencia de un elemento, por lo que la ejecutabilidad no puede tomarse como evidencia de calidad del oráculo.
+
+\item \textit{Efecto de RAG, de MCP y de su interacción.} Ningún contraste alcanzó el umbral de un defecto: los mayores, $+0,7$ en T4 para los contrastes con ambos factores, proceden de una sola corrida de la réplica 1 que no se repitió en las otras dos. Por tanto, en las condiciones estudiadas no se observó un efecto de RAG ni de MCP sobre la detección de defectos; de forma exploratoria, en E2E las pruebas aprobadas aparecieron solo con MCP (5 de 12 corridas frente a 0 de 12), mientras que la ejecutabilidad dependió de una interacción: RAG sin MCP la redujo (2 de 6 corridas frente a 5 de 6 sin RAG) y con MCP fue de 6 de 6 con y sin RAG. Aun así, el número de corridas con detección definida es demasiado pequeño para descartar un efecto. MCP se usó en todas las corridas habilitadas, y los fragmentos de RAG no se citaron en ninguna ni fueron pertinentes a la tarea (todos eran requisitos de otros módulos), por lo que este piloto no permite concluir sobre un RAG con recuperación mejor diseñada.
+
+\item \textit{Comportamiento del agente y viabilidad.} Los factores limitantes fueron la capacidad del modelo local, la robustez del agente y la pertinencia del contexto recuperado, sin que este piloto permita separar su peso relativo: gemma4:12b completó el diseño con tres réplicas en 190 minutos en una GPU de 16\,GB y produjo pocas pruebas que detectan defectos (3 de 27), y agotó turnos o entró en bucles con frecuencia, 11 de sus 36 corridas no dejaron suite y sus resultados variaron mucho entre réplicas de una misma celda. Dos calibraciones posteriores con un agente más robusto y una recuperación rediseñada no cumplieron la compuerta de capacidad preregistrada, de modo que el diseño completo no se repitió. Ninguna corrida modificó el código productivo.
+
+\item \textit{Protocolo reproducible.} El estudio entrega un arnés aislado por contenedores, con base de datos propia por corrida, corpus e índice de RAG versionados, un agente mínimo, evaluación automática inmediata con defectos sembrados, trazas completas y scripts de resumen y diagnóstico. De la experiencia se desprenden dos requisitos para una réplica: elegir el modelo por su capacidad, verificada en una calibración con pruebas aprobadas antes de lanzar el diseño, y definir de antemano indicadores secundarios que no dependan de pruebas aprobadas.
+\end{enumerate}
+
+En respuesta a la pregunta central, en las condiciones estudiadas el agente todavía no se comportó como un apoyo confiable para la automatización de pruebas: produjo suites parcialmente útiles, aunque con fallos de localización, oráculos que verifican sobre todo la existencia de elementos, trayectorias que no siempre terminan y una variabilidad entre réplicas mayor que cualquier efecto de RAG o de MCP. Estas conclusiones son evidencia preliminar: se basan en un único sistema, un único modelo y tres réplicas por celda, por lo que no se generalizan más allá del contexto estudiado ni se tratan como pruebas de hipótesis.
+
+\subsection{Trabajo futuro}
+
+Las limitaciones del estudio y la literatura revisada señalan las líneas de continuación más directas:
+
+\begin{itemize}
+\item \textit{Más réplicas.} Con la variabilidad observada entre tres réplicas, estimar un efecto de un defecto requiere más réplicas por celda, que pueden calcularse a partir de la varianza observada aquí \cite{ouyang2025}; con unos 63 minutos por réplica en el hardware disponible, diez réplicas requerirían unas 10 horas.
+
+\item \textit{Repetir el diseño completo con un modelo que supere la compuerta.} Las reglas de robustez del agente (\texttt{scripts/agente-min-v4.mjs}), la recuperación rediseñada y la compuerta preregistrada ya están implementadas y documentadas (\texttt{PREREGISTRO-V4.md}), pero con gemma4:12b la compuerta no se cumplió en dos calibraciones. Queda pendiente repetir las 12 celdas, con más réplicas y los mismos indicadores principales fijados antes de lanzar, con un modelo más capaz (local en una GPU con más memoria, o servido por API con un tope de gasto y un piloto de una réplica para estimar el costo) y comprobar si el modelo corrige las llamadas mal formadas cuando se le devuelve el error.
+
+\item \textit{Recuperación de RAG pertinente.} Antes de repetir el factor RAG, medir la precisión de la recuperación sobre las trazas (fragmentos pertinentes entre los cinco recuperados) y rediseñarla si es baja: cupo por tipo de fuente (código, pruebas, documentación y requisitos), consultas separadas por tipo, y retirada del \textit{prompt} base de lo que el corpus ya aporta o, alternativamente, un \textit{prompt} base mínimo para que RAG tenga margen. Registrar además si el agente leyó o escribió los archivos recuperados, como medida de trazabilidad de contexto que no dependa de citas.
+
+\item \textit{Modelos de mayor capacidad.} Repetir el diseño con un modelo que supere la calibración con más margen, ya sea local en una GPU con memoria suficiente o servido por API, para comprobar si, con un modelo más capaz y un agente más robusto, RAG y MCP tienen un efecto observable sobre la detección de defectos.
+
+\item \textit{Evaluación completa.} Añadir StrykerJS a los defectos sembrados, clasificar automáticamente las causas de fallo de las pruebas E2E y realizar la auditoría manual de oráculos, con varios evaluadores y medida de concordancia.
+
+\item \textit{Modelos comerciales con control de costo.} Replicar el diseño con modelos de Claude, reportando el costo junto con la calidad en una frontera de Pareto \cite{kapoor2025}, y comparar el agente completo con el andamiaje mínimo para separar el efecto del modelo del efecto del agente.
+
+\item \textit{Más tareas y más sistemas.} Ampliar las tareas E2E, hoy solo dos, y evaluar otros sistemas y dominios, incluidas aplicaciones con Next.js, para mejorar la validez externa, partiendo de antecedentes de generación de pruebas con LLM para JavaScript \cite{schafer2024}.
+
+\item \textit{Defectos reales y correcciones del código productivo.} Clasificar sistemáticamente las modificaciones del código productivo según si corrigen un defecto real o solo hacen pasar la prueba, y complementar los defectos sembrados con defectos del historial del proyecto.
+\end{itemize}
+
+\begin{thebibliography}{00}
+\bibitem{fingleton2026} Z. Fingleton, N. Siavash y A. Moin, ``Enhancing Large Language Models with Retrieval Augmented Generation for Software Testing and Inspection Automation,'' \textit{arXiv preprint arXiv:2604.15270}, abr. 16, 2026, doi: 10.48550/arXiv.2604.15270.
+
+\bibitem{kica2026} M. Kica, L. Radosky, D. Slivka, K. Kubinova, D. Dovhun, T. Uhercik, E. Bircak e I. Polasek, ``Supporting Software Engineering Tasks with Agentic AI: Demonstration on Document Retrieval and Test Scenario Generation,'' \textit{arXiv preprint arXiv:2602.04726}, feb. 4, 2026, doi: 10.48550/arXiv.2602.04726.
+
+\bibitem{rastenis2026} M. Rastenis, B. Chou, S. R. Choudhary y R. Just, ``Automated Software Test Generation at Industry Scale Using a Multi-Agent Architecture and Workflow Integration,'' en \textit{Proc. IEEE/ACM 48th International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP 2026)}, Rio de Janeiro, Brasil, abr. 12--18, 2026, pp. 808--818, doi: 10.1145/3786583.3786918.
+
+\bibitem{chen2026} Z. Chen, Z. Sun, Y. Shi, C. Peng, X. Gu, D. Lo y L. Jiang, ``Rethinking the Value of Agent-Generated Tests for LLM-Based Software Engineering Agents,'' \textit{arXiv preprint arXiv:2602.07900}, feb. 8, 2026, rev. abr. 9, 2026, doi: 10.48550/arXiv.2602.07900.
+
+\bibitem{kohl2025} J. Kohl, O. Kruse, Y. Mostafa, A. Luckow, K. Schroer, T. Riedl, R. French, D. Katz, M. P. Luitz, T. Takher, K. E. Friedl y C. Laurent-Winter, ``Automated Structural Testing of LLM-Based Agents: Methods, Framework, and Case Studies,'' en \textit{Proc. 2025 IEEE International Conference on Big Data (BigData)}, 2025, pp. 1847--1856, doi: 10.1109/BigData66926.2025.11401679.
+
+\bibitem{wang2026} F. Wang, C. Arora, Z. Xie, Y. Liu, K. Tantithamthavorn, A. Aleti y S. Jiang, ``Requirements-Augmented Generation for Trustworthy Acceptance Testing of LLM-Based Software,'' \textit{arXiv preprint arXiv:2608.12970} (aceptado en ASE 2026), ago. 13, 2026, doi: 10.48550/arXiv.2608.12970.
+
+\bibitem{sotosanchez2022} Ó. Soto-Sánchez, M. Maes-Bermejo, M. Gallego y F. Gortázar, ``A dataset of regressions in web applications detected by end-to-end tests,'' \textit{Software Quality Journal}, vol. 30, no. 2, pp. 425--454, 2022, doi: 10.1007/s11219-021-09566-x.
+
+\bibitem{yehudai2026} A. Yehudai, L. Eden, A. Li, G. Uziel, Y. Zhao, R. Bar-Haim, A. Cohan y M. Shmueli-Scheuer, ``A Survey on Evaluation of LLM-based Agents,'' en \textit{Findings of the Association for Computational Linguistics: ACL 2026}, San Diego, CA, EE. UU., jul. 2026, pp. 26690--26714, doi: 10.18653/v1/2026.findings-acl.1330.
+
+\bibitem{lewis2020} P. Lewis, E. Perez, A. Piktus, F. Petroni, V. Karpukhin, N. Goyal, H. Küttler, M. Lewis, W. Yih, T. Rocktäschel, S. Riedel y D. Kiela, ``Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,'' en \textit{Advances in Neural Information Processing Systems}, vol. 33, 2020, pp. 9459--9474.
+
+\bibitem{nargund2025} N. Nargund, A. K. Swain y N. Behera, ``Model Context Protocol (MCP): A Lightweight, Modular Framework for Tool-Augmented LLM Agents,'' en \textit{Proc. 13th Int. Conf. Intelligent Systems and Embedded Design (ISED)}, 2025, pp. 175--180, doi: 10.1109/ISED67359.2025.11405153.
+
+\bibitem{barr2015} E. T. Barr, M. Harman, P. McMinn, M. Shahbaz y S. Yoo, ``The oracle problem in software testing: A survey,'' \textit{IEEE Trans. Softw. Eng.}, vol. 41, no. 5, pp. 507--525, may. 2015, doi: 10.1109/TSE.2014.2372785.
+
+\bibitem{petrovic2022} G. Petrović, M. Ivanković, G. Fraser y R. Just, ``Practical Mutation Testing at Scale: A View from Google,'' \textit{IEEE Transactions on Software Engineering}, vol. 48, no. 10, pp. 3900--3912, oct. 2022, doi: 10.1109/TSE.2021.3107634.
+
+\bibitem{gruber2024} M. Gruber, M. F. Roslan, O. Parry, F. Scharnböck, P. McMinn y G. Fraser, ``Do Automatic Test Generation Tools Generate Flaky Tests?,'' en \textit{Proc. 2024 IEEE/ACM 46th International Conference on Software Engineering (ICSE)}, Lisboa, Portugal, abr. 2024, art. 47, pp. 1--12, doi: 10.1145/3597503.3608138.
+
+\bibitem{wangmut2026} G. Wang, Q. Xu, L. Briand y K. Liu, ``Mutation-Guided Unit Test Generation with a Large Language Model,'' \textit{IEEE Trans. Softw. Eng.}, vol. 52, no. 5, pp. 1657--1671, may. 2026, doi: 10.1109/TSE.2026.3682975.
+
+\bibitem{zhang2026} Q. Zhang, Y. Shang, S. Gu, J. Zhou, C. Fang, Z. Chen y L. Xiao, ``Multi-Agent LLM Collaboration for Unit Test Generation via Human-Testing-Inspired Workflows,'' \textit{arXiv preprint arXiv:2607.09101}, jul. 10, 2026, doi: 10.48550/arXiv.2607.09101.
+
+\bibitem{li2026} A. Li, M. Liu, Z. Chen, Z. Pei, Z. Li, D. Dai, Y. Wang y Z. Zheng, ``Knowledge Matters: Injecting Project and Testing Knowledge into LLM-based Unit Test Generation,'' en \textit{Proc. IEEE/ACM 48th International Conference on Software Engineering (ICSE 2026)}, Río de Janeiro, Brasil, abr. 2026, pp. 1275--1287, doi: 10.1145/3744916.3787769.
+
+\bibitem{moretti2026} F. Moretti, S. Ronzoni, P. Scandurra y V. Scotti, ``Local LLMs for End-To-End Testing in Practice: Lessons from a Smart City Web Application,'' en \textit{Proc. 20th Int. Symp. Empirical Software Engineering and Measurement (ESEM 2026)}, LIPIcs, vol. 394, 2026, pp. 88:1--88:21, doi: 10.4230/LIPIcs.ESEM.2026.88.
+
+\bibitem{chevrot2025} A. Chevrot, A. Vernotte, J.-R. Falleri, X. Blanc, B. Legeard y A. Cretin, ``Are Autonomous Web Agents Good Testers?,'' \textit{Proc. ACM Softw. Eng.}, vol. 2, no. ISSTA, pp. 206--228, jun. 2025, doi: 10.1145/3728879.
+
+\bibitem{ye2025} N. Ye, X. Yu, R. Xu, T. Peng y Z. Yu, ``AI Agents for Web Testing: A Case Study in the Wild,'' \textit{arXiv preprint arXiv:2509.05197}, sep. 5, 2025, doi: 10.48550/arXiv.2509.05197.
+
+\bibitem{hasan2026} M. M. Hasan, H. Li, G. K. Rajbahadur, B. Adams y A. E. Hassan, ``Model Context Protocol (MCP) Tool Descriptions Are Smelly! Towards Improving AI Agent Efficiency with Augmented MCP Tool Descriptions,'' \textit{arXiv preprint arXiv:2602.14878}, feb. 16, 2026, doi: 10.48550/arXiv.2602.14878.
+
+\bibitem{berndt2026} A. Berndt, T. Bach, R. Gemulla, M. Kessel y S. Baltes, ``On the Flakiness of LLM-Generated Tests for Industrial and Open-Source Database Management Systems,'' en \textit{Proc. 48th Int. Conf. Software Engineering: Software Engineering in Practice (ICSE-SEIP 2026)}, Río de Janeiro, Brasil, abr. 2026, pp. 819--830, doi: 10.1145/3786583.3786919.
+
+\bibitem{xia2025} C. S. Xia, Y. Deng, S. Dunn y L. Zhang, ``Demystifying LLM-Based Software Engineering Agents,'' \textit{Proc. ACM Softw. Eng.}, vol. 2, no. FSE (FSE 2025), pp. 801--824, jun. 2025, doi: 10.1145/3715754; versión en \textit{arXiv} titulada ``Agentless: Demystifying LLM-based Software Engineering Agents,'' arXiv:2407.01489.
+
+\bibitem{kapoor2025} S. Kapoor, B. Stroebl, Z. S. Siegel, N. Nadgir y A. Narayanan, ``AI Agents That Matter,'' \textit{Transactions on Machine Learning Research}, 2025; \textit{arXiv preprint arXiv:2407.01502}, doi: 10.48550/arXiv.2407.01502.
+
+\bibitem{ouyang2025} S. Ouyang, J. M. Zhang, M. Harman y M. Wang, ``An Empirical Study of the Non-determinism of ChatGPT in Code Generation,'' \textit{ACM Trans. Softw. Eng. Methodol.}, vol. 34, no. 2, pp. 1--28, 2025, doi: 10.1145/3697010.
+
+\bibitem{baltes2026} S. Baltes \textit{et al.}, ``Guidelines for Empirical Studies in Software Engineering involving Large Language Models,'' \textit{Empirical Software Engineering}, vol. 32, no. 2, art. 64, 2026, doi: 10.1007/s10664-026-10922-3; \textit{arXiv preprint arXiv:2508.15503}.
+
+\bibitem{sallou2024} J. Sallou, T. Durieux y A. Panichella, ``Breaking the Silence: the Threats of Using LLMs in Software Engineering,'' en \textit{Proc. 46th IEEE/ACM Int. Conf. Software Engineering: New Ideas and Emerging Results (ICSE-NIER 2024)}, Lisboa, Portugal, abr. 2024, pp. 102--106, doi: 10.1145/3639476.3639764.
+
+\bibitem{schafer2024} M. Schäfer, S. Nadi, A. Eghbali y F. Tip, ``An Empirical Evaluation of Using Large Language Models for Automated Unit Test Generation,'' \textit{IEEE Trans. Softw. Eng.}, vol. 50, no. 1, pp. 85--105, ene. 2024, doi: 10.1109/TSE.2023.3334955.
+
+\bibitem{tang2026} L. Tang y Y. Zheng, ``Measuring the Serving Stack Instead of the Model: Hidden Confounds in Local Tool-Use Evaluation,'' en \textit{Proc. 2nd Workshop for Research on Agent Language Models (REALM 2026)}, EMNLP 2026, pp. 86--94, doi: 10.18653/2026.realm-1.7; \textit{arXiv preprint arXiv:2609.26693}.
+\end{thebibliography}
+
+\end{document}

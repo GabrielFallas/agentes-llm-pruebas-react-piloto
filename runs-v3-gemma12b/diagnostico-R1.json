@@ -1,0 +1,85 @@
+{
+  "conteo": {
+    "aserción con valor esperado distinto": 1,
+    "texto inventado o distinto al de la interfaz": 4,
+    "rol inexistente o sin nombre accesible": 4
+  },
+  "resultado": [
+    {
+      "id": "gemma12b-T1-C1-R1",
+      "suite": false
+    },
+    {
+      "id": "gemma12b-T1-C2-R1",
+      "suite": true,
+      "pruebas": 7,
+      "aprobadas": 5,
+      "fallos": [
+        {
+          "prueba": "should trim names and normalize email before sending",
+          "causa": "aserción con valor esperado distinto",
+          "mensaje": "AssertionError: expected \"spy\" to be called with arguments: [ { firstName: 'Juan', …(3) } ]"
+        },
+        {
+          "prueba": "should show error and keep data on server rejection",
+          "causa": "texto inventado o distinto al de la interfaz",
+          "mensaje": "Error: Unable to find an element with the text: Correo ya registrado. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher t"
+        }
+      ],
+      "errorCarga": []
+    },
+    {
+      "id": "gemma12b-T2-C1-R1",
+      "suite": true,
+      "pruebas": 4,
+      "aprobadas": 0,
+      "fallos": [
+        {
+          "prueba": "debe mostrar el botón \"Crear Reserva\" y abrir el formulario",
+          "causa": "rol inexistente o sin nombre accesible",
+          "mensaje": "TestingLibraryElementError: Unable to find an accessible element with the role \"button\" and name `/crear reserva/i`"
+        },
+        {
+          "prueba": "debe enviar el formulario correctamente con datos válidos",
+          "causa": "rol inexistente o sin nombre accesible",
+          "mensaje": "TestingLibraryElementError: Unable to find an accessible element with the role \"button\" and name `/crear reserva/i`"
+        },
+        {
+          "prueba": "no debe enviar el formulario si el intervalo de tiempo es inválido",
+          "causa": "rol inexistente o sin nombre accesible",
+          "mensaje": "TestingLibraryElementError: Unable to find an accessible element with the role \"button\" and name `/crear reserva/i`"
+        },
+        {
+          "prueba": "debe mostrar error si el servidor rechaza la fecha",
+          "causa": "rol inexistente o sin nombre accesible",
+          "mensaje": "TestingLibraryElementError: Unable to find an accessible element with the role \"button\" and name `/crear reserva/i`"
+        }
+      ],
+      "errorCarga": []
+    },
+    {
+      "id": "gemma12b-T2-C2-R1",
+      "suite": true,
+      "pruebas": 4,
+      "aprobadas": 1,
+      "fallos": [
+        {
+          "prueba": "should not allow an end time equal to or before the start time",
+          "causa": "texto inventado o distinto al de la interfaz",
+          "mensaje": "Error: Unable to find an element with the text: /La hora de fin debe ser posterior a la hora de inicio/i. This could be because the text is broken up by multiple elements. In this case, you can provid"
+        },
+        {
+          "prueba": "should show a success message and update the list on successful reservation",
+          "causa": "texto inventado o distinto al de la interfaz",
+          "mensaje": "Error: Unable to find an element with the text: /Reserva confirmada con éxito/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your tex"
+        },
+        {
+          "prueba": "should show errors for specific fields and be accessible",
+          "causa": "texto inventado o distinto al de la interfaz",
+          "mensaje": "Error: Unable to find an element with the text: /Demasiadas personas/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher"
+        }
+      ],
+      "errorCarga": []
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "inicio": "2026-11-23T03:01:47.082Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 6,
+    "pasadas": 1,
+    "fallidas": 5,
+    "errorCarga": false,
+    "estados": {
+      "Ciclo de vida de reserva del cliente › 1. Crear reserva": "failed",
+      "Ciclo de vida de reserva del cliente › 2. Editar reserva (MF-028)": "timedOut",
+      "Ciclo de vida de reserva del cliente › 3. Cancelar estados activos (MF-029)": "failed",
+      "Ciclo de vida de reserva del cliente › 4. Confirmación propia (MF-038)": "timedOut",
+      "Ciclo de vida de reserva del cliente › 5. Resultado de la cancelación (MF-038)": "timedOut",
+      "Ciclo de vida de reserva del cliente › 6. Fallos al cancelar (MF-038, MF-127)": "passed"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 1,
+  "defectos": [
+    {
+      "id": "T3-D1",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    },
+    {
+      "id": "T3-D2",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    },
+    {
+      "id": "T3-D3",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    }
+  ],
+  "fragilidad": {
+    "pruebasQueFallan": 0,
+    "proporcion": 0
+  },
+  "estabilidad": {
+    "ejecuciones": 3,
+    "identicas": true
+  },
+  "fin": "2026-11-23T03:09:43.798Z",
+  "duracion_s": 477
+}

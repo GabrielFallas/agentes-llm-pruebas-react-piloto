@@ -1,0 +1,73 @@
+{
+  "turnos": 31,
+  "llamadas": {
+    "total": 32,
+    "porHerramienta": {
+      "bash": 23,
+      "read_file": 7,
+      "write_file": 1,
+      "finish": 1
+    },
+    "mcp": 0,
+    "noMcp": 32
+  },
+  "iteraciones": 10,
+  "tokens": {
+    "entrada": 411742,
+    "salida": 10540,
+    "maxPrompt": 26312
+  },
+  "erroresDeHerramienta": 7,
+  "empujones": 0,
+  "compactaciones": 12,
+  "terminadoPor": "finish",
+  "veredicto": "Las pruebas automatizadas revelaron que el componente `ClientDashboardPage` no muestra correctamente los mensajes de error de validación (hora de fin inválida y fecha pasada) ni el mensaje de éxito tras la creación de una reserva, incumpliendo varios criterios de aceptación de la especificación.",
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "_repeticiones": 1,
+  "_ultimaFirma": "finish{\"verdict\":\"Las pruebas automatizadas revelaron que el componente `ClientDashboardPage` no muestra correctamente los mensajes de error de validación (hora de fin inválida y fecha pasada) ni el mensaje de éxito tras la creación de una reserva, incumpliendo varios criterios de aceptación de la especificación.\"}",
+  "duracionMs": 171620
+}

@@ -1,0 +1,48 @@
+{
+  "turnos": 60,
+  "llamadas": {
+    "total": 58,
+    "porHerramienta": {
+      "bash": 48,
+      "read_file": 6,
+      "write_file": 4
+    },
+    "mcp": 0,
+    "noMcp": 58
+  },
+  "iteraciones": 2,
+  "tokens": {
+    "entrada": 1090831,
+    "salida": 9800,
+    "maxPrompt": 23852
+  },
+  "erroresDeHerramienta": 6,
+  "empujones": 2,
+  "compactaciones": 0,
+  "terminadoPor": "limite-turnos",
+  "veredicto": null,
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": true,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": true
+    }
+  ],
+  "robustez": {
+    "rutasInvalidas": 4,
+    "llamadasBloqueadas": 0,
+    "reintentosModelo": 0,
+    "comandosLargos": 0,
+    "recordatoriosEscritura": 0
+  },
+  "_repeticiones": 1,
+  "_ultimaFirma": "bash{\"command\":\"ls -F frontend/src/pages/ClientDashboardPage.reservationForm.test.tsx\"}",
+  "bucles": 1,
+  "duracionMs": 92942
+}

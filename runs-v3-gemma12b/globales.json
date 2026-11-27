@@ -1,0 +1,75 @@
+{
+  "corridas": 36,
+  "ejecutables": 25,
+  "verdes": 1,
+  "conAprobadas": 9,
+  "defectosDetectados": 3,
+  "defectosPosibles": 108,
+  "estables": 25,
+  "conEstabilidad": 25,
+  "conEjecucion": 31,
+  "finish": 8,
+  "prod": [
+    "gemma12b-T1-C1-R1: frontend/src/pages/RegisterPage.test.tsx`)",
+    "gemma12b-T1-C1-R2: \"frontend/src/pages/RegisterPage.test.tsx`);\\n\"",
+    "gemma12b-T1-C2-R2: frontend/src/pages/RegisterPage.test.tsx`)",
+    "gemma12b-T1-C2-R3: frontend/src/pages/RegisterPage.test.tsx`)",
+    "gemma12b-T4-C2-R2: e2e/restaurant-admin-tables-stats.spec.ts`)"
+  ],
+  "duracionMed": 252.5,
+  "duracionTotalMin": 188,
+  "mcpUsaron": 12,
+  "mcpHabilitadas": 12,
+  "ragCitaron": 0,
+  "ragCorridas": 18,
+  "porDefecto": {
+    "T1-D1": {
+      "detectado": 1,
+      "definido": 2
+    },
+    "T1-D2": {
+      "detectado": 0,
+      "definido": 2
+    },
+    "T1-D3": {
+      "detectado": 0,
+      "definido": 2
+    },
+    "T2-D1": {
+      "detectado": 0,
+      "definido": 2
+    },
+    "T2-D2": {
+      "detectado": 0,
+      "definido": 2
+    },
+    "T2-D3": {
+      "detectado": 0,
+      "definido": 2
+    },
+    "T3-D1": {
+      "detectado": 0,
+      "definido": 4
+    },
+    "T3-D2": {
+      "detectado": 0,
+      "definido": 4
+    },
+    "T3-D3": {
+      "detectado": 0,
+      "definido": 4
+    },
+    "T4-D1": {
+      "detectado": 1,
+      "definido": 1
+    },
+    "T4-D2": {
+      "detectado": 0,
+      "definido": 1
+    },
+    "T4-D3": {
+      "detectado": 1,
+      "definido": 1
+    }
+  }
+}

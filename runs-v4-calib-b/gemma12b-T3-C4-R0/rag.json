@@ -1,0 +1,65 @@
+{
+  "consulta": "[omitida: es el texto de tareas/Tn.md]",
+  "fragmentos": [
+    {
+      "rango": 1,
+      "idFragmento": "F613",
+      "tipo": "docs",
+      "puntaje": 0.01681,
+      "semantico": 0.7767,
+      "bm25": 39.529,
+      "fuente": "docs/docs/qa/modulos.md",
+      "lineas": "151-173",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1296
+    },
+    {
+      "rango": 2,
+      "idFragmento": "F278",
+      "tipo": "codigo",
+      "puntaje": 0.01319,
+      "semantico": 0.4272,
+      "bm25": 49.915,
+      "fuente": "codigo/frontend/src/pages/ClientDashboardPage.tsx",
+      "lineas": "34-61",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1199
+    },
+    {
+      "rango": 3,
+      "idFragmento": "F963",
+      "tipo": "pruebas",
+      "puntaje": 0.00852,
+      "semantico": 0.2612,
+      "bm25": 40.303,
+      "fuente": "pruebas/e2e/dashboard-links.spec.ts",
+      "lineas": "1-39",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1244
+    },
+    {
+      "rango": 4,
+      "idFragmento": "F1108",
+      "tipo": "pruebas",
+      "puntaje": 0.00669,
+      "semantico": 0.4135,
+      "bm25": 35.553,
+      "fuente": "pruebas/frontend/src/pages/RestaurantAdminDashboardPage.createTable.test.tsx",
+      "lineas": "192-226",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1208
+    },
+    {
+      "rango": 5,
+      "idFragmento": "F378",
+      "tipo": "codigo",
+      "puntaje": 0.00504,
+      "semantico": 0.3917,
+      "bm25": 29.92,
+      "fuente": "codigo/frontend/src/pages/RestaurantAdminDashboardPage.tsx",
+      "lineas": "232-267",
+      "texto": "[omitido en la publicación]",
+      "textoOriginalCaracteres": 1227
+    }
+  ]
+}

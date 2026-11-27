@@ -1,0 +1,37 @@
+{
+  "turnos": 60,
+  "llamadas": {
+    "total": 60,
+    "porHerramienta": {
+      "bash": 60
+    },
+    "mcp": 0,
+    "noMcp": 60
+  },
+  "iteraciones": 0,
+  "tokens": {
+    "entrada": 579764,
+    "salida": 1352,
+    "maxPrompt": 12767
+  },
+  "erroresDeHerramienta": 45,
+  "empujones": 0,
+  "compactaciones": 0,
+  "terminadoPor": "limite-turnos",
+  "veredicto": null,
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [],
+  "robustez": {
+    "rutasInvalidas": 0,
+    "llamadasBloqueadas": 44,
+    "reintentosModelo": 0,
+    "comandosLargos": 0,
+    "recordatoriosEscritura": 0
+  },
+  "_repeticiones": 48,
+  "_ultimaFirma": "bash{\"command\":\"ls -F frontend/src/services/\"}",
+  "bucles": 2,
+  "duracionMs": 21259
+}

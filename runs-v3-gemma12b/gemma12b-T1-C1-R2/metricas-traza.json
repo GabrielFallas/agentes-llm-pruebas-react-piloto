@@ -1,0 +1,41 @@
+{
+  "turnos": 60,
+  "llamadas": {
+    "total": 60,
+    "porHerramienta": {
+      "bash": 53,
+      "read_file": 6,
+      "write_file": 1
+    },
+    "mcp": 0,
+    "noMcp": 60
+  },
+  "iteraciones": 2,
+  "tokens": {
+    "entrada": 894551,
+    "salida": 3921,
+    "maxPrompt": 19852
+  },
+  "erroresDeHerramienta": 4,
+  "empujones": 0,
+  "compactaciones": 0,
+  "terminadoPor": "limite-turnos",
+  "veredicto": null,
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "_repeticiones": 43,
+  "_ultimaFirma": "bash{\"command\":\"ls -F frontend/src/pages/\"}",
+  "bucles": 41,
+  "duracionMs": 57120
+}

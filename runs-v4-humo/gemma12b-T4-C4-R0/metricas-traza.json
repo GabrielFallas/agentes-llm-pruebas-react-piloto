@@ -1,0 +1,87 @@
+{
+  "turnos": 52,
+  "llamadas": {
+    "total": 51,
+    "porHerramienta": {
+      "bash": 14,
+      "browser_navigate": 8,
+      "browser_fill_form": 1,
+      "browser_type": 5,
+      "browser_click": 9,
+      "write_file": 11,
+      "browser_snapshot": 2,
+      "finish": 1
+    },
+    "mcp": 25,
+    "noMcp": 26
+  },
+  "iteraciones": 10,
+  "tokens": {
+    "entrada": 839909,
+    "salida": 16888,
+    "maxPrompt": 27349
+  },
+  "erroresDeHerramienta": 17,
+  "empujones": 1,
+  "compactaciones": 22,
+  "terminadoPor": "finish",
+  "veredicto": "Todos los criterios de aceptación de la tarea T4 han sido verificados y superados mediante pruebas end-to-end con Playwright.",
+  "versionMcp": {
+    "name": "Playwright",
+    "version": "1.66.0-alpha-2026-11-18"
+  },
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    }
+  ],
+  "robustez": {
+    "rutasInvalidas": 0,
+    "llamadasBloqueadas": 0,
+    "reintentosModelo": 1,
+    "comandosLargos": 0,
+    "recordatoriosEscritura": 0
+  },
+  "_repeticiones": 1,
+  "_ultimaFirma": "finish{\"verdict\":\"Todos los criterios de aceptación de la tarea T4 han sido verificados y superados mediante pruebas end-to-end con Playwright.\"}",
+  "duracionMs": 331705
+}

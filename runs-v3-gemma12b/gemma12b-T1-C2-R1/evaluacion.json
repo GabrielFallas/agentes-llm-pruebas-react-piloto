@@ -1,0 +1,55 @@
+{
+  "inicio": "2026-11-22T22:22:38.623Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 7,
+    "pasadas": 5,
+    "fallidas": 2,
+    "errorCarga": false,
+    "estados": {
+      "RegisterPage should block submission and show errors for empty fields": "passed",
+      "RegisterPage should block submission for invalid email": "passed",
+      "RegisterPage should show password requirements and block if not met": "passed",
+      "RegisterPage should block if passwords do not match": "passed",
+      "RegisterPage should trim names and normalize email before sending": "failed",
+      "RegisterPage should show error and keep data on server rejection": "failed",
+      "RegisterPage should redirect on success": "passed"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 5,
+  "cobertura": {
+    "lineas": 93.25,
+    "ramas": 96.15
+  },
+  "defectos": [
+    {
+      "id": "T1-D1",
+      "aplicado": true,
+      "detectado": true,
+      "pruebasQueFallan": 1
+    },
+    {
+      "id": "T1-D2",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    },
+    {
+      "id": "T1-D3",
+      "aplicado": true,
+      "detectado": false,
+      "pruebasQueFallan": 0
+    }
+  ],
+  "fragilidad": {
+    "pruebasQueFallan": 0,
+    "proporcion": 0
+  },
+  "estabilidad": {
+    "ejecuciones": 4,
+    "identicas": true
+  },
+  "fin": "2026-11-22T22:23:13.467Z",
+  "duracion_s": 35
+}

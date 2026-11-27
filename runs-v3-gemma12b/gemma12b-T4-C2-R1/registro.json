@@ -1,0 +1,32 @@
+{
+  "id": "gemma12b-T4-C2-R1",
+  "version": "v3-agente-minimo",
+  "modelo": "gemma4:12b",
+  "tarea": "T4",
+  "configuracion": "C2",
+  "replica": 1,
+  "semilla": 20261123,
+  "rag": true,
+  "mcp": false,
+  "imagen": "mf-agente-v3:6cfe042",
+  "baseSha": "6cfe042e402f80db664cd27754903c668b7aab73",
+  "playwrightMcp": null,
+  "ollama": {
+    "urlAnfitrion": "http://127.0.0.1:11434",
+    "numCtx": 32768,
+    "temperatura": 0.2,
+    "version": "0.40.16"
+  },
+  "recursos": {
+    "cpus": 4,
+    "memoria": "5g"
+  },
+  "inicio": "2026-11-22T23:13:01.044Z",
+  "fin": "2026-11-22T23:20:55.649Z",
+  "duracionAgente_s": 11,
+  "terminadoPor": "error-modelo",
+  "archivosCambiados": [
+    "tarea/ESPECIFICACION.md"
+  ],
+  "codigoProductivoModificado": []
+}

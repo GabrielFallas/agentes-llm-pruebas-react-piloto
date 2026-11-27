@@ -1,0 +1,81 @@
+{
+  "turnos": 60,
+  "llamadas": {
+    "total": 59,
+    "porHerramienta": {
+      "bash": 21,
+      "read_file": 4,
+      "browser_navigate": 1,
+      "browser_fill_form": 1,
+      "browser_type": 5,
+      "browser_click": 13,
+      "write_file": 12,
+      "browser_snapshot": 1,
+      "finish": 1
+    },
+    "mcp": 21,
+    "noMcp": 38
+  },
+  "iteraciones": 10,
+  "tokens": {
+    "entrada": 879581,
+    "salida": 16558,
+    "maxPrompt": 26611
+  },
+  "erroresDeHerramienta": 17,
+  "empujones": 1,
+  "compactaciones": 28,
+  "terminadoPor": "finish",
+  "veredicto": "Las pruebas fallaron debido a inconsistencias en los selectores de texto y la estructura de la página (específicamente en el mensaje de éxito y los contadores de estadísticas). El sistema parece cumplir con los requisitos, pero la automatización requiere ajustes finos en los localizadores para coincidir con la implementación real de la UI.",
+  "versionMcp": {
+    "name": "Playwright",
+    "version": "1.66.0-alpha-2026-11-18"
+  },
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "_repeticiones": 1,
+  "_ultimaFirma": "finish{\"verdict\":\"Las pruebas fallaron debido a inconsistencias en los selectores de texto y la estructura de la página (específicamente en el mensaje de éxito y los contadores de estadísticas). El sistema parece cumplir con los requisitos, pero la automatización requiere ajustes finos en los localizadores para coincidir con la implementación real de la UI.\"}",
+  "duracionMs": 251693
+}

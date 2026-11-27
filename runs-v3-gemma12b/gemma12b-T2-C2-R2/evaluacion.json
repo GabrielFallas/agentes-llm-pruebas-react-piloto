@@ -1,0 +1,28 @@
+{
+  "inicio": "2026-11-23T02:00:16.581Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 4,
+    "pasadas": 0,
+    "fallidas": 4,
+    "errorCarga": false,
+    "estados": {
+      "ClientDashboardPage - Reservation Form should show the reservation form when the \"create\" flag is present": "failed",
+      "ClientDashboardPage - Reservation Form should validate that end time is after start time": "failed",
+      "ClientDashboardPage - Reservation Form should show error message when a required field is missing": "failed",
+      "ClientDashboardPage - Reservation Form should successfully submit the reservation with valid data": "failed"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 0,
+  "cobertura": {
+    "lineas": 45.82,
+    "ramas": 67.7
+  },
+  "estabilidad": {
+    "ejecuciones": 4,
+    "identicas": true
+  },
+  "fin": "2026-11-23T02:00:25.576Z",
+  "duracion_s": 9
+}

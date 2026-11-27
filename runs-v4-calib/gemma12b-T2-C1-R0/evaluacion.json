@@ -1,0 +1,28 @@
+{
+  "inicio": "2026-11-27T21:57:28.369Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 4,
+    "pasadas": 0,
+    "fallidas": 4,
+    "errorCarga": false,
+    "estados": {
+      "ClientDashboardPage - Formulario de Reserva debe mostrar el formulario de reserva y permitir el envío": "failed",
+      "ClientDashboardPage - Formulario de Reserva no debe permitir enviar el formulario si la hora de fin es anterior a la de inicio": "failed",
+      "ClientDashboardPage - Formulario de Reserva no debe permitir reservar en una fecha pasada": "failed",
+      "ClientDashboardPage - Formulario de Reserva debe validar que el número de personas no supere la capacidad de la mesa": "failed"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 0,
+  "cobertura": {
+    "lineas": 49.05,
+    "ramas": 66.66
+  },
+  "estabilidad": {
+    "ejecuciones": 4,
+    "identicas": true
+  },
+  "fin": "2026-11-27T21:57:36.852Z",
+  "duracion_s": 8
+}

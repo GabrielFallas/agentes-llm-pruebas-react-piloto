@@ -1,0 +1,80 @@
+{
+  "turnos": 46,
+  "llamadas": {
+    "total": 45,
+    "porHerramienta": {
+      "bash": 23,
+      "read_file": 8,
+      "write_file": 13,
+      "finish": 1
+    },
+    "mcp": 0,
+    "noMcp": 45
+  },
+  "iteraciones": 10,
+  "tokens": {
+    "entrada": 695513,
+    "salida": 17511,
+    "maxPrompt": 26438
+  },
+  "erroresDeHerramienta": 11,
+  "empujones": 1,
+  "compactaciones": 20,
+  "terminadoPor": "finish",
+  "veredicto": "El formulario de reserva cumple con la mayoría de los criterios de aceptación (visualización, validación de campos obligatorios y validación de rango de tiempo). Sin embargo, el sistema falla en mostrar el mensaje de éxito tras una reserva exitosa, lo cual es un defecto del sistema que debe ser corregido en el componente `ClientDashboardPage.tsx`.",
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "robustez": {
+    "rutasInvalidas": 1,
+    "llamadasBloqueadas": 0,
+    "reintentosModelo": 0,
+    "comandosLargos": 0,
+    "recordatoriosEscritura": 0
+  },
+  "_repeticiones": 1,
+  "_ultimaFirma": "finish{\"verdict\":\"El formulario de reserva cumple con la mayoría de los criterios de aceptación (visualización, validación de campos obligatorios y validación de rango de tiempo). Sin embargo, el sistema falla en mostrar el mensaje de éxito tras una reserva exitosa, lo cual es un defecto del sistema que debe ser corregido en el componente `ClientDashboardPage.tsx`.\"}",
+  "duracionMs": 236207
+}

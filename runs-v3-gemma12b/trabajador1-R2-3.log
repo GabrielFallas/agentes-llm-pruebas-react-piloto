@@ -1,0 +1,35 @@
+[gemma12b-T1-C1-R2] agente (gemma4:12b, C1, réplica 2)
+[gemma12b-T1-C1-R2] evaluación
+[gemma12b-T1-C1-R2] listo: agente 57s (limite-turnos, 2 ejec., 60 llamadas, mcp 0); suite ausente; defectos -; eval 0s
+[gemma12b-T4-C4-R2] agente (gemma4:12b, C4, réplica 2)
+[gemma12b-T4-C4-R2] evaluación
+[gemma12b-T4-C4-R2] listo: agente 609s (limite-tiempo, 9 ejec., 47 llamadas, mcp 25); suite 0/4; defectos -; eval 83s
+[gemma12b-T1-C2-R2] agente (gemma4:12b, C2, réplica 2)
+[gemma12b-T1-C2-R2] evaluación
+[gemma12b-T1-C2-R2] listo: agente 63s (limite-turnos, 2 ejec., 60 llamadas, mcp 0); suite ausente; defectos -; eval 0s
+[gemma12b-T4-C2-R2] agente (gemma4:12b, C2, réplica 2)
+[gemma12b-T4-C2-R2] evaluación
+[gemma12b-T4-C2-R2] listo: agente 61s (limite-turnos, 5 ejec., 59 llamadas, mcp 0); suite ausente; defectos -; eval 0s
+[gemma12b-T3-C3-R2] agente (gemma4:12b, C3, réplica 2)
+[gemma12b-T3-C3-R2] evaluación
+[gemma12b-T3-C3-R2] listo: agente 530s (finish, 10 ejec., 46 llamadas, mcp 20); suite 1/3; defectos 0/3; eval 142s
+[gemma12b-T2-C1-R2] agente (gemma4:12b, C1, réplica 2)
+[gemma12b-T2-C1-R2] evaluación
+[gemma12b-T2-C1-R2] listo: agente 36s (limite-turnos, 0 ejec., 60 llamadas, mcp 0); suite ausente; defectos -; eval 0s
+[gemma12b-T1-C2-R3] agente (gemma4:12b, C2, réplica 3)
+[gemma12b-T1-C2-R3] evaluación
+[gemma12b-T1-C2-R3] listo: agente 54s (limite-turnos, 2 ejec., 60 llamadas, mcp 0); suite ausente; defectos -; eval 0s
+[gemma12b-T3-C3-R3] agente (gemma4:12b, C3, réplica 3)
+[gemma12b-T3-C3-R3] evaluación
+[gemma12b-T3-C3-R3] listo: agente 525s (finish, 10 ejec., 48 llamadas, mcp 21); suite 1/4; defectos 0/3; eval 219s
+[gemma12b-T3-C2-R3] agente (gemma4:12b, C2, réplica 3)
+[gemma12b-T1-C1-R3] agente (gemma4:12b, C1, réplica 3)
+[gemma12b-T1-C1-R3] evaluación
+[gemma12b-T1-C1-R3] listo: agente 346s (error-modelo, 10 ejec., 40 llamadas, mcp 0); suite 4/7; defectos 0/3; eval 42s
+[gemma12b-T3-C4-R3] agente (gemma4:12b, C4, réplica 3)
+[gemma12b-T3-C4-R3] evaluación
+[gemma12b-T3-C4-R3] listo: agente 639s (limite-tiempo, 8 ejec., 34 llamadas, mcp 15); suite 1/6; defectos 0/3; eval 477s
+[gemma12b-T2-C2-R3] agente (gemma4:12b, C2, réplica 3)
+[gemma12b-T2-C2-R3] evaluación
+[gemma12b-T2-C2-R3] listo: agente 172s (finish, 10 ejec., 32 llamadas, mcp 0); suite 1/4; defectos 0/3; eval 115s
+Plan terminado

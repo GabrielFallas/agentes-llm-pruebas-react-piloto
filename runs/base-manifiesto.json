@@ -1,0 +1,44 @@
+{
+  "generado": "2026-11-22T20:04:56.536Z",
+  "ref": "6cfe042e402f80db664cd27754903c668b7aab73",
+  "sha": "6cfe042e402f80db664cd27754903c668b7aab73",
+  "fechaCommit": "2026-11-18T17:55:13-06:00",
+  "corpus": {
+    "docs": 18,
+    "codigo": 84,
+    "pruebas": 108,
+    "requisitos": 147
+  },
+  "retiradas": {
+    "agente": [
+      "CLAUDE.md",
+      "AGENTS.md",
+      ".agents",
+      ".claude"
+    ],
+    "directorios": [
+      "docs"
+    ],
+    "pruebasObjetivo": [
+      "e2e/client-dashboard-load-error.spec.ts",
+      "e2e/client-reservation-filters.spec.ts",
+      "e2e/dashboard-actions.spec.ts",
+      "e2e/delete-table-active-reservations.spec.ts",
+      "e2e/quality.spec.ts",
+      "e2e/reload-after-action.spec.ts",
+      "e2e/restaurant-statistics-intervals.spec.ts",
+      "e2e/restaurant-table-status.spec.ts",
+      "e2e/restaurant-upcoming-reservations.spec.ts",
+      "e2e/success-live-region.spec.ts",
+      "frontend/src/App.register.test.tsx",
+      "frontend/src/pages/ClientDashboardPage.date.test.tsx",
+      "frontend/src/pages/ClientDashboardPage.editSlot.test.tsx",
+      "frontend/src/pages/ClientDashboardPage.filters.test.tsx",
+      "frontend/src/pages/ClientDashboardPage.form.test.tsx",
+      "frontend/src/pages/ClientDashboardPage.loadError.test.tsx",
+      "frontend/src/pages/ClientDashboardPage.test.tsx",
+      "frontend/src/pages/RegisterPage.test.tsx"
+    ],
+    "pruebasRestantes": 108
+  }
+}

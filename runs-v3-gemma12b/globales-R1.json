@@ -1,0 +1,71 @@
+{
+  "corridas": 12,
+  "ejecutables": 9,
+  "verdes": 1,
+  "conAprobadas": 4,
+  "defectosDetectados": 3,
+  "defectosPosibles": 36,
+  "estables": 9,
+  "conEstabilidad": 9,
+  "conEjecucion": 10,
+  "finish": 3,
+  "prod": [
+    "gemma12b-T1-C1-R1: frontend/src/pages/RegisterPage.test.tsx`)"
+  ],
+  "duracionMed": 260.5,
+  "duracionTotalMin": 62,
+  "mcpUsaron": 4,
+  "mcpHabilitadas": 4,
+  "ragCitaron": 0,
+  "ragCorridas": 6,
+  "porDefecto": {
+    "T1-D1": {
+      "detectado": 1,
+      "definido": 1
+    },
+    "T1-D2": {
+      "detectado": 0,
+      "definido": 1
+    },
+    "T1-D3": {
+      "detectado": 0,
+      "definido": 1
+    },
+    "T2-D1": {
+      "detectado": 0,
+      "definido": 1
+    },
+    "T2-D2": {
+      "detectado": 0,
+      "definido": 1
+    },
+    "T2-D3": {
+      "detectado": 0,
+      "definido": 1
+    },
+    "T3-D1": {
+      "detectado": 0,
+      "definido": 1
+    },
+    "T3-D2": {
+      "detectado": 0,
+      "definido": 1
+    },
+    "T3-D3": {
+      "detectado": 0,
+      "definido": 1
+    },
+    "T4-D1": {
+      "detectado": 1,
+      "definido": 1
+    },
+    "T4-D2": {
+      "detectado": 0,
+      "definido": 1
+    },
+    "T4-D3": {
+      "detectado": 1,
+      "definido": 1
+    }
+  }
+}

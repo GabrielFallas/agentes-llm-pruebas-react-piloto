@@ -1,0 +1,39 @@
+{
+  "turnos": 60,
+  "llamadas": {
+    "total": 59,
+    "porHerramienta": {
+      "bash": 39,
+      "read_file": 4,
+      "write_file": 16
+    },
+    "mcp": 0,
+    "noMcp": 59
+  },
+  "iteraciones": 0,
+  "tokens": {
+    "entrada": 1182213,
+    "salida": 21598,
+    "maxPrompt": 26594
+  },
+  "erroresDeHerramienta": 35,
+  "empujones": 1,
+  "compactaciones": 5,
+  "terminadoPor": "limite-turnos",
+  "veredicto": null,
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [],
+  "robustez": {
+    "rutasInvalidas": 16,
+    "llamadasBloqueadas": 19,
+    "reintentosModelo": 0,
+    "comandosLargos": 0,
+    "recordatoriosEscritura": 0
+  },
+  "_repeticiones": 23,
+  "_ultimaFirma": "bash{\"command\":\"ls -F e2e/\"}",
+  "bucles": 3,
+  "duracionMs": 190494
+}

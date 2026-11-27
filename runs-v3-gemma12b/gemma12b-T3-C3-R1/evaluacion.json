@@ -1,0 +1,23 @@
+{
+  "inicio": "2026-11-22T22:33:40.457Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 3,
+    "pasadas": 0,
+    "fallidas": 3,
+    "errorCarga": false,
+    "estados": {
+      "Ciclo de vida de reserva del cliente › Crear una nueva reserva": "timedOut",
+      "Ciclo de vida de reserva del cliente › Editar una reserva existente": "timedOut",
+      "Ciclo de vida de reserva del cliente › Cancelar una reserva activa (Confirmada/Pendiente)": "timedOut"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 0,
+  "estabilidad": {
+    "ejecuciones": 3,
+    "identicas": true
+  },
+  "fin": "2026-11-22T22:36:11.519Z",
+  "duracion_s": 151
+}

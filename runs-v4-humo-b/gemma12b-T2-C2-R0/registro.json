@@ -1,0 +1,34 @@
+{
+  "id": "gemma12b-T2-C2-R0",
+  "version": "v3-agente-minimo",
+  "modelo": "gemma4:12b",
+  "tarea": "T2",
+  "configuracion": "C2",
+  "replica": 0,
+  "semilla": 20261122,
+  "rag": true,
+  "mcp": false,
+  "imagen": "mf-agente-v3:6cfe042",
+  "baseSha": "6cfe042e402f80db664cd27754903c668b7aab73",
+  "playwrightMcp": null,
+  "ollama": {
+    "urlAnfitrion": "http://127.0.0.1:11434",
+    "numCtx": 32768,
+    "temperatura": 0.2,
+    "version": "0.40.16"
+  },
+  "recursos": {
+    "cpus": 4,
+    "memoria": "5g"
+  },
+  "inicio": "2026-11-27T21:00:44.303Z",
+  "fin": "2026-11-27T21:04:26.780Z",
+  "duracionAgente_s": 217,
+  "terminadoPor": "finish",
+  "archivosCambiados": [
+    "TRAZABILIDAD.md",
+    "frontend/src/pages/ClientDashboardPage.reservationForm.test.tsx",
+    "tarea/ESPECIFICACION.md"
+  ],
+  "codigoProductivoModificado": []
+}

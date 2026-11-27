@@ -1,0 +1,24 @@
+{
+  "inicio": "2026-11-22T23:20:45.283Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 4,
+    "pasadas": 0,
+    "fallidas": 4,
+    "errorCarga": false,
+    "estados": {
+      "Gestión de Mesas y Estadísticas › Crear una mesa con éxito y verificar confirmación": "failed",
+      "Gestión de Mesas y Estadísticas › Rechazar nombre de mesa duplicado (sensible a mayúsculas)": "failed",
+      "Gestión de Mesas y Estadísticas › Validar límites de capacidad de mesa": "failed",
+      "Gestión de Mesas y Estadísticas › Estadísticas coherentes con las reservas": "failed"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 0,
+  "estabilidad": {
+    "ejecuciones": 3,
+    "identicas": true
+  },
+  "fin": "2026-11-22T23:21:38.219Z",
+  "duracion_s": 53
+}

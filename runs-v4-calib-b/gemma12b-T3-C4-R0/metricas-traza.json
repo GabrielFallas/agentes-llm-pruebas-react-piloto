@@ -1,0 +1,45 @@
+{
+  "turnos": 60,
+  "llamadas": {
+    "total": 58,
+    "porHerramienta": {
+      "bash": 14,
+      "browser_navigate": 1,
+      "browser_fill_form": 1,
+      "browser_type": 3,
+      "browser_click": 6,
+      "write_file": 33
+    },
+    "mcp": 11,
+    "noMcp": 47
+  },
+  "iteraciones": 0,
+  "tokens": {
+    "entrada": 1389498,
+    "salida": 30831,
+    "maxPrompt": 32766
+  },
+  "erroresDeHerramienta": 35,
+  "empujones": 2,
+  "compactaciones": 9,
+  "terminadoPor": "limite-turnos",
+  "veredicto": null,
+  "versionMcp": {
+    "name": "Playwright",
+    "version": "1.66.0-alpha-2026-11-18"
+  },
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [],
+  "robustez": {
+    "rutasInvalidas": 33,
+    "llamadasBloqueadas": 0,
+    "reintentosModelo": 0,
+    "comandosLargos": 0,
+    "recordatoriosEscritura": 0
+  },
+  "_repeticiones": 1,
+  "_ultimaFirma": "write_file{\"content\":\"import { test, expect } from '@playwright/test';\\n\\ntest.describe('Ciclo de vida de reserva del cliente', () => {\\n  test.beforeEach(async ({ page }) => {\\n    await page.goto('/login');\\n    await page.getByRole('textbox', { name: 'Email' }).fill('cliente@mesafacil.com');\\n    await page.getByRole('textbox', { name: 'Contraseña' }).fill(process.env.SEED_PASSWORD);\\n    await page.getByRole('button', { name: 'Iniciar Sesión' }).click();\\n    await page.waitForURL('**/dashboard');\\n  });\\n\\n  test('Criterio 1: Crear una nueva reserva', async ({ page }) => {\\n    await page.click('text=Crear Reserva');\\n    await page.waitForURL('**/client-dashboard?create=true');\\n\\n    // Llenar formulario\\n    await page.getByLabel('Número de personas').fill('2');\\n    await page.getByLabel('Hora de Inicio').selectOption('19:00');\\n    await page.getByLabel('Hora de Fin').selectOption('21:00');\\n    \\n    // En el snapshot, el campo Mesa es un textbox que se llena tras elegir fecha/hora\\n    // Vamos a usar el selector por nombre si está disponible o por posición.\\n    // Según el snapshot, el campo Mesa es un textbox.\\n    await page.locator('form').getByLabel('Mesa').fill('Mesa 1');\\n    \\n    await page.getByRole('button', { name: 'Crear Reserva' }).click();\\n    \\n    // Verificar que aparece en la lista\\n    await page.waitForSelector('text=Mesa 1');\\n    const reserva = page.locator('div', { hasText: 'Mesa 1' }).filter({ has: page.getByRole('button', { name: 'Editar' }) });\\n    await expect(reserva).toBeVisible();\\n  });\\n\\n  test('Criterio 2: Editar una reserva elegible', async ({ page }) => {\\n    await page.click('text=Crear Reserva');\\n    await page.waitForURL('**/client-dashboard?create=true');\\n    \\n    // Buscamos la reserva existente (Mesa 1) y clickeamos Editar\\n    const reservaItem = page.locator('div', { hasText: 'Mesa 1' }).filter({ has: page.getByRole('button', { name: 'Editar' }) });\\n    await reservaItem.getByRole('button', { name: 'Editar' }).click();\\n\\n    // Verificar que el formulario se precarga\\n    await expect(page.getByLabel('Fecha')).toHaveValue('2026-11-28');\\n    await expect(page.getByLabel('Desde')).toHaveValue('19:00');\\n    await expect(page.getByLabel('Hasta')).toHaveValue('21:00');\\n    await expect(page.getByLabel('Número de personas')).toHaveValue('2');\\n\\n    // Modificar algo\\n    await page.getByLabel('Número de personas').fill('3');\\n    await page.getByRole('button', { name: 'Guardar' }).click();\\n\\n    // Verificar que se actualiza en la lista\\n    await expect(page.locator('div', { hasText: 'Mesa 1' })).toContainText('3 personas');\\n  });\\n\\n  test('Criterio 3: Cancelar estados activos', async ({ page }) => {\\n    await page.click('text=Crear Reserva');\\n    await page.waitForURL('**/client-dashboard?create=true');\\n\\n    // La reserva Mesa 1 está \\\"Confirmada\\\" (según snapshot)\\n    const reservaItem = page.locator('div', { hasText: 'Mesa 1' }).filter({ has: page.getByRole('button', { name: 'Cancelar' }) });\\n    \\n    // Verificar que el botón Cancelar existe\\n    await expect(reservaItem.getByRole('button', { name: 'Cancelar' })).toBeVisible();\\n  });\\n\\n  test('Criterio 4 y 5: Confirmación y resultado de cancelación', async ({ page }) => {\\n    await page.click('text=Crear Reserva');\\n    await page.waitForURL('**/client-dashboard?create=true');\\n\\n    const reservaItem = page.locator('div', { hasText: 'Mesa 1' }).filter({ has: page.getByRole('button', { name: 'Cancelar' }) });\\n    await reservaItem.getByRole('button', { name: 'Cancelar' }).click();\\n\\n    // Diálogo de confirmación\\n    const dialog = page.getByRole('dialog');\\n    await expect(dialog).toBeVisible();\\n    await expect(dialog).toContainText('¿Cancelar esta reserva?');\\n    await expect(dialog).toContainText('Mesa 1');\\n\\n    // Rechazar el diálogo\\n    await page.getByRole('button', { name: 'Volver' }).click();\\n    await expect(reservaItem.getByRole('button', { name: 'Cancelar' })).toBeVisible();\\n\\n    // Confirmar cancelación\\n    await reservaItem.getByRole('button', { name: 'Cancelar' }).click();\\n    await page.getByRole('button', { name: 'Confirmar cancelación' }).click();\\n\\n    // Verificar éxito\\n    await expect(page.getByText('Reserva de Mesa 1 cancelada exitosamente')).toBeVisible();\\n    \\n    // Verificar que ahora aparece como Cancelada en la lista\\n    await expect(page.locator('div', { hasText: 'Mesa 1' })).toContainText('Cancelada');\\n  });\\n\\n  test('Criterio 6: Fallos al cancelar', async ({ page }) => {\\n    // Este test es difícil de hacer sin mockear la red, pero podemos intentar \\n    // forzar un error si el sistema lo permite o documentar que no se puede \\n    // sin mocks de red en esta configuración.\\n  });\\n});\\n\",\"path\":\"e2e/client-reservation-lifecycle.spec.ts`)\"}",
+  "bucles": 4,
+  "duracionMs": 469285
+}

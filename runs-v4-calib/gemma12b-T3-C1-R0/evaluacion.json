@@ -1,0 +1,22 @@
+{
+  "inicio": "2026-11-27T22:12:30.680Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 2,
+    "pasadas": 0,
+    "fallidas": 2,
+    "errorCarga": false,
+    "estados": {
+      "Ciclo de vida de reserva del cliente › Crear, editar y cancelar una reserva": "timedOut",
+      "Ciclo de vida de reserva del cliente › Fallo al cancelar muestra mensaje en español": "timedOut"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 0,
+  "estabilidad": {
+    "ejecuciones": 3,
+    "identicas": true
+  },
+  "fin": "2026-11-27T22:14:14.872Z",
+  "duracion_s": 104
+}

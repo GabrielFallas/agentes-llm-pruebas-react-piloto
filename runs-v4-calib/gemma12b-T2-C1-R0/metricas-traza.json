@@ -1,0 +1,78 @@
+{
+  "turnos": 33,
+  "llamadas": {
+    "total": 34,
+    "porHerramienta": {
+      "bash": 33,
+      "finish": 1
+    },
+    "mcp": 0,
+    "noMcp": 34
+  },
+  "iteraciones": 10,
+  "tokens": {
+    "entrada": 406175,
+    "salida": 11086,
+    "maxPrompt": 27055
+  },
+  "erroresDeHerramienta": 7,
+  "empujones": 0,
+  "compactaciones": 15,
+  "terminadoPor": "finish",
+  "veredicto": "Las pruebas fallaron debido a un error de ejecución en el componente `ClientDashboardPage.tsx` al intentar llamar a `TableService.checkAvailability`, la cual no estaba correctamente definida o mockeada en el entorno de pruebas, impidiendo la interacción con el formulario. El sistema incumple el requisito de permitir la creación de reservas debido a este fallo técnico.",
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": true
+    },
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 0,
+      "cargaFallida": false
+    },
+    {
+      "codigo": 1,
+      "cargaFallida": false
+    }
+  ],
+  "robustez": {
+    "rutasInvalidas": 0,
+    "llamadasBloqueadas": 0,
+    "reintentosModelo": 0,
+    "comandosLargos": 0,
+    "recordatoriosEscritura": 0
+  },
+  "_repeticiones": 1,
+  "_ultimaFirma": "finish{\"verdict\":\"Las pruebas fallaron debido a un error de ejecución en el componente `ClientDashboardPage.tsx` al intentar llamar a `TableService.checkAvailability`, la cual no estaba correctamente definida o mockeada en el entorno de pruebas, impidiendo la interacción con el formulario. El sistema incumple el requisito de permitir la creación de reservas debido a este fallo técnico.\"}",
+  "duracionMs": 92254
+}

@@ -1,0 +1,37 @@
+{
+  "turnos": 60,
+  "llamadas": {
+    "total": 60,
+    "porHerramienta": {
+      "bash": 58,
+      "read_file": 2
+    },
+    "mcp": 0,
+    "noMcp": 60
+  },
+  "iteraciones": 0,
+  "tokens": {
+    "entrada": 618181,
+    "salida": 2282,
+    "maxPrompt": 13131
+  },
+  "erroresDeHerramienta": 0,
+  "empujones": 0,
+  "compactaciones": 0,
+  "terminadoPor": "limite-turnos",
+  "veredicto": null,
+  "versionMcp": null,
+  "rechazosFinish": 0,
+  "ultimaCargaFallida": false,
+  "ejecuciones": [],
+  "robustez": {
+    "rutasInvalidas": 0,
+    "llamadasBloqueadas": 0,
+    "reintentosModelo": 0,
+    "comandosLargos": 0,
+    "recordatoriosEscritura": 0
+  },
+  "_repeticiones": 1,
+  "_ultimaFirma": "bash{\"command\":\"grep -n \\\"handleCreateReservation\\\" frontend/src/pages/ClientDashboardPage.tsx | head -n 20\"}",
+  "duracionMs": 41545
+}

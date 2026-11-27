@@ -1,0 +1,24 @@
+{
+  "inicio": "2026-11-23T02:11:08.667Z",
+  "suiteExiste": true,
+  "base": {
+    "total": 4,
+    "pasadas": 0,
+    "fallidas": 4,
+    "errorCarga": false,
+    "estados": {
+      "Administración de Mesas y Estadísticas › Crear una mesa con éxito y verificar confirmación": "timedOut",
+      "Administración de Mesas y Estadísticas › Rechazar nombre de mesa duplicado (incluyendo mayúsculas)": "timedOut",
+      "Administración de Mesas y Estadísticas › Validar límites de capacidad de mesa": "timedOut",
+      "Administración de Mesas y Estadísticas › Verificar coherencia de estadísticas (MF-053)": "failed"
+    }
+  },
+  "ejecutable": true,
+  "aprobadasBase": 0,
+  "estabilidad": {
+    "ejecuciones": 3,
+    "identicas": true
+  },
+  "fin": "2026-11-23T02:13:58.560Z",
+  "duracion_s": 170
+}
