@@ -12,7 +12,6 @@ Material del artículo «Estudio piloto de agentes LLM aumentados con RAG y MCP 
 | `docker/` | Imagen de la corrida (Playwright, Chromium, Playwright MCP) |
 | `runs-v3-gemma12b/` | Las 36 corridas del diseño (trazas, parches, suites finales, evaluaciones) y sus resúmenes |
 | `runs-v4-*` | Pruebas de humo y las dos calibraciones del agente v4 (descartables, réplica 0) |
-| `PREREGISTRO-V4.md`, `PLAN-RECORRIDA.md` | Indicadores, compuerta de capacidad y plan de la re-corrida, fijados antes de lanzar |
 
 ## Lo que no se incluye
 - El sistema bajo prueba (MesaFácil, proyecto grupal del curso PF-3866, versión `6cfe042`): no es de un solo autor. `scripts/preparar-base.mjs` construye la copia aislada a partir de su repositorio (`config.repositorio`).

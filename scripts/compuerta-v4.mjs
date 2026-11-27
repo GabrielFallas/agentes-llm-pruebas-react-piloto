@@ -1,6 +1,6 @@
-// Compuerta de calibración (preregistrada en PREREGISTRO-V4.md). Sin GPU: lee corridas ya evaluadas.
+// Compuerta de calibración (umbrales fijados antes de lanzar el diseño completo). Sin GPU: lee corridas ya evaluadas.
 //   node scripts/compuerta-v4.mjs [carpeta]      (por omisión, runs-v4-calib)
-// Umbrales (PLAN-RECORRIDA.md, fase 2): >= 6/8 corridas con suite ejecutable y >= 3/8 con al menos una
+// Umbrales: >= 6/8 corridas con suite ejecutable y >= 3/8 con al menos una
 // prueba aprobada en el sistema original. Si no se cumplen, NO se lanza la corrida principal.
 import fs from 'node:fs';
 import path from 'node:path';
