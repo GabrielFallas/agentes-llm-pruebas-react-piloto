@@ -6,6 +6,7 @@ Material del artículo «Estudio piloto de agentes LLM aumentados con RAG y MCP 
 | Ruta | Qué es |
 |---|---|
 | `scripts/` | Arnés: agente mínimo (`agente-min.mjs`, v3) y con reglas de robustez (`agente-min-v4.mjs`), corrida aislada por contenedores (`corrida-v3.mjs`), RAG (`rag.mjs`), evaluación, resumen y diagnóstico |
+| `scripts/diagnosticar-fallos-v3.py`, `intervalos-v3.py`, `linea-base-aserciones.py` | Análisis citados en el artículo: modos de fallo del agente en las trazas y proporciones con IC de Wilson y Fisher exacto (corren sobre `runs-v3-gemma12b/` de esta copia: `python -I scripts/<script>.py`), y perfil de aserciones de las pruebas humanas de MesaFácil (`linea-base-aserciones.py <repo de MesaFácil>`; ese repositorio no se incluye) |
 | `config/` | `experimento.json` (diseño v3, 36 corridas) y `experimento-v4.json` (agente robusto y recuperación híbrida); `rag-etiquetado-v4.csv` es la plantilla de etiquetado de pertinencia |
 | `tareas/`, `prompts/` | Las cuatro tareas (T1–T4) y el prompt base |
 | `defectos/` | Los 12 defectos sembrados y las pruebas de referencia con que se validó su detectabilidad |
